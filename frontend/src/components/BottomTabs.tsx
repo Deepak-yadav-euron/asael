@@ -1,10 +1,10 @@
 /**
  * Bottom Navigation Component
- * Matches design exactly - Screen 17
+ * Modern, Slim & Compact Design with smooth animations
  */
 
 import React from 'react';
-import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Platform, Animated } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeScreen } from '../screens/HomeScreen';
@@ -27,17 +27,30 @@ const CreatePlaceholderScreen = () => {
   return null;
 };
 
-// Custom Tab Bar matching design
+// Custom Tab Bar with modern slim design
 const CustomTabBar = ({
   state,
   descriptors: _descriptors,
   navigation,
 }: any) => {
   const insets = useSafeAreaInsets();
+  const [animations] = React.useState(
+    state.routes.map(() => new Animated.Value(0))
+  );
 
-  const renderTab = (route: any, _index: number) => {
-    const isFocused =
-      state.index === state.routes.findIndex((r: any) => r.key === route.key);
+  React.useEffect(() => {
+    animations.forEach((anim, index) => {
+      Animated.spring(anim, {
+        toValue: state.index === index ? 1 : 0,
+        useNativeDriver: true,
+        tension: 60,
+        friction: 8,
+      }).start();
+    });
+  }, [state.index, animations]);
+
+  const renderTab = (route: any, index: number) => {
+    const isFocused = state.index === index;
     const routeName = route.name;
 
     const onPress = () => {
@@ -58,9 +71,19 @@ const CustomTabBar = ({
       }
     };
 
+    const scale = animations[index].interpolate({
+      inputRange: [0, 1],
+      outputRange: [0.85, 1],
+    });
+
+    const translateY = animations[index].interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, -2],
+    });
+
     const getIcon = () => {
       const color = isFocused ? theme.colors.secondary : '#9CA3AF';
-      const iconSize = 24;
+      const iconSize = 22;
 
       switch (routeName) {
         case 'Home':
@@ -69,6 +92,7 @@ const CustomTabBar = ({
               size={iconSize}
               color={color}
               fill={isFocused ? color : 'transparent'}
+              strokeWidth={isFocused ? 2.5 : 2}
             />
           );
         case 'Search':
@@ -77,12 +101,13 @@ const CustomTabBar = ({
               size={iconSize}
               color={color}
               fill={isFocused ? color : 'transparent'}
+              strokeWidth={isFocused ? 2.5 : 2}
             />
           );
         case 'Create':
           return (
-            <View style={styles.createButtonContainer}>
-              <Plus size={iconSize} color="#FFFFFF" />
+            <View style={styles.createButton}>
+              <Plus size={20} color="#FFFFFF" strokeWidth={3} />
             </View>
           );
         case 'Profile':
@@ -91,6 +116,7 @@ const CustomTabBar = ({
               size={iconSize}
               color={color}
               fill={isFocused ? color : 'transparent'}
+              strokeWidth={isFocused ? 2.5 : 2}
             />
           );
         case 'Jobs':
@@ -99,6 +125,7 @@ const CustomTabBar = ({
               size={iconSize}
               color={color}
               fill={isFocused ? color : 'transparent'}
+              strokeWidth={isFocused ? 2.5 : 2}
             />
           );
         default:
@@ -113,7 +140,7 @@ const CustomTabBar = ({
         case 'Search':
           return 'Explore';
         case 'Create':
-          return 'Create';
+          return '';
         case 'Profile':
           return 'Profile';
         case 'Jobs':
@@ -130,11 +157,19 @@ const CustomTabBar = ({
           key={route.key}
           accessibilityRole="button"
           onPress={onPress}
-          style={styles.createTabButton}
+          style={styles.createTabContainer}
           activeOpacity={0.7}
         >
-          {getIcon()}
-          <AppText style={styles.createTabLabel}>{getLabel()}</AppText>
+          <Animated.View
+            style={[
+              styles.createAnimatedContainer,
+              {
+                transform: [{ scale }],
+              },
+            ]}
+          >
+            {getIcon()}
+          </Animated.View>
         </TouchableOpacity>
       );
     }
@@ -148,10 +183,29 @@ const CustomTabBar = ({
         style={styles.tabButton}
         activeOpacity={0.7}
       >
-        {getIcon()}
-        <AppText style={[styles.tabLabel, isFocused && styles.tabLabelActive]}>
-          {getLabel()}
-        </AppText>
+        <Animated.View
+          style={[
+            styles.tabContent,
+            {
+              transform: [{ scale }, { translateY }],
+            },
+          ]}
+        >
+          {getIcon()}
+          {isFocused && getLabel() && (
+            <View style={styles.activeIndicator} />
+          )}
+        </Animated.View>
+        {getLabel() && (
+          <AppText
+            style={[
+              styles.tabLabel,
+              isFocused && styles.tabLabelActive,
+            ]}
+          >
+            {getLabel()}
+          </AppText>
+        )}
       </TouchableOpacity>
     );
   };
@@ -161,11 +215,13 @@ const CustomTabBar = ({
       style={[
         styles.tabBarContainer,
         {
-          paddingBottom: Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 4),
         },
       ]}
     >
-      {state.routes.map((route: any, index: number) => renderTab(route, index))}
+      <View style={styles.tabBarInner}>
+        {state.routes.map((route: any, index: number) => renderTab(route, index))}
+      </View>
     </View>
   );
 };
@@ -195,71 +251,87 @@ export const BottomTabs = () => {
 
 const styles = StyleSheet.create({
   tabBarContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
     backgroundColor: theme.colors.panel,
-    borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-    paddingTop: 8,
-    paddingHorizontal: 16,
+    borderTopWidth: 0.5,
+    borderTopColor: 'rgba(0, 0, 0, 0.06)',
+    paddingTop: 4,
     ...Platform.select({
       ios: {
         shadowColor: '#000',
-        shadowOffset: { width: 0, height: -2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 10,
+        shadowOffset: { width: 0, height: -3 },
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
       },
       android: {
-        elevation: 8,
+        elevation: 12,
       },
     }),
+  },
+  tabBarInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    paddingHorizontal: 8,
   },
   tabButton: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
+    paddingVertical: 6,
+    minHeight: 56,
+  },
+  tabContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   tabLabel: {
     fontSize: 10,
     color: '#9CA3AF',
     fontWeight: '500',
-    marginTop: 1,
+    marginTop: 4,
+    letterSpacing: 0.2,
   },
   tabLabelActive: {
     color: theme.colors.secondary,
-    fontWeight: '600',
+    fontWeight: '700',
   },
-  createTabButton: {
+  activeIndicator: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: theme.colors.secondary,
+    marginTop: 2,
+  },
+  createTabContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
+    paddingVertical: 6,
   },
-  createButtonContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+  createAnimatedContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  createButton: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: theme.colors.secondary,
     alignItems: 'center',
     justifyContent: 'center',
+    marginTop: -24,
+    borderWidth: 4,
+    borderColor: theme.colors.panel,
     ...Platform.select({
       ios: {
         shadowColor: theme.colors.secondary,
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.39,
-        shadowRadius: 14,
+        shadowOpacity: 0.35,
+        shadowRadius: 16,
       },
       android: {
-        elevation: 8,
+        elevation: 10,
       },
     }),
-  },
-  createTabLabel: {
-    fontSize: 10,
-    color: theme.colors.secondary,
-    fontWeight: '500',
-    marginTop: 1,
   },
 });
