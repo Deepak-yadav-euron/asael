@@ -19,7 +19,7 @@ import { AppText } from '../components/AppText';
 import { theme } from '../theme/theme';
 import {
   ArrowLeft,
-  UserEdit,
+  User,
   Lock,
   Phone,
   Mail,
@@ -32,13 +32,54 @@ import {
   Flag,
   MessageCircle,
   FileText,
-  UserShield,
+  ShieldCheck,
   Book,
   LogOut,
   Trash2,
   ChevronRight,
 } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// SettingItem component defined outside to avoid re-creation on every render
+const SettingItem = ({
+  icon: Icon,
+  title,
+  subtitle,
+  onPress,
+  showChevron = true,
+  isDestructive = false,
+}: {
+  icon: any;
+  title: string;
+  subtitle?: string;
+  onPress?: () => void;
+  showChevron?: boolean;
+  isDestructive?: boolean;
+}) => (
+  <TouchableOpacity
+    style={[styles.settingItem, isDestructive && styles.destructiveItem]}
+    onPress={onPress}
+    activeOpacity={0.7}
+  >
+    <View style={[styles.settingIcon, isDestructive && styles.destructiveIcon]}>
+      <Icon
+        size={18}
+        color={isDestructive ? '#DC2626' : theme.colors.primaryDark}
+      />
+    </View>
+    <View style={styles.settingContent}>
+      <AppText
+        style={[styles.settingTitle, isDestructive && styles.destructiveText]}
+      >
+        {title}
+      </AppText>
+      {subtitle && <AppText style={styles.settingSubtitle}>{subtitle}</AppText>}
+    </View>
+    {showChevron && (
+      <ChevronRight size={16} color={isDestructive ? '#F87171' : '#9CA3AF'} />
+    )}
+  </TouchableOpacity>
+);
 
 export const SettingsScreen = () => {
   const navigation = useNavigation<any>();
@@ -47,24 +88,20 @@ export const SettingsScreen = () => {
   const [smsNotifications, setSmsNotifications] = useState(false);
 
   const handleLogout = () => {
-    Alert.alert(
-      'Log Out',
-      'Are you sure you want to log out?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Log Out',
-          style: 'destructive',
-          onPress: async () => {
-            await AsyncStorage.removeItem('isLoggedIn');
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Login' }],
-            });
-          },
+    Alert.alert('Log Out', 'Are you sure you want to log out?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log Out',
+        style: 'destructive',
+        onPress: async () => {
+          await AsyncStorage.removeItem('isLoggedIn');
+          navigation.reset({
+            index: 0,
+            routes: [{ name: 'Login' }],
+          });
         },
-      ]
-    );
+      },
+    ]);
   };
 
   const handleDeleteAccount = () => {
@@ -84,46 +121,9 @@ export const SettingsScreen = () => {
             });
           },
         },
-      ]
+      ],
     );
   };
-
-  const SettingItem = ({
-    icon: Icon,
-    title,
-    subtitle,
-    onPress,
-    showChevron = true,
-    isDestructive = false,
-  }: {
-    icon: any;
-    title: string;
-    subtitle?: string;
-    onPress?: () => void;
-    showChevron?: boolean;
-    isDestructive?: boolean;
-  }) => (
-    <TouchableOpacity
-      style={[styles.settingItem, isDestructive && styles.destructiveItem]}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
-      <View style={[styles.settingIcon, isDestructive && styles.destructiveIcon]}>
-        <Icon size={18} color={isDestructive ? '#DC2626' : theme.colors.primaryDark} />
-      </View>
-      <View style={styles.settingContent}>
-        <AppText style={[styles.settingTitle, isDestructive && styles.destructiveText]}>
-          {title}
-        </AppText>
-        {subtitle && (
-          <AppText style={styles.settingSubtitle}>{subtitle}</AppText>
-        )}
-      </View>
-      {showChevron && (
-        <ChevronRight size={16} color={isDestructive ? '#F87171' : '#9CA3AF'} />
-      )}
-    </TouchableOpacity>
-  );
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -133,17 +133,20 @@ export const SettingsScreen = () => {
           <ArrowLeft size={24} color={theme.colors.primaryDark} />
         </TouchableOpacity>
         <AppText style={styles.headerTitle}>Settings</AppText>
-        <View style={{ width: 24 }} />
+        <View style={styles.headerSpacer} />
       </View>
 
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Account Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <AppText style={styles.sectionLabel}>ACCOUNT</AppText>
           </View>
           <SettingItem
-            icon={UserEdit}
+            icon={User}
             title="Edit Profile"
             subtitle="Update your personal information"
             onPress={() => navigation.navigate('ProfileCreation')}
@@ -189,37 +192,58 @@ export const SettingsScreen = () => {
             <View style={styles.notificationOptions}>
               <View style={styles.notificationOption}>
                 <View>
-                  <AppText style={styles.notificationOptionTitle}>Push Notifications</AppText>
-                  <AppText style={styles.notificationOptionSubtitle}>Receive push notifications</AppText>
+                  <AppText style={styles.notificationOptionTitle}>
+                    Push Notifications
+                  </AppText>
+                  <AppText style={styles.notificationOptionSubtitle}>
+                    Receive push notifications
+                  </AppText>
                 </View>
                 <Switch
                   value={pushNotifications}
                   onValueChange={setPushNotifications}
-                  trackColor={{ false: '#D1D5DB', true: theme.colors.secondary }}
+                  trackColor={{
+                    false: '#D1D5DB',
+                    true: theme.colors.secondary,
+                  }}
                   thumbColor="#FFFFFF"
                 />
               </View>
               <View style={styles.notificationOption}>
                 <View>
-                  <AppText style={styles.notificationOptionTitle}>Email Notifications</AppText>
-                  <AppText style={styles.notificationOptionSubtitle}>Receive email updates</AppText>
+                  <AppText style={styles.notificationOptionTitle}>
+                    Email Notifications
+                  </AppText>
+                  <AppText style={styles.notificationOptionSubtitle}>
+                    Receive email updates
+                  </AppText>
                 </View>
                 <Switch
                   value={emailNotifications}
                   onValueChange={setEmailNotifications}
-                  trackColor={{ false: '#D1D5DB', true: theme.colors.secondary }}
+                  trackColor={{
+                    false: '#D1D5DB',
+                    true: theme.colors.secondary,
+                  }}
                   thumbColor="#FFFFFF"
                 />
               </View>
               <View style={styles.notificationOption}>
                 <View>
-                  <AppText style={styles.notificationOptionTitle}>SMS Notifications</AppText>
-                  <AppText style={styles.notificationOptionSubtitle}>Receive text messages</AppText>
+                  <AppText style={styles.notificationOptionTitle}>
+                    SMS Notifications
+                  </AppText>
+                  <AppText style={styles.notificationOptionSubtitle}>
+                    Receive text messages
+                  </AppText>
                 </View>
                 <Switch
                   value={smsNotifications}
                   onValueChange={setSmsNotifications}
-                  trackColor={{ false: '#D1D5DB', true: theme.colors.secondary }}
+                  trackColor={{
+                    false: '#D1D5DB',
+                    true: theme.colors.secondary,
+                  }}
                   thumbColor="#FFFFFF"
                 />
               </View>
@@ -287,7 +311,7 @@ export const SettingsScreen = () => {
             onPress={() => navigation.navigate('TermsOfService')}
           />
           <SettingItem
-            icon={UserShield}
+            icon={ShieldCheck}
             title="Privacy Policy"
             onPress={() => navigation.navigate('PrivacyPolicy')}
           />
@@ -330,7 +354,9 @@ export const SettingsScreen = () => {
             <AppText style={styles.appName}>Asael</AppText>
           </View>
           <AppText style={styles.appVersion}>Version 1.0.0</AppText>
-          <AppText style={styles.appCopyright}>© 2024 Asael. All rights reserved.</AppText>
+          <AppText style={styles.appCopyright}>
+            © 2024 Asael. All rights reserved.
+          </AppText>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -355,6 +381,9 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '700',
     color: theme.colors.primary,
+  },
+  headerSpacer: {
+    width: 24,
   },
   scrollView: {
     flex: 1,
@@ -475,3 +504,4 @@ const styles = StyleSheet.create({
   },
 });
 
+export default SettingsScreen;

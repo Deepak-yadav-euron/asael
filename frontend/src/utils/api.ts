@@ -76,15 +76,24 @@ export const jobsApi = {
     await new Promise((resolve) => setTimeout(resolve, 300));
     return {
       id,
-      title: 'Interior Designer Needed',
-      company: 'Home Decor Inc.',
-      location: 'Bangalore',
-      type: 'Full-time',
+      title: 'Luxury Villa Interior Work',
+      category: 'Carpenter',
+      location: 'Indiranagar, Bangalore',
+      type: 'full-time' as const,
       isRemote: false,
-      salary: '₹40,000 - ₹60,000',
-      postedDate: '2 days ago',
-      description: 'Looking for an experienced interior designer to join our team...',
-      requirements: ['5+ years experience', 'Portfolio required', 'Communication skills'],
+      compensation: '₹35,000 - ₹45,000/month',
+      postedBy: {
+        id: 'user-123',
+        name: 'Rajesh Kumar',
+        avatarUrl: undefined,
+      },
+      postedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
+      description: 'Looking for an experienced carpenter for luxury villa interior work. The project involves custom furniture design, installation, and finishing work. Must have expertise in modern carpentry techniques and attention to detail.\n\nThis is a full-time position with competitive compensation. The ideal candidate should have strong communication skills and ability to work in a team environment.',
+      applicationsCount: 12,
+      isBookmarked: false,
+      hasApplied: false,
+      status: 'published' as const,
+      attachments: [],
     };
   },
 

@@ -86,9 +86,15 @@ export const InitialsAvatar: React.FC<InitialsAvatarProps> = ({
       <AppText
         variant="bodySmall"
         color="#FFFFFF"
-        style={[styles.initialsText, { fontSize: Math.max(size * 0.35, 12), fontWeight: '700' }]}
+        style={[
+          styles.initialsText,
+          {
+            fontSize: Math.max(size * 0.35, 12),
+            fontWeight: '700',
+            lineHeight: Math.max(size * 0.4, 14),
+          },
+        ]}
         numberOfLines={1}
-        adjustsFontSizeToFit
       >
         {initials}
       </AppText>
@@ -118,6 +124,8 @@ const styles = StyleSheet.create({
   initialsText: {
     fontWeight: '700',
     letterSpacing: 0.5,
+    includeFontPadding: false,
+    textAlign: 'center',
   },
   image: {
     backgroundColor: 'transparent',

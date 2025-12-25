@@ -4,18 +4,12 @@
  */
 
 import React from 'react';
-import {
-  View,
-  TouchableOpacity,
-  StyleSheet,
-  Platform,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeScreen } from '../screens/HomeScreen';
 import { SearchScreen } from '../screens/SearchScreen';
 import { JobsListScreen } from '../screens/JobsListScreen';
-import { ChatScreen } from '../screens/ChatScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { useNavigation } from '@react-navigation/native';
 import { AppText } from './AppText';
@@ -34,12 +28,16 @@ const CreatePlaceholderScreen = () => {
 };
 
 // Custom Tab Bar matching design
-const CustomTabBar = ({ state, descriptors, navigation }: any) => {
+const CustomTabBar = ({
+  state,
+  descriptors: _descriptors,
+  navigation,
+}: any) => {
   const insets = useSafeAreaInsets();
 
-  const renderTab = (route: any, index: number) => {
-    const { options } = descriptors[route.key];
-    const isFocused = state.index === state.routes.findIndex((r: any) => r.key === route.key);
+  const renderTab = (route: any, _index: number) => {
+    const isFocused =
+      state.index === state.routes.findIndex((r: any) => r.key === route.key);
     const routeName = route.name;
 
     const onPress = () => {
@@ -60,16 +58,27 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
       }
     };
 
-
     const getIcon = () => {
       const color = isFocused ? theme.colors.secondary : '#9CA3AF';
       const iconSize = 24;
 
       switch (routeName) {
         case 'Home':
-          return <Home size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
+          return (
+            <Home
+              size={iconSize}
+              color={color}
+              fill={isFocused ? color : 'transparent'}
+            />
+          );
         case 'Search':
-          return <Search size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
+          return (
+            <Search
+              size={iconSize}
+              color={color}
+              fill={isFocused ? color : 'transparent'}
+            />
+          );
         case 'Create':
           return (
             <View style={styles.createButtonContainer}>
@@ -77,9 +86,21 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
             </View>
           );
         case 'Profile':
-          return <User size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
+          return (
+            <User
+              size={iconSize}
+              color={color}
+              fill={isFocused ? color : 'transparent'}
+            />
+          );
         case 'Jobs':
-          return <Briefcase size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
+          return (
+            <Briefcase
+              size={iconSize}
+              color={color}
+              fill={isFocused ? color : 'transparent'}
+            />
+          );
         default:
           return null;
       }
@@ -113,9 +134,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
           activeOpacity={0.7}
         >
           {getIcon()}
-          <AppText style={styles.createTabLabel}>
-            {getLabel()}
-          </AppText>
+          <AppText style={styles.createTabLabel}>{getLabel()}</AppText>
         </TouchableOpacity>
       );
     }
@@ -130,12 +149,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
         activeOpacity={0.7}
       >
         {getIcon()}
-        <AppText
-          style={[
-            styles.tabLabel,
-            isFocused && styles.tabLabelActive,
-          ]}
-        >
+        <AppText style={[styles.tabLabel, isFocused && styles.tabLabelActive]}>
           {getLabel()}
         </AppText>
       </TouchableOpacity>
@@ -159,17 +173,14 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
 export const BottomTabs = () => {
   return (
     <Tab.Navigator
-      tabBar={(props) => <CustomTabBar {...props} />}
+      tabBar={props => <CustomTabBar {...props} />}
       screenOptions={{
         headerShown: false,
       }}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Search" component={SearchScreen} />
-      <Tab.Screen 
-        name="Create" 
-        component={CreatePlaceholderScreen}
-      />
+      <Tab.Screen name="Create" component={CreatePlaceholderScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
       <Tab.Screen
         name="Jobs"

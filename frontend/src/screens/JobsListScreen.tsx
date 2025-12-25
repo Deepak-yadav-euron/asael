@@ -9,7 +9,6 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  Image,
   TextInput,
   ScrollView,
 } from 'react-native';
@@ -39,9 +38,12 @@ const formatTimeAgo = (dateString: string): string => {
   const now = new Date();
   const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-  if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} hours ago`;
-  if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
-  if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+  if (diffInSeconds < 3600)
+    return `${Math.floor(diffInSeconds / 60)} hours ago`;
+  if (diffInSeconds < 86400)
+    return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+  if (diffInSeconds < 604800)
+    return `${Math.floor(diffInSeconds / 86400)} days ago`;
   return date.toLocaleDateString();
 };
 
@@ -67,7 +69,7 @@ export const JobsListScreen = () => {
   const [bookmarkedJobs, setBookmarkedJobs] = useState<Set<string>>(new Set());
 
   const handleBookmark = (jobId: string) => {
-    setBookmarkedJobs((prev) => {
+    setBookmarkedJobs(prev => {
       const newSet = new Set(prev);
       if (newSet.has(jobId)) {
         newSet.delete(jobId);
@@ -98,7 +100,9 @@ export const JobsListScreen = () => {
             </View>
             <View style={styles.posterDetails}>
               <AppText style={styles.jobTitle}>{item.title}</AppText>
-              <AppText style={styles.posterName}>Posted by {item.postedBy?.name || item.company}</AppText>
+              <AppText style={styles.posterName}>
+                Posted by {item.postedBy?.name || item.company}
+              </AppText>
             </View>
           </View>
           <TouchableOpacity onPress={() => handleBookmark(item.id)}>
@@ -113,14 +117,30 @@ export const JobsListScreen = () => {
         {/* Tags */}
         <View style={styles.tagsRow}>
           <View style={[styles.tag, { backgroundColor: typeColor.bg }]}>
-            <AppText style={[styles.tagText, { color: typeColor.text }]}>{item.type}</AppText>
+            <AppText style={[styles.tagText, { color: typeColor.text }]}>
+              {item.type}
+            </AppText>
           </View>
-          <View style={[styles.tag, { backgroundColor: `${theme.colors.primary}1A` }]}>
-            <AppText style={[styles.tagText, { color: theme.colors.primary }]}>{item.category}</AppText>
+          <View
+            style={[
+              styles.tag,
+              { backgroundColor: `${theme.colors.primary}1A` },
+            ]}
+          >
+            <AppText style={[styles.tagText, { color: theme.colors.primary }]}>
+              {item.category}
+            </AppText>
           </View>
           {item.isUrgent && (
-            <View style={[styles.tag, { backgroundColor: `${theme.colors.accent}1A` }]}>
-              <AppText style={[styles.tagText, { color: theme.colors.accent }]}>Urgent</AppText>
+            <View
+              style={[
+                styles.tag,
+                { backgroundColor: `${theme.colors.accent}1A` },
+              ]}
+            >
+              <AppText style={[styles.tagText, { color: theme.colors.accent }]}>
+                Urgent
+              </AppText>
             </View>
           )}
         </View>
@@ -133,7 +153,9 @@ export const JobsListScreen = () => {
           </View>
           <View style={styles.detailItem}>
             <Wallet size={12} color={theme.colors.primaryDark} />
-            <AppText style={[styles.detailText, styles.detailTextBold]}>{item.salary || item.compensation}</AppText>
+            <AppText style={[styles.detailText, styles.detailTextBold]}>
+              {item.salary || item.compensation}
+            </AppText>
           </View>
           <View style={styles.detailItem}>
             <Clock size={12} color={theme.colors.text.secondary} />
@@ -148,11 +170,15 @@ export const JobsListScreen = () => {
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
               <Users size={12} color={theme.colors.text.secondary} />
-              <AppText style={styles.statText}>{item.applicantsCount || 0} applicants</AppText>
+              <AppText style={styles.statText}>
+                {item.applicantsCount || 0} applicants
+              </AppText>
             </View>
             <View style={styles.statItem}>
               <Eye size={12} color={theme.colors.text.secondary} />
-              <AppText style={styles.statText}>{item.viewsCount || 0} views</AppText>
+              <AppText style={styles.statText}>
+                {item.viewsCount || 0} views
+              </AppText>
             </View>
           </View>
           <AppButton
@@ -201,9 +227,15 @@ export const JobsListScreen = () => {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filterScroll}
         >
-          <TouchableOpacity style={[styles.filterChip, styles.filterChipActive]}>
+          <TouchableOpacity
+            style={[styles.filterChip, styles.filterChipActive]}
+          >
             <SlidersHorizontal size={14} color="#FFFFFF" />
-            <AppText style={[styles.filterChipText, styles.filterChipTextActive]}>All Filters</AppText>
+            <AppText
+              style={[styles.filterChipText, styles.filterChipTextActive]}
+            >
+              All Filters
+            </AppText>
           </TouchableOpacity>
           <TouchableOpacity style={styles.filterChip}>
             <AppText style={styles.filterChipText}>Carpenter</AppText>
@@ -226,7 +258,12 @@ export const JobsListScreen = () => {
           style={[styles.tab, activeTab === 'Browse' && styles.tabActive]}
           onPress={() => setActiveTab('Browse')}
         >
-          <AppText style={[styles.tabText, activeTab === 'Browse' && styles.tabTextActive]}>
+          <AppText
+            style={[
+              styles.tabText,
+              activeTab === 'Browse' && styles.tabTextActive,
+            ]}
+          >
             Browse
           </AppText>
         </TouchableOpacity>
@@ -234,7 +271,12 @@ export const JobsListScreen = () => {
           style={[styles.tab, activeTab === 'Applications' && styles.tabActive]}
           onPress={() => setActiveTab('Applications')}
         >
-          <AppText style={[styles.tabText, activeTab === 'Applications' && styles.tabTextActive]}>
+          <AppText
+            style={[
+              styles.tabText,
+              activeTab === 'Applications' && styles.tabTextActive,
+            ]}
+          >
             My Applications
           </AppText>
           <View style={styles.tabBadge}>
@@ -245,7 +287,12 @@ export const JobsListScreen = () => {
           style={[styles.tab, activeTab === 'Posted' && styles.tabActive]}
           onPress={() => setActiveTab('Posted')}
         >
-          <AppText style={[styles.tabText, activeTab === 'Posted' && styles.tabTextActive]}>
+          <AppText
+            style={[
+              styles.tabText,
+              activeTab === 'Posted' && styles.tabTextActive,
+            ]}
+          >
             Posted
           </AppText>
         </TouchableOpacity>
@@ -265,7 +312,7 @@ export const JobsListScreen = () => {
       {/* Jobs List */}
       <FlatList
         data={mockJobs}
-        keyExtractor={(item) => item.id}
+        keyExtractor={item => item.id}
         renderItem={renderJobCard}
         contentContainerStyle={styles.jobsList}
         showsVerticalScrollIndicator={false}
@@ -309,19 +356,23 @@ const styles = StyleSheet.create({
   },
   badge: {
     position: 'absolute',
-    top: -4,
-    right: -4,
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    top: -6,
+    right: -6,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
     backgroundColor: '#EF4444',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 5,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
   },
   badgeText: {
     fontSize: 10,
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#FFFFFF',
+    lineHeight: 12,
   },
   searchContainer: {
     flexDirection: 'row',
@@ -398,15 +449,17 @@ const styles = StyleSheet.create({
   },
   tabBadge: {
     backgroundColor: '#EF4444',
-    borderRadius: 10,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    minWidth: 20,
+    borderRadius: 12,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    minWidth: 24,
+    height: 24,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   tabBadgeText: {
-    fontSize: 10,
-    fontWeight: '600',
+    fontSize: 12,
+    fontWeight: '700',
     color: '#FFFFFF',
   },
   countContainer: {

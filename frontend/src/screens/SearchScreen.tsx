@@ -12,7 +12,6 @@ import {
   TextInput,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
 import { AppText } from '../components/AppText';
 import { AppButton } from '../components/AppButton';
 import { InitialsAvatar } from '../components/InitialsAvatar';
@@ -24,7 +23,7 @@ import {
   X,
   Clock,
   ArrowUpRight,
-  Fire,
+  Flame,
   ChevronRight,
   Heart,
   Gem,
@@ -55,10 +54,26 @@ const categories = [
 ];
 
 const trending = [
-  { title: 'Home renovation experts', searches: '15K+ searches this week', color: theme.colors.primary },
-  { title: 'Wedding photographers', searches: '12K+ searches this week', color: '#F97316' },
-  { title: 'AC repair services', searches: '9.5K+ searches this week', color: '#A855F7' },
-  { title: 'Interior designers', searches: '8.2K+ searches this week', color: '#3B82F6' },
+  {
+    title: 'Home renovation experts',
+    searches: '15K+ searches this week',
+    color: theme.colors.primary,
+  },
+  {
+    title: 'Wedding photographers',
+    searches: '12K+ searches this week',
+    color: '#F97316',
+  },
+  {
+    title: 'AC repair services',
+    searches: '9.5K+ searches this week',
+    color: '#A855F7',
+  },
+  {
+    title: 'Interior designers',
+    searches: '8.2K+ searches this week',
+    color: '#3B82F6',
+  },
 ];
 
 const featuredTalents = [
@@ -66,7 +81,8 @@ const featuredTalents = [
     id: '1',
     name: 'Rajesh Kumar',
     title: 'Master Carpenter',
-    avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg',
+    avatar:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg',
     badge: 'diamond',
     rating: 4.9,
     reviews: 234,
@@ -78,7 +94,8 @@ const featuredTalents = [
     id: '2',
     name: 'Priya Sharma',
     title: 'Interior Designer',
-    avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg',
+    avatar:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg',
     badge: 'gold',
     rating: 4.8,
     reviews: 189,
@@ -90,7 +107,8 @@ const featuredTalents = [
     id: '3',
     name: 'Amit Patel',
     title: 'Senior Electrician',
-    avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg',
+    avatar:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg',
     badge: 'gold',
     rating: 4.7,
     reviews: 156,
@@ -134,12 +152,11 @@ const getBadgeColor = (badge: string) => {
 };
 
 export const SearchScreen = () => {
-  const navigation = useNavigation<any>();
   const [searchQuery, setSearchQuery] = useState('');
   const [likedTalents, setLikedTalents] = useState<Set<string>>(new Set(['2']));
 
   const handleLike = (id: string) => {
-    setLikedTalents((prev) => {
+    setLikedTalents(prev => {
       const newSet = new Set(prev);
       if (newSet.has(id)) {
         newSet.delete(id);
@@ -161,7 +178,11 @@ export const SearchScreen = () => {
         </View>
 
         <View style={styles.searchContainer}>
-          <SearchIcon size={16} color={theme.colors.text.secondary} style={styles.searchIcon} />
+          <SearchIcon
+            size={16}
+            color={theme.colors.text.secondary}
+            style={styles.searchIcon}
+          />
           <TextInput
             style={styles.searchInput}
             placeholder="Search talents, skills, jobs..."
@@ -185,8 +206,8 @@ export const SearchScreen = () => {
         </View>
       </View>
 
-      <ScrollView 
-        style={styles.scrollView} 
+      <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
@@ -216,16 +237,23 @@ export const SearchScreen = () => {
             {categories.map((category, index) => (
               <TouchableOpacity
                 key={index}
-                style={[styles.categoryCard, { backgroundColor: category.color }]}
+                style={[
+                  styles.categoryCard,
+                  { backgroundColor: category.color },
+                ]}
                 onPress={() => {
                   console.log('Category selected:', category.name);
                 }}
               >
                 <View style={styles.categoryIcon}>
-                  <AppText style={styles.categoryEmoji}>{category.icon}</AppText>
+                  <AppText style={styles.categoryEmoji}>
+                    {category.icon}
+                  </AppText>
                 </View>
                 <AppText style={styles.categoryName}>{category.name}</AppText>
-                <AppText style={styles.categoryCount}>{category.count} talents</AppText>
+                <AppText style={styles.categoryCount}>
+                  {category.count} talents
+                </AppText>
               </TouchableOpacity>
             ))}
           </View>
@@ -241,12 +269,16 @@ export const SearchScreen = () => {
           <View style={styles.trendingList}>
             {trending.map((item, index) => (
               <TouchableOpacity key={index} style={styles.trendingItem}>
-                <View style={[styles.trendingIcon, { backgroundColor: item.color }]}>
-                  <Fire size={18} color="#FFFFFF" />
+                <View
+                  style={[styles.trendingIcon, { backgroundColor: item.color }]}
+                >
+                  <Flame size={18} color="#FFFFFF" />
                 </View>
                 <View style={styles.trendingContent}>
                   <AppText style={styles.trendingTitle}>{item.title}</AppText>
-                  <AppText style={styles.trendingSearches}>{item.searches}</AppText>
+                  <AppText style={styles.trendingSearches}>
+                    {item.searches}
+                  </AppText>
                 </View>
                 <ChevronRight size={14} color={theme.colors.text.secondary} />
               </TouchableOpacity>
@@ -258,58 +290,91 @@ export const SearchScreen = () => {
           <View style={styles.sectionHeader}>
             <View>
               <AppText style={styles.sectionTitle}>Featured Talents</AppText>
-              <AppText style={styles.sectionSubtitle}>Verified and highly rated professionals</AppText>
+              <AppText style={styles.sectionSubtitle}>
+                Verified and highly rated professionals
+              </AppText>
             </View>
             <TouchableOpacity>
               <AppText style={styles.viewAllText}>See All</AppText>
             </TouchableOpacity>
           </View>
           <View style={styles.featuredList}>
-            {featuredTalents.map((talent) => (
+            {featuredTalents.map(talent => (
               <View key={talent.id} style={styles.featuredCard}>
                 <View style={styles.featuredBadges}>
                   <View style={styles.featuredBadge}>
                     <AppText style={styles.featuredBadgeText}>FEATURED</AppText>
                   </View>
-                  <View style={[styles.badgeBadge, { backgroundColor: getBadgeColor(talent.badge) }]}>
-                    <AppText style={styles.badgeBadgeText}>{talent.badge.toUpperCase()}</AppText>
+                  <View
+                    style={[
+                      styles.badgeBadge,
+                      { backgroundColor: getBadgeColor(talent.badge) },
+                    ]}
+                  >
+                    <AppText style={styles.badgeBadgeText}>
+                      {talent.badge.toUpperCase()}
+                    </AppText>
                   </View>
                 </View>
                 <View style={styles.featuredContent}>
                   <View style={styles.featuredAvatarContainer}>
-                    <InitialsAvatar
-                      name={talent.name}
-                      size={64}
-                    />
-                    <View style={[styles.featuredBadgeIcon, { backgroundColor: getBadgeColor(talent.badge) }]}>
+                    <InitialsAvatar name={talent.name} size={64} />
+                    <View
+                      style={[
+                        styles.featuredBadgeIcon,
+                        { backgroundColor: getBadgeColor(talent.badge) },
+                      ]}
+                    >
                       {getBadgeIcon(talent.badge)}
                     </View>
                   </View>
                   <View style={styles.featuredInfo}>
                     <View style={styles.featuredHeader}>
                       <View>
-                        <AppText style={styles.featuredName}>{talent.name}</AppText>
-                        <AppText style={styles.featuredTitle}>{talent.title}</AppText>
+                        <AppText style={styles.featuredName}>
+                          {talent.name}
+                        </AppText>
+                        <AppText style={styles.featuredTitle}>
+                          {talent.title}
+                        </AppText>
                       </View>
                       <TouchableOpacity onPress={() => handleLike(talent.id)}>
                         <Heart
                           size={18}
-                          color={likedTalents.has(talent.id) ? '#EF4444' : '#9CA3AF'}
-                          fill={likedTalents.has(talent.id) ? '#EF4444' : 'transparent'}
+                          color={
+                            likedTalents.has(talent.id) ? '#EF4444' : '#9CA3AF'
+                          }
+                          fill={
+                            likedTalents.has(talent.id)
+                              ? '#EF4444'
+                              : 'transparent'
+                          }
                         />
                       </TouchableOpacity>
                     </View>
                     <View style={styles.featuredStats}>
                       <View style={styles.featuredRating}>
-                        <Star size={12} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
-                        <AppText style={styles.featuredRatingText}>{talent.rating}</AppText>
-                        <AppText style={styles.featuredReviews}>({talent.reviews})</AppText>
+                        <Star
+                          size={12}
+                          color={theme.colors.badge.gold}
+                          fill={theme.colors.badge.gold}
+                        />
+                        <AppText style={styles.featuredRatingText}>
+                          {talent.rating}
+                        </AppText>
+                        <AppText style={styles.featuredReviews}>
+                          ({talent.reviews})
+                        </AppText>
                       </View>
                       <AppText style={styles.featuredSeparator}>•</AppText>
-                      <AppText style={styles.featuredFollowers}>{talent.followers} followers</AppText>
+                      <AppText style={styles.featuredFollowers}>
+                        {talent.followers} followers
+                      </AppText>
                     </View>
                     <View style={styles.featuredFooter}>
-                      <AppText style={styles.featuredPrice}>{talent.price}</AppText>
+                      <AppText style={styles.featuredPrice}>
+                        {talent.price}
+                      </AppText>
                       <AppButton
                         title="View Profile"
                         variant="primary"
@@ -664,5 +729,3 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
   },
 });
-
-export default SearchScreen;

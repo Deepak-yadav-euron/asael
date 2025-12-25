@@ -1,6 +1,7 @@
 /**
  * Job Detail Screen
  * Full job details with apply button and actions
+ * UI matches design/Screen 13 exactly
  */
 
 import React, { useState, useCallback } from 'react';
@@ -10,21 +11,59 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  Linking,
-  Platform,
   Alert,
+  Image,
+  Dimensions,
 } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { TopBar } from '../components/TopBar';
 import { AppText } from '../components/AppText';
-import { AppButton } from '../components/AppButton';
-import { InitialsAvatar } from '../components/InitialsAvatar';
 import { ApplyJobModal } from '../components/ApplyJobModal';
-import { useTheme } from '../context/ThemeContext';
-import { theme } from '../theme/theme';
 import { Job } from '../types/job';
-import { Star, MapPin, Paperclip, Check } from 'lucide-react-native';
+import {
+  ArrowLeft,
+  Share2,
+  Bookmark,
+  Star,
+  MapPin,
+  Clock,
+  Users,
+  Wallet,
+  Briefcase,
+  CheckCircle,
+  Shield,
+  Calendar,
+  GraduationCap,
+  Trophy,
+  Send,
+  Circle,
+  Plus,
+  ChevronRight,
+  Hammer,
+} from 'lucide-react-native';
 import { jobsApi } from '../utils/api';
+
+const { width } = Dimensions.get('window');
+
+// Design colors matching the HTML
+const colors = {
+  primary: '#0070C0',
+  primaryDark: '#00008B',
+  secondary: '#006FFD',
+  background: '#EAF2FF',
+  panel: '#FFFFFF',
+  textPrimary: '#0070C0',
+  textSecondary: '#475569',
+  success: '#10B981',
+  successBg: '#D1FAE5',
+  successText: '#065F46',
+  warning: '#F59E0B',
+  accentBg: '#DBEAFE',
+  accentText: '#1E40AF',
+  goldBadge: '#FFD700',
+  border: '#E5E7EB',
+  greenBg: '#D1FAE5',
+  greenText: '#059669',
+};
 
 type JobDetailRouteParams = {
   jobId: string;
@@ -32,18 +71,12 @@ type JobDetailRouteParams = {
 
 export const JobDetailScreen = () => {
   const navigation = useNavigation<any>();
-  const route = useRoute<RouteProp<{ params: JobDetailRouteParams }, 'params'>>();
-  const { isDark } = useTheme();
+  const route =
+    useRoute<RouteProp<{ params: JobDetailRouteParams }, 'params'>>();
   const [job, setJob] = useState<Job | null>(null);
   const [loading, setLoading] = useState(true);
   const [showApplyModal, setShowApplyModal] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
-
-  const bgColor = isDark ? '#000000' : '#FFFFFF';
-  const surfaceColor = isDark ? '#2C2C2E' : theme.colors.surface;
-  const textColor = isDark ? '#FFFFFF' : theme.colors.text;
-  const textSecondaryColor = isDark ? '#8E8E93' : theme.colors.textSecondary;
-  const borderColor = isDark ? '#38383A' : theme.colors.border;
 
   React.useEffect(() => {
     const loadJob = async () => {
@@ -68,29 +101,35 @@ export const JobDetailScreen = () => {
     }
   }, [job]);
 
-  const handleSubmitApplication = useCallback(async (jobId: string, message?: string) => {
-    try {
-      const { applicationsApi } = await import('../utils/api');
-      await applicationsApi.applyToJob(jobId, message);
-      
-      if (job) {
-        setJob({ ...job, hasApplied: true, applicationsCount: (job.applicationsCount || 0) + 1 });
+  const handleSubmitApplication = useCallback(
+    async (jobId: string, message?: string) => {
+      try {
+        const { applicationsApi } = await import('../utils/api');
+        await applicationsApi.applyToJob(jobId, message);
+
+        if (job) {
+          setJob({
+            ...job,
+            hasApplied: true,
+            applicationsCount: (job.applicationsCount || 0) + 1,
+          });
+        }
+        Alert.alert('Success', 'Application submitted successfully!');
+      } catch (error: any) {
+        Alert.alert('Error', error.message || 'Failed to submit application');
       }
-      Alert.alert('Success', 'Application submitted successfully!');
-    } catch (error: any) {
-      Alert.alert('Error', error.message || 'Failed to submit application');
-    }
-  }, [job]);
+    },
+    [job],
+  );
 
   const handleBookmark = useCallback(async () => {
     if (!job) return;
-    
+
     try {
-      const { jobsApi } = await import('../utils/api');
-      const response = await jobsApi.bookmarkJob(job.id);
+      const api = await import('../utils/api');
+      const response = await api.jobsApi.bookmarkJob(job.id);
       setIsBookmarked(response.bookmarked);
     } catch (error: any) {
-      // Revert on error
       setIsBookmarked(!isBookmarked);
       Alert.alert('Error', error.message || 'Failed to update bookmark');
     }
@@ -102,24 +141,32 @@ export const JobDetailScreen = () => {
     const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
     if (diffInSeconds < 60) return 'Just now';
-    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
-    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
-    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`;
+    if (diffInSeconds < 3600)
+      return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+    if (diffInSeconds < 86400)
+      return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+    if (diffInSeconds < 604800)
+      return `${Math.floor(diffInSeconds / 86400)} days ago`;
     return date.toLocaleDateString();
   };
 
   if (loading || !job) {
     return (
-      <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]}>
-        <TopBar
-          canGoBack={true}
-          title="Job Details"
-          showSearch={false}
-          showBell={false}
-          showAvatar={true}
-        />
+      <SafeAreaView style={styles.container}>
+        <View style={styles.header}>
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={styles.headerButton}
+          >
+            <ArrowLeft size={24} color={colors.primaryDark} />
+          </TouchableOpacity>
+          <AppText style={styles.headerTitle}>Job Details</AppText>
+          <View style={styles.headerRight}>
+            <View style={styles.headerButton} />
+          </View>
+        </View>
         <View style={styles.loadingContainer}>
-          <AppText variant="body" color={textSecondaryColor}>
+          <AppText variant="body" color={colors.textSecondary}>
             Loading...
           </AppText>
         </View>
@@ -127,168 +174,475 @@ export const JobDetailScreen = () => {
     );
   }
 
-  return (
-    <SafeAreaView style={[styles.container, { backgroundColor: bgColor }]}>
-      <TopBar
-        canGoBack={true}
-        title="Job Details"
-        showSearch={false}
-        showBell={false}
-        showAvatar={true}
-      />
+  // Dummy data for company and additional sections
+  const companyData = {
+    name: 'TechCraft Solutions',
+    logo: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b546c75f8d-a07ff6401f300531fee2.png',
+    industry: 'Technology & IT Services',
+    rating: 4.5,
+    reviews: 89,
+    employees: '250+',
+    projects: '500+',
+    years: '15+',
+    verified: true,
+  };
 
-      <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollContent}>
-        {/* Header */}
-        <View style={styles.header}>
-          <View style={styles.posterInfo}>
-            <InitialsAvatar
-              name={job.postedBy.name}
-              size={50}
-            />
-            <View style={styles.posterDetails}>
-              <AppText variant="body" style={[styles.posterName, { color: textColor }]}>
-                {job.postedBy.name}
-              </AppText>
-              <AppText variant="caption" color={textSecondaryColor}>
-                Posted {formatTimeAgo(job.postedAt)}
-              </AppText>
-            </View>
-          </View>
-          <TouchableOpacity onPress={handleBookmark} style={styles.bookmarkButton}>
-            <Star 
-              size={28} 
-              color={isBookmarked ? theme.colors.warning : textSecondaryColor}
-              fill={isBookmarked ? theme.colors.warning : 'transparent'}
+  const skills = [
+    'Custom Furniture',
+    'Woodworking',
+    'Blueprint Reading',
+    'Interior Design',
+    'Project Management',
+    'Team Leadership',
+    'Quality Control',
+    'Safety Standards',
+  ];
+
+  const responsibilities = [
+    'Lead and execute custom furniture and carpentry projects',
+    'Read and interpret architectural drawings and specifications',
+    'Supervise and mentor junior carpenters',
+    'Ensure quality standards and safety protocols are maintained',
+    'Collaborate with clients and design teams',
+    'Manage project timelines and material requirements',
+  ];
+
+  const qualifications = [
+    '5-8 years of professional carpentry experience',
+    'Proven portfolio of completed projects',
+    'Strong knowledge of woodworking tools and techniques',
+    'Excellent attention to detail and craftsmanship',
+    'Good communication and client interaction skills',
+    'Ability to work independently and lead teams',
+  ];
+
+  const preferred = [
+    'Certification in carpentry or related field',
+    'Experience with modern woodworking machinery',
+    'Knowledge of CAD software',
+  ];
+
+  const benefits = [
+    { icon: 'shield', title: 'Health Insurance', subtitle: 'Medical coverage' },
+    { icon: 'calendar', title: 'Paid Leave', subtitle: 'Annual & sick leave' },
+    {
+      icon: 'graduation',
+      title: 'Training',
+      subtitle: 'Skill development',
+    },
+    {
+      icon: 'trophy',
+      title: 'Performance Bonus',
+      subtitle: 'Quarterly incentives',
+    },
+  ];
+
+  const similarJobs = [
+    {
+      id: '1',
+      title: 'Junior Carpenter',
+      company: 'BuildPro Industries',
+      location: 'Koramangala, Bangalore',
+      salary: '₹20K - ₹28K',
+      type: 'Full-time',
+      color: '#0EA5E9',
+    },
+    {
+      id: '2',
+      title: 'Furniture Designer',
+      company: 'Design Hub Co.',
+      location: 'Indiranagar, Bangalore',
+      salary: '₹30K - ₹40K',
+      type: 'Full-time',
+      color: '#A855F7',
+    },
+    {
+      id: '3',
+      title: 'Master Carpenter',
+      company: 'Elite Woodworks',
+      location: 'HSR Layout, Bangalore',
+      salary: '₹40K - ₹55K',
+      type: 'Full-time',
+      color: '#F97316',
+    },
+  ];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      {/* Header */}
+      <View style={styles.header}>
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
+          style={styles.headerButton}
+        >
+          <ArrowLeft size={24} color={colors.primaryDark} />
+        </TouchableOpacity>
+        <AppText style={styles.headerTitle}>Job Details</AppText>
+        <View style={styles.headerRight}>
+          <TouchableOpacity style={styles.headerButton}>
+            <Share2 size={20} color={colors.primaryDark} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.headerButton}
+            onPress={handleBookmark}
+          >
+            <Bookmark
+              size={20}
+              color={colors.primaryDark}
+              fill={isBookmarked ? colors.primaryDark : 'transparent'}
             />
           </TouchableOpacity>
         </View>
+      </View>
 
-        {/* Title */}
-        <AppText variant="h1" style={[styles.title, { color: textColor }]}>
-          {job.title}
-        </AppText>
-
-        {/* Meta Tags */}
-        <View style={styles.metaRow}>
-          <View style={[styles.tag, { backgroundColor: theme.colors.primary + '20' }]}>
-            <AppText variant="bodySmall" color={theme.colors.primary} style={styles.tagText}>
-              {job.category}
-            </AppText>
-          </View>
-          <View style={[styles.tag, { backgroundColor: surfaceColor }]}>
-            <AppText variant="bodySmall" color={textColor} style={styles.tagText}>
-              {job.type.replace('-', ' ')}
-            </AppText>
-          </View>
-          {job.isRemote && (
-            <View style={[styles.tag, { backgroundColor: theme.colors.success + '20' }]}>
-              <AppText variant="bodySmall" color={theme.colors.success} style={styles.tagText}>
-                Remote
-              </AppText>
-            </View>
-          )}
-        </View>
-
-        {/* Location & Applications */}
-        <View style={styles.infoRow}>
-          <View style={styles.locationRow}>
-            <MapPin size={16} color={textSecondaryColor} style={{ marginRight: 4 }} />
-            <AppText variant="body" color={textSecondaryColor}>
-              {job.isRemote ? 'Remote' : job.location}
-            </AppText>
-          </View>
-          {job.applicationsCount !== undefined && (
-            <AppText variant="body" color={textSecondaryColor}>
-              • {job.applicationsCount} applications
-            </AppText>
-          )}
-        </View>
-
-        {/* Compensation */}
-        {job.compensation && (
-          <View style={[styles.compensationBox, { backgroundColor: theme.colors.success + '20', borderColor }]}>
-            <AppText variant="body" style={[styles.compensationText, { color: theme.colors.success }]}>
-              {job.compensation}
-            </AppText>
-          </View>
-        )}
-
-        {/* Dates */}
-        {(job.startDate || job.endDate) && (
-          <View style={styles.datesRow}>
-            {job.startDate && (
-              <View style={styles.dateBox}>
-                <AppText variant="caption" color={textSecondaryColor}>Start Date</AppText>
-                <AppText variant="bodySmall" color={textColor}>
-                  {new Date(job.startDate).toLocaleDateString()}
-                </AppText>
-              </View>
-            )}
-            {job.endDate && (
-              <View style={styles.dateBox}>
-                <AppText variant="caption" color={textSecondaryColor}>End Date</AppText>
-                <AppText variant="bodySmall" color={textColor}>
-                  {new Date(job.endDate).toLocaleDateString()}
-                </AppText>
-              </View>
-            )}
-          </View>
-        )}
-
-        {/* Description */}
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Company Header */}
         <View style={styles.section}>
-          <AppText variant="h3" style={[styles.sectionTitle, { color: textColor }]}>
-            Description
-          </AppText>
-          <AppText variant="body" color={textColor} style={styles.description}>
-            {job.description}
-          </AppText>
+          <View style={styles.companyHeader}>
+            <View style={styles.companyLogoContainer}>
+              <Image
+                source={{ uri: companyData.logo }}
+                style={styles.companyLogo}
+                resizeMode="contain"
+              />
+            </View>
+            <View style={styles.companyInfo}>
+              <View style={styles.companyNameRow}>
+                <AppText style={styles.companyName}>{companyData.name}</AppText>
+                {companyData.verified && (
+                  <View style={styles.verifiedBadge}>
+                    <CheckCircle size={12} color={colors.success} />
+                    <AppText style={styles.verifiedText}>Verified</AppText>
+                  </View>
+                )}
+              </View>
+              <AppText style={styles.companyIndustry}>
+                {companyData.industry}
+              </AppText>
+              <View style={styles.companyMeta}>
+                <View style={styles.ratingRow}>
+                  <Star
+                    size={12}
+                    color={colors.goldBadge}
+                    fill={colors.goldBadge}
+                  />
+                  <AppText style={styles.ratingText}>
+                    {companyData.rating}
+                  </AppText>
+                  <AppText style={styles.reviewsText}>
+                    ({companyData.reviews})
+                  </AppText>
+                </View>
+                <AppText style={styles.metaDot}>•</AppText>
+                <AppText style={styles.employeesText}>
+                  {companyData.employees} employees
+                </AppText>
+              </View>
+            </View>
+          </View>
         </View>
 
-        {/* Attachments */}
-        {job.attachments && job.attachments.length > 0 && (
-          <View style={styles.section}>
-            <AppText variant="h3" style={[styles.sectionTitle, { color: textColor }]}>
-              Attachments
+        {/* Job Info Card */}
+        <View style={styles.section}>
+          <AppText style={styles.jobTitle}>Senior Carpenter</AppText>
+          <TouchableOpacity>
+            <AppText style={styles.jobCompany}>{companyData.name}</AppText>
+          </TouchableOpacity>
+
+          <View style={styles.tagsRow}>
+            <View style={[styles.tag, styles.tagFullTime]}>
+              <AppText style={styles.tagTextFullTime}>Full-time</AppText>
+            </View>
+            <View style={[styles.tag, styles.tagOnSite]}>
+              <AppText style={styles.tagTextOnSite}>On-site</AppText>
+            </View>
+            <View style={[styles.tag, styles.tagUrgent]}>
+              <AppText style={styles.tagTextUrgent}>Urgent</AppText>
+            </View>
+          </View>
+
+          <View style={styles.statsGrid}>
+            <View style={styles.statCard}>
+              <View style={styles.statHeader}>
+                <Wallet size={16} color={colors.primaryDark} />
+                <AppText style={styles.statLabel}>Salary</AppText>
+              </View>
+              <AppText style={styles.statValue}>₹35K - ₹45K</AppText>
+              <AppText style={styles.statSubtext}>per month</AppText>
+            </View>
+
+            <View style={styles.statCard}>
+              <View style={styles.statHeader}>
+                <Briefcase size={16} color={colors.primaryDark} />
+                <AppText style={styles.statLabel}>Experience</AppText>
+              </View>
+              <AppText style={styles.statValue}>5-8 Years</AppText>
+              <AppText style={styles.statSubtext}>required</AppText>
+            </View>
+          </View>
+
+          <View style={styles.infoList}>
+            <View style={styles.infoItem}>
+              <MapPin size={20} color={colors.primaryDark} />
+              <View style={styles.infoContent}>
+                <AppText style={styles.infoLabel}>Location</AppText>
+                <AppText style={styles.infoValue}>
+                  Whitefield, Bangalore, Karnataka 560066
+                </AppText>
+              </View>
+            </View>
+
+            <View style={styles.infoItem}>
+              <Clock size={20} color={colors.primaryDark} />
+              <View style={styles.infoContent}>
+                <AppText style={styles.infoLabel}>Posted</AppText>
+                <AppText style={styles.infoValue}>
+                  {formatTimeAgo(job.postedAt)}
+                </AppText>
+              </View>
+            </View>
+
+            <View style={styles.infoItem}>
+              <Users size={20} color={colors.primaryDark} />
+              <View style={styles.infoContent}>
+                <AppText style={styles.infoLabel}>Applicants</AppText>
+                <AppText style={styles.infoValue}>
+                  {job.applicationsCount || 23} professionals applied
+                </AppText>
+              </View>
+            </View>
+          </View>
+        </View>
+
+        {/* Job Description */}
+        <View style={styles.section}>
+          <AppText style={styles.sectionTitle}>Job Description</AppText>
+          <AppText style={styles.descriptionText}>
+            We are seeking an experienced Senior Carpenter to join our
+            construction and interior design team. The ideal candidate will have
+            extensive experience in custom furniture making, interior woodwork,
+            and project management.
+          </AppText>
+          <AppText style={styles.descriptionText}>
+            As a Senior Carpenter, you will be responsible for leading carpentry
+            projects from conception to completion, ensuring high-quality
+            craftsmanship and timely delivery. You will work closely with our
+            design team and clients to bring their visions to life.
+          </AppText>
+
+          <View style={styles.subsection}>
+            <AppText style={styles.subsectionTitle}>
+              Key Responsibilities:
             </AppText>
-            {job.attachments.map((attachment) => (
-              <TouchableOpacity
-                key={attachment.id}
-                style={[styles.attachmentItem, { backgroundColor: surfaceColor, borderColor }]}
-                onPress={() => Linking.openURL(attachment.url)}
-              >
-                <View style={styles.attachmentContent}>
-                  <Paperclip size={16} color={textColor} style={{ marginRight: 8 }} />
-                  <AppText variant="bodySmall" color={textColor}>
-                    {attachment.fileName}
+            {responsibilities.map((item, index) => (
+              <View key={index} style={styles.listItem}>
+                <CheckCircle
+                  size={16}
+                  color={colors.success}
+                  style={styles.listIcon}
+                />
+                <AppText style={styles.listText}>{item}</AppText>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Requirements & Skills */}
+        <View style={styles.section}>
+          <AppText style={styles.sectionTitle}>Requirements & Skills</AppText>
+
+          <View style={styles.subsection}>
+            <AppText style={styles.smallSectionTitle}>Required Skills:</AppText>
+            <View style={styles.skillsContainer}>
+              {skills.map((skill, index) => (
+                <View key={index} style={styles.skillTag}>
+                  <AppText style={styles.skillText}>{skill}</AppText>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View style={styles.subsection}>
+            <AppText style={styles.smallSectionTitle}>Qualifications:</AppText>
+            {qualifications.map((item, index) => (
+              <View key={index} style={styles.listItem}>
+                <Circle
+                  size={6}
+                  color={colors.primaryDark}
+                  fill={colors.primaryDark}
+                  style={styles.bulletIcon}
+                />
+                <AppText style={styles.qualificationText}>{item}</AppText>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.subsection}>
+            <AppText style={styles.smallSectionTitle}>Preferred:</AppText>
+            {preferred.map((item, index) => (
+              <View key={index} style={styles.listItem}>
+                <Plus
+                  size={12}
+                  color={colors.success}
+                  style={styles.listIcon}
+                />
+                <AppText style={styles.preferredText}>{item}</AppText>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Benefits & Perks */}
+        <View style={styles.section}>
+          <AppText style={styles.sectionTitle}>Benefits & Perks</AppText>
+          <View style={styles.benefitsGrid}>
+            {benefits.map((benefit, index) => (
+              <View key={index} style={styles.benefitCard}>
+                <View style={styles.benefitIcon}>
+                  {benefit.icon === 'shield' && (
+                    <Shield size={20} color={colors.success} />
+                  )}
+                  {benefit.icon === 'calendar' && (
+                    <Calendar size={20} color={colors.success} />
+                  )}
+                  {benefit.icon === 'graduation' && (
+                    <GraduationCap size={20} color={colors.success} />
+                  )}
+                  {benefit.icon === 'trophy' && (
+                    <Trophy size={20} color={colors.success} />
+                  )}
+                </View>
+                <View style={styles.benefitContent}>
+                  <AppText style={styles.benefitTitle}>{benefit.title}</AppText>
+                  <AppText style={styles.benefitSubtitle}>
+                    {benefit.subtitle}
                   </AppText>
+                </View>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* About Company */}
+        <View style={styles.section}>
+          <AppText style={styles.sectionTitle}>
+            About {companyData.name}
+          </AppText>
+          <AppText style={styles.descriptionText}>
+            TechCraft Solutions is a leading construction and interior design
+            company specializing in residential and commercial projects. With
+            over 15 years of experience, we pride ourselves on delivering
+            exceptional quality and innovative designs.
+          </AppText>
+
+          <View style={styles.companyStats}>
+            <View style={styles.companyStatItem}>
+              <AppText style={styles.companyStatValue}>
+                {companyData.employees}
+              </AppText>
+              <AppText style={styles.companyStatLabel}>Employees</AppText>
+            </View>
+            <View style={styles.companyStatItem}>
+              <AppText style={styles.companyStatValue}>
+                {companyData.projects}
+              </AppText>
+              <AppText style={styles.companyStatLabel}>Projects</AppText>
+            </View>
+            <View style={styles.companyStatItem}>
+              <AppText style={styles.companyStatValue}>
+                {companyData.years}
+              </AppText>
+              <AppText style={styles.companyStatLabel}>Years</AppText>
+            </View>
+          </View>
+
+          <TouchableOpacity style={styles.viewProfileButton}>
+            <AppText style={styles.viewProfileText}>
+              View Company Profile
+            </AppText>
+            <ChevronRight size={16} color={colors.primary} />
+          </TouchableOpacity>
+        </View>
+
+        {/* Similar Jobs */}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <AppText style={styles.sectionTitle}>Similar Jobs</AppText>
+            <TouchableOpacity>
+              <AppText style={styles.viewAllText}>View All</AppText>
+            </TouchableOpacity>
+          </View>
+
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.similarJobsScroll}
+          >
+            {similarJobs.map(similarJob => (
+              <TouchableOpacity
+                key={similarJob.id}
+                style={styles.similarJobCard}
+              >
+                <View style={styles.similarJobHeader}>
+                  <View
+                    style={[
+                      styles.similarJobIcon,
+                      { backgroundColor: similarJob.color },
+                    ]}
+                  >
+                    <Hammer size={20} color="#FFFFFF" />
+                  </View>
+                  <View style={styles.similarJobInfo}>
+                    <AppText style={styles.similarJobTitle}>
+                      {similarJob.title}
+                    </AppText>
+                    <AppText style={styles.similarJobCompany}>
+                      {similarJob.company}
+                    </AppText>
+                  </View>
+                </View>
+                <View style={styles.similarJobLocation}>
+                  <MapPin size={12} color={colors.textSecondary} />
+                  <AppText style={styles.similarJobLocationText}>
+                    {similarJob.location}
+                  </AppText>
+                </View>
+                <View style={styles.similarJobFooter}>
+                  <AppText style={styles.similarJobSalary}>
+                    {similarJob.salary}
+                  </AppText>
+                  <View style={styles.similarJobTypeTag}>
+                    <AppText style={styles.similarJobTypeText}>
+                      {similarJob.type}
+                    </AppText>
+                  </View>
                 </View>
               </TouchableOpacity>
             ))}
-          </View>
-        )}
-
-        {/* Apply Button */}
-        <View style={styles.applySection}>
-          {job.hasApplied ? (
-            <View style={[styles.appliedBadge, { backgroundColor: theme.colors.success + '20' }]}>
-              <View style={styles.appliedContent}>
-                <Check size={20} color={theme.colors.success} style={{ marginRight: 8 }} />
-                <AppText variant="body" color={theme.colors.success} style={styles.appliedText}>
-                  You have applied for this job
-                </AppText>
-              </View>
-            </View>
-          ) : (
-            <AppButton
-              title="Apply Now"
-              variant="primary"
-              onPress={handleApply}
-              style={styles.applyButton}
-            />
-          )}
+          </ScrollView>
         </View>
+
+        {/* Bottom spacing for fixed button */}
+        <View style={styles.bottomSpacing} />
       </ScrollView>
+
+      {/* Fixed Apply Button */}
+      <View style={styles.applyButtonContainer}>
+        {job.hasApplied ? (
+          <TouchableOpacity style={styles.appliedButton} disabled>
+            <CheckCircle size={20} color={colors.textSecondary} />
+            <AppText style={styles.appliedButtonText}>Applied</AppText>
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity style={styles.applyButton} onPress={handleApply}>
+            <Send size={20} color="#FFFFFF" />
+            <AppText style={styles.applyButtonText}>Apply Now</AppText>
+          </TouchableOpacity>
+        )}
+      </View>
 
       {/* Apply Modal */}
       <ApplyJobModal
@@ -309,127 +663,488 @@ export const JobDetailScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    backgroundColor: colors.panel,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  headerButton: {
+    padding: 4,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.primary,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
-    padding: theme.spacing.lg,
+  section: {
+    backgroundColor: colors.panel,
+    paddingHorizontal: 16,
+    paddingVertical: 20,
+    marginTop: 8,
   },
-  header: {
+  companyHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: theme.spacing.md,
+    gap: 16,
   },
-  posterInfo: {
+  companyLogoContainer: {
+    width: 64,
+    height: 64,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
+    padding: 8,
+  },
+  companyLogo: {
+    width: '100%',
+    height: '100%',
+  },
+  companyInfo: {
+    flex: 1,
+  },
+  companyNameRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    flex: 1,
+    justifyContent: 'space-between',
+    marginBottom: 4,
   },
-  posterDetails: {
-    marginLeft: theme.spacing.md,
-    flex: 1,
-  },
-  posterName: {
-    fontWeight: '600',
-    marginBottom: theme.spacing.xs,
-  },
-  bookmarkButton: {
-    padding: theme.spacing.xs,
-  },
-  title: {
+  companyName: {
+    fontSize: 18,
     fontWeight: '700',
-    marginBottom: theme.spacing.md,
+    color: colors.primary,
   },
-  metaRow: {
+  verifiedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: colors.greenBg,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+  },
+  verifiedText: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: colors.greenText,
+  },
+  companyIndustry: {
+    fontSize: 14,
+    color: colors.textSecondary,
+    marginBottom: 8,
+  },
+  companyMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  ratingText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+  },
+  reviewsText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  metaDot: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  employeesText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  jobTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.primary,
+    marginBottom: 8,
+  },
+  jobCompany: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: colors.primary,
+    marginBottom: 12,
+  },
+  tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: theme.spacing.sm,
-    marginBottom: theme.spacing.md,
+    gap: 8,
+    marginBottom: 16,
   },
   tag: {
-    paddingHorizontal: theme.spacing.md,
-    paddingVertical: theme.spacing.xs,
-    borderRadius: theme.borderRadius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
   },
-  tagText: {
-    fontWeight: '600',
+  tagFullTime: {
+    backgroundColor: 'rgba(14, 165, 233, 0.1)',
   },
-  infoRow: {
+  tagTextFullTime: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: '#0EA5E9',
+  },
+  tagOnSite: {
+    backgroundColor: colors.greenBg,
+  },
+  tagTextOnSite: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.greenText,
+  },
+  tagUrgent: {
+    backgroundColor: 'rgba(0, 112, 192, 0.1)',
+  },
+  tagTextUrgent: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.primary,
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    gap: 16,
+    marginBottom: 16,
+  },
+  statCard: {
+    flex: 1,
+    backgroundColor: colors.background,
+    borderRadius: 12,
+    padding: 16,
+  },
+  statHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: theme.spacing.md,
+    gap: 8,
+    marginBottom: 8,
   },
-  compensationBox: {
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 1,
-    marginBottom: theme.spacing.md,
+  statLabel: {
+    fontSize: 12,
+    color: colors.textSecondary,
   },
-  compensationText: {
+  statValue: {
+    fontSize: 18,
     fontWeight: '700',
+    color: colors.primary,
+    marginBottom: 2,
   },
-  datesRow: {
+  statSubtext: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  infoList: {
+    gap: 12,
+  },
+  infoItem: {
     flexDirection: 'row',
-    gap: theme.spacing.md,
-    marginBottom: theme.spacing.lg,
+    alignItems: 'flex-start',
+    gap: 12,
   },
-  dateBox: {
+  infoContent: {
     flex: 1,
-    padding: theme.spacing.md,
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.borderRadius.md,
   },
-  section: {
-    marginBottom: theme.spacing.xl,
+  infoLabel: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.primary,
+    marginBottom: 2,
+  },
+  infoValue: {
+    fontSize: 14,
+    color: colors.textSecondary,
   },
   sectionTitle: {
+    fontSize: 18,
     fontWeight: '700',
-    marginBottom: theme.spacing.sm,
+    color: colors.primary,
+    marginBottom: 12,
   },
-  description: {
-    lineHeight: 24,
+  descriptionText: {
+    fontSize: 14,
+    color: colors.textPrimary,
+    lineHeight: 22,
+    marginBottom: 12,
   },
-  attachmentItem: {
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    borderWidth: 1,
-    marginBottom: theme.spacing.sm,
+  subsection: {
+    marginTop: 16,
   },
-  applySection: {
-    marginTop: theme.spacing.xl,
-    paddingTop: theme.spacing.xl,
+  subsectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+    marginBottom: 8,
+  },
+  listItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+    marginBottom: 8,
+  },
+  listIcon: {
+    marginTop: 4,
+  },
+  bulletIcon: {
+    marginTop: 8,
+  },
+  listText: {
+    flex: 1,
+    fontSize: 14,
+    color: colors.textPrimary,
+    lineHeight: 22,
+  },
+  smallSectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+    marginBottom: 8,
+  },
+  skillsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  skillTag: {
+    backgroundColor: colors.background,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  skillText: {
+    fontSize: 14,
+    color: colors.primary,
+  },
+  qualificationText: {
+    flex: 1,
+    fontSize: 14,
+    color: colors.textPrimary,
+    lineHeight: 22,
+  },
+  preferredText: {
+    flex: 1,
+    fontSize: 14,
+    color: colors.textSecondary,
+    lineHeight: 22,
+  },
+  benefitsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  benefitCard: {
+    width: (width - 56) / 2,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    backgroundColor: colors.background,
+    padding: 12,
+    borderRadius: 8,
+  },
+  benefitIcon: {
+    marginTop: 2,
+  },
+  benefitContent: {
+    flex: 1,
+  },
+  benefitTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+    marginBottom: 2,
+  },
+  benefitSubtitle: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  companyStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 12,
+    marginVertical: 12,
+  },
+  companyStatItem: {
+    alignItems: 'center',
+  },
+  companyStatValue: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: colors.primary,
+    marginBottom: 4,
+  },
+  companyStatLabel: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  viewProfileButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: colors.background,
+    paddingVertical: 12,
+    borderRadius: 8,
+  },
+  viewProfileText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  viewAllText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.secondary,
+  },
+  similarJobsScroll: {
+    marginLeft: -16,
+    paddingLeft: 16,
+  },
+  similarJobCard: {
+    width: 288,
+    backgroundColor: colors.background,
+    borderRadius: 12,
+    padding: 16,
+    marginRight: 12,
+  },
+  similarJobHeader: {
+    flexDirection: 'row',
+    gap: 12,
+    marginBottom: 12,
+  },
+  similarJobIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  similarJobInfo: {
+    flex: 1,
+  },
+  similarJobTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.primary,
+    marginBottom: 4,
+  },
+  similarJobCompany: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  similarJobLocation: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
+  },
+  similarJobLocationText: {
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  similarJobFooter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  similarJobSalary: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.primary,
+  },
+  similarJobTypeTag: {
+    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+  },
+  similarJobTypeText: {
+    fontSize: 12,
+    color: '#0EA5E9',
+  },
+  applyButtonContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: colors.panel,
     borderTopWidth: 1,
-    borderTopColor: theme.colors.border,
+    borderTopColor: colors.border,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 5,
   },
   applyButton: {
-    width: '100%',
-  },
-  appliedBadge: {
-    padding: theme.spacing.md,
-    borderRadius: theme.borderRadius.md,
-    alignItems: 'center',
-  },
-  locationRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: colors.secondary,
+    paddingVertical: 14,
+    borderRadius: 8,
+    shadowColor: colors.secondary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
   },
-  attachmentContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  appliedContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  appliedText: {
+  applyButtonText: {
+    fontSize: 16,
     fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  appliedButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#D1D5DB',
+    paddingVertical: 14,
+    borderRadius: 8,
+  },
+  appliedButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+  bottomSpacing: {
+    height: 100,
   },
 });
-

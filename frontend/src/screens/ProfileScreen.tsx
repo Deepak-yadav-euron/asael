@@ -46,14 +46,62 @@ import {
 const { width } = Dimensions.get('window');
 
 const mockPosts = [
-  { id: '1', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png', likes: 1200, comments: 89 },
-  { id: '2', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png', likes: 956, comments: 67 },
-  { id: '3', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png', likes: 2100, comments: 145 },
-  { id: '4', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png', likes: 1800, comments: 112 },
-  { id: '5', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png', likes: 1500, comments: 98 },
-  { id: '6', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png', likes: 890, comments: 54 },
-  { id: '7', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png', likes: 743, comments: 42 },
-  { id: '8', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png', likes: 1100, comments: 76 },
+  {
+    id: '1',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png',
+    likes: 1200,
+    comments: 89,
+  },
+  {
+    id: '2',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png',
+    likes: 956,
+    comments: 67,
+  },
+  {
+    id: '3',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png',
+    likes: 2100,
+    comments: 145,
+  },
+  {
+    id: '4',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png',
+    likes: 1800,
+    comments: 112,
+  },
+  {
+    id: '5',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png',
+    likes: 1500,
+    comments: 98,
+  },
+  {
+    id: '6',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png',
+    likes: 890,
+    comments: 54,
+  },
+  {
+    id: '7',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png',
+    likes: 743,
+    comments: 42,
+  },
+  {
+    id: '8',
+    image:
+      'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png',
+    likes: 1100,
+    comments: 76,
+  },
 ];
 
 export const ProfileScreen = () => {
@@ -70,7 +118,8 @@ export const ProfileScreen = () => {
           </TouchableOpacity>
           <AppText style={styles.headerTitle}>My Profile</AppText>
           <View style={styles.headerRight}>
-            <TouchableOpacity 
+            {/* Chat Icon - Commented out as requested */}
+            {/* <TouchableOpacity
               style={styles.headerIconButton}
               onPress={() => {
                 // Navigate to a messages list or chat screen
@@ -83,7 +132,7 @@ export const ProfileScreen = () => {
               }}
             >
               <MessageCircle size={24} color="#FFFFFF" />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <TouchableOpacity>
               <MoreVertical size={24} color="#FFFFFF" />
             </TouchableOpacity>
@@ -91,16 +140,16 @@ export const ProfileScreen = () => {
         </View>
       </View>
 
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scrollView}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Profile Card */}
         <View style={styles.profileCard}>
           <View style={styles.profileContent}>
             {/* Avatar */}
             <View style={styles.avatarContainer}>
-              <InitialsAvatar
-                name="Rajesh Kumar"
-                size={120}
-              />
+              <InitialsAvatar name="Rajesh Kumar" size={120} />
               <View style={styles.badgeContainer}>
                 <Gem size={18} color={theme.colors.primaryDark} />
               </View>
@@ -111,12 +160,18 @@ export const ProfileScreen = () => {
 
             {/* Name & Title */}
             <AppText style={styles.name}>Rajesh Kumar</AppText>
-            <AppText style={styles.title}>Master Carpenter & Furniture Designer</AppText>
+            <AppText style={styles.title}>
+              Master Carpenter & Furniture Designer
+            </AppText>
 
             {/* Rating & Availability */}
             <View style={styles.ratingRow}>
               <View style={styles.ratingGroup}>
-                <Star size={14} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                <Star
+                  size={14}
+                  color={theme.colors.badge.gold}
+                  fill={theme.colors.badge.gold}
+                />
                 <AppText style={styles.rating}>4.9</AppText>
                 <AppText style={styles.reviews}>(234 reviews)</AppText>
               </View>
@@ -128,12 +183,17 @@ export const ProfileScreen = () => {
 
             {/* Bio */}
             <AppText style={styles.bio}>
-              Professional carpenter with 12+ years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles.
+              Professional carpenter with 12+ years of experience in custom
+              furniture design and interior woodwork. Specialized in modern and
+              traditional styles.
             </AppText>
 
             {/* Edit Button */}
             <TouchableOpacity
-              style={[styles.editButton, { backgroundColor: theme.colors.secondary }]}
+              style={[
+                styles.editButton,
+                { backgroundColor: theme.colors.secondary },
+              ]}
               onPress={() => navigation.navigate('ProfileCreation')}
             >
               <Edit size={18} color="#FFFFFF" />
@@ -156,7 +216,9 @@ export const ProfileScreen = () => {
               <AppText style={styles.statLabel}>Following</AppText>
             </View>
             <View style={styles.statItem}>
-              <AppText style={[styles.statNumber, styles.ratingStat]}>4.9</AppText>
+              <AppText style={[styles.statNumber, styles.ratingStat]}>
+                4.9
+              </AppText>
               <AppText style={styles.statLabel}>Rating</AppText>
             </View>
           </View>
@@ -164,7 +226,7 @@ export const ProfileScreen = () => {
 
         {/* Quick Actions */}
         <View style={styles.quickActions}>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.actionButton}
             onPress={() => navigation.navigate('CreateJob')}
           >
@@ -202,8 +264,20 @@ export const ProfileScreen = () => {
             style={[styles.tab, activeTab === 'Posts' && styles.tabActive]}
             onPress={() => setActiveTab('Posts')}
           >
-            <Grid3x3 size={16} color={activeTab === 'Posts' ? theme.colors.primary : theme.colors.text.secondary} />
-            <AppText style={[styles.tabText, activeTab === 'Posts' && styles.tabTextActive]}>
+            <Grid3x3
+              size={16}
+              color={
+                activeTab === 'Posts'
+                  ? theme.colors.primary
+                  : theme.colors.text.secondary
+              }
+            />
+            <AppText
+              style={[
+                styles.tabText,
+                activeTab === 'Posts' && styles.tabTextActive,
+              ]}
+            >
               Posts
             </AppText>
           </TouchableOpacity>
@@ -211,8 +285,20 @@ export const ProfileScreen = () => {
             style={[styles.tab, activeTab === 'About' && styles.tabActive]}
             onPress={() => setActiveTab('About')}
           >
-            <User size={16} color={activeTab === 'About' ? theme.colors.primary : theme.colors.text.secondary} />
-            <AppText style={[styles.tabText, activeTab === 'About' && styles.tabTextActive]}>
+            <User
+              size={16}
+              color={
+                activeTab === 'About'
+                  ? theme.colors.primary
+                  : theme.colors.text.secondary
+              }
+            />
+            <AppText
+              style={[
+                styles.tabText,
+                activeTab === 'About' && styles.tabTextActive,
+              ]}
+            >
               About
             </AppText>
           </TouchableOpacity>
@@ -220,8 +306,20 @@ export const ProfileScreen = () => {
             style={[styles.tab, activeTab === 'Reviews' && styles.tabActive]}
             onPress={() => setActiveTab('Reviews')}
           >
-            <Star size={16} color={activeTab === 'Reviews' ? theme.colors.primary : theme.colors.text.secondary} />
-            <AppText style={[styles.tabText, activeTab === 'Reviews' && styles.tabTextActive]}>
+            <Star
+              size={16}
+              color={
+                activeTab === 'Reviews'
+                  ? theme.colors.primary
+                  : theme.colors.text.secondary
+              }
+            />
+            <AppText
+              style={[
+                styles.tabText,
+                activeTab === 'Reviews' && styles.tabTextActive,
+              ]}
+            >
               Reviews
             </AppText>
           </TouchableOpacity>
@@ -230,24 +328,34 @@ export const ProfileScreen = () => {
         {/* Tab Content */}
         {activeTab === 'Posts' && (
           <View style={styles.postsGrid}>
-            {mockPosts.map((post) => (
+            {mockPosts.map(post => (
               <TouchableOpacity key={post.id} style={styles.postItem}>
                 <Image source={{ uri: post.image }} style={styles.postImage} />
                 <View style={styles.postOverlay}>
                   <View style={styles.postStat}>
                     <Heart size={12} color="#FFFFFF" fill="#FFFFFF" />
                     <AppText style={styles.postStatText}>
-                      {post.likes > 1000 ? `${(post.likes / 1000).toFixed(1)}K` : post.likes}
+                      {post.likes > 1000
+                        ? `${(post.likes / 1000).toFixed(1)}K`
+                        : post.likes}
                     </AppText>
                   </View>
                   <View style={styles.postStat}>
                     <MessageCircle size={12} color="#FFFFFF" />
-                    <AppText style={styles.postStatText}>{post.comments}</AppText>
+                    <AppText style={styles.postStatText}>
+                      {post.comments}
+                    </AppText>
                   </View>
                 </View>
               </TouchableOpacity>
             ))}
-            <View style={[styles.postItem, styles.morePostsCard, styles.morePostsGradient]}>
+            <View
+              style={[
+                styles.postItem,
+                styles.morePostsCard,
+                styles.morePostsGradient,
+              ]}
+            >
               <AppText style={styles.morePostsNumber}>+226</AppText>
               <AppText style={styles.morePostsText}>More Posts</AppText>
             </View>
@@ -259,7 +367,10 @@ export const ProfileScreen = () => {
             <View style={styles.aboutSection}>
               <AppText style={styles.sectionTitle}>About Me</AppText>
               <AppText style={styles.sectionText}>
-                Professional carpenter with over 12 years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles with attention to detail and quality craftsmanship.
+                Professional carpenter with over 12 years of experience in
+                custom furniture design and interior woodwork. Specialized in
+                modern and traditional styles with attention to detail and
+                quality craftsmanship.
               </AppText>
             </View>
 
@@ -271,7 +382,9 @@ export const ProfileScreen = () => {
                 </View>
                 <View style={styles.detailContent}>
                   <AppText style={styles.detailLabel}>Location</AppText>
-                  <AppText style={styles.detailValue}>Indiranagar, Bangalore, Karnataka</AppText>
+                  <AppText style={styles.detailValue}>
+                    Indiranagar, Bangalore, Karnataka
+                  </AppText>
                 </View>
               </View>
               <View style={styles.detailItem}>
@@ -307,15 +420,28 @@ export const ProfileScreen = () => {
                 </View>
                 <View style={styles.detailContent}>
                   <AppText style={styles.detailLabel}>Verification</AppText>
-                  <AppText style={[styles.detailValue, { color: '#059669' }]}>Verified Professional</AppText>
+                  <AppText style={[styles.detailValue, { color: '#059669' }]}>
+                    Verified Professional
+                  </AppText>
                 </View>
               </View>
             </View>
 
             <View style={styles.skillsSection}>
-              <AppText style={styles.sectionTitle}>Skills & Specializations</AppText>
+              <AppText style={styles.sectionTitle}>
+                Skills & Specializations
+              </AppText>
               <View style={styles.skillsList}>
-                {['Custom Furniture', 'Interior Design', 'Woodworking', 'Renovation', 'Installation', 'Repair', 'Consultation', '3D Design'].map((skill) => (
+                {[
+                  'Custom Furniture',
+                  'Interior Design',
+                  'Woodworking',
+                  'Renovation',
+                  'Installation',
+                  'Repair',
+                  'Consultation',
+                  '3D Design',
+                ].map(skill => (
                   <View key={skill} style={styles.skillTag}>
                     <AppText style={styles.skillText}>{skill}</AppText>
                   </View>
@@ -326,7 +452,7 @@ export const ProfileScreen = () => {
             <View style={styles.languagesSection}>
               <AppText style={styles.sectionTitle}>Languages</AppText>
               <View style={styles.skillsList}>
-                {['English', 'Hindi', 'Kannada', 'Tamil'].map((lang) => (
+                {['English', 'Hindi', 'Kannada', 'Tamil'].map(lang => (
                   <View key={lang} style={styles.skillTag}>
                     <AppText style={styles.skillText}>{lang}</AppText>
                   </View>
@@ -342,11 +468,18 @@ export const ProfileScreen = () => {
               <AppText style={styles.ratingLarge}>4.9</AppText>
               <View style={styles.ratingDetails}>
                 <View style={styles.starsRow}>
-                  {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} size={16} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                  {[1, 2, 3, 4, 5].map(i => (
+                    <Star
+                      key={i}
+                      size={16}
+                      color={theme.colors.badge.gold}
+                      fill={theme.colors.badge.gold}
+                    />
                   ))}
                 </View>
-                <AppText style={styles.reviewsCount}>Based on 234 reviews</AppText>
+                <AppText style={styles.reviewsCount}>
+                  Based on 234 reviews
+                </AppText>
               </View>
             </View>
 
@@ -357,11 +490,16 @@ export const ProfileScreen = () => {
                 { stars: 3, count: 7, percent: 3 },
                 { stars: 2, count: 3, percent: 1 },
                 { stars: 1, count: 2, percent: 1 },
-              ].map((item) => (
+              ].map(item => (
                 <View key={item.stars} style={styles.ratingBar}>
                   <AppText style={styles.ratingBarLabel}>{item.stars}★</AppText>
                   <View style={styles.ratingBarBg}>
-                    <View style={[styles.ratingBarFill, { width: `${item.percent}%` }]} />
+                    <View
+                      style={[
+                        styles.ratingBarFill,
+                        { width: `${item.percent}%` },
+                      ]}
+                    />
                   </View>
                   <AppText style={styles.ratingBarCount}>{item.count}</AppText>
                 </View>
@@ -370,30 +508,38 @@ export const ProfileScreen = () => {
 
             <View style={styles.reviewsList}>
               <View style={styles.reviewItem}>
-                <InitialsAvatar
-                  name="Sneha Reddy"
-                  size={48}
-                />
+                <InitialsAvatar name="Sneha Reddy" size={48} />
                 <View style={styles.reviewContent}>
                   <View style={styles.reviewHeader}>
                     <AppText style={styles.reviewerName}>Sneha Reddy</AppText>
                     <View style={styles.reviewStars}>
-                      {[1, 2, 3, 4, 5].map((i) => (
-                        <Star key={i} size={12} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                      {[1, 2, 3, 4, 5].map(i => (
+                        <Star
+                          key={i}
+                          size={12}
+                          color={theme.colors.badge.gold}
+                          fill={theme.colors.badge.gold}
+                        />
                       ))}
                     </View>
                   </View>
                   <AppText style={styles.reviewTime}>2 days ago</AppText>
                   <AppText style={styles.reviewText}>
-                    Excellent work! Rajesh created a beautiful custom dining set for our home. The quality is outstanding and he completed it ahead of schedule. Highly recommended!
+                    Excellent work! Rajesh created a beautiful custom dining set
+                    for our home. The quality is outstanding and he completed it
+                    ahead of schedule. Highly recommended!
                   </AppText>
                   <View style={styles.reviewImages}>
                     <Image
-                      source={{ uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png' }}
+                      source={{
+                        uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png',
+                      }}
                       style={styles.reviewImage}
                     />
                     <Image
-                      source={{ uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png' }}
+                      source={{
+                        uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png',
+                      }}
                       style={styles.reviewImage}
                     />
                   </View>
@@ -412,31 +558,47 @@ export const ProfileScreen = () => {
 
         {/* Achievements */}
         <View style={styles.achievementsCard}>
-          <AppText style={styles.achievementsTitle}>Achievements & Badges</AppText>
+          <AppText style={styles.achievementsTitle}>
+            Achievements & Badges
+          </AppText>
           <View style={styles.achievementsGrid}>
             <View style={styles.achievementItem}>
-              <View style={[styles.achievementIcon, { backgroundColor: theme.colors.badge.diamond }]}>
+              <View
+                style={[
+                  styles.achievementIcon,
+                  { backgroundColor: theme.colors.badge.diamond },
+                ]}
+              >
                 <Gem size={32} color="#FFFFFF" />
               </View>
               <AppText style={styles.achievementLabel}>Diamond</AppText>
               <AppText style={styles.achievementSubLabel}>Level</AppText>
             </View>
             <View style={styles.achievementItem}>
-              <View style={[styles.achievementIcon, { backgroundColor: theme.colors.badge.gold }]}>
+              <View
+                style={[
+                  styles.achievementIcon,
+                  { backgroundColor: theme.colors.badge.gold },
+                ]}
+              >
                 <Trophy size={32} color="#FFFFFF" />
               </View>
               <AppText style={styles.achievementLabel}>Top Rated</AppText>
               <AppText style={styles.achievementSubLabel}>2024</AppText>
             </View>
             <View style={styles.achievementItem}>
-              <View style={[styles.achievementIcon, { backgroundColor: '#10B981' }]}>
+              <View
+                style={[styles.achievementIcon, { backgroundColor: '#10B981' }]}
+              >
                 <CheckCircle size={32} color="#FFFFFF" />
               </View>
               <AppText style={styles.achievementLabel}>Verified</AppText>
               <AppText style={styles.achievementSubLabel}>Pro</AppText>
             </View>
             <View style={styles.achievementItem}>
-              <View style={[styles.achievementIcon, { backgroundColor: '#A855F7' }]}>
+              <View
+                style={[styles.achievementIcon, { backgroundColor: '#A855F7' }]}
+              >
                 <Award size={32} color="#FFFFFF" />
               </View>
               <AppText style={styles.achievementLabel}>Expert</AppText>
@@ -496,6 +658,8 @@ const styles = StyleSheet.create({
   avatarContainer: {
     position: 'relative',
     marginBottom: 16,
+    width: 120,
+    height: 120,
   },
   avatar: {
     width: 112,
@@ -506,7 +670,7 @@ const styles = StyleSheet.create({
   },
   badgeContainer: {
     position: 'absolute',
-    bottom: -8,
+    top: -8,
     right: -8,
     width: 48,
     height: 48,
@@ -520,13 +684,13 @@ const styles = StyleSheet.create({
   },
   cameraButton: {
     position: 'absolute',
-    bottom: 0,
-    right: 0,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    bottom: -4,
+    right: -4,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     backgroundColor: theme.colors.primary,
-    borderWidth: 4,
+    borderWidth: 3,
     borderColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
@@ -728,8 +892,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   morePostsGradient: {
-    width: '100%',
-    height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: theme.colors.primary,

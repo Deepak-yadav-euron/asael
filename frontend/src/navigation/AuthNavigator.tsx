@@ -2,7 +2,7 @@
  * Main navigator (stack)
  * Handles the entire app flow without authentication (CURRENTLY)
  * Includes: Splash, Onboarding, and all main app screens
- * 
+ *
  * TO RESTORE AUTH:
  * - Comment out the imports and screens marked "WITHOUT AUTH"
  * - Uncomment the code marked "WITH AUTH ONLY"
@@ -28,6 +28,7 @@ import { JobDetailScreen } from '../screens/JobDetailScreen';
 import { ChatScreen } from '../screens/ChatScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { TalentShowcaseScreen } from '../screens/TalentShowcaseScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
 // ==================== END WITHOUT AUTH ====================
 
 // ==================== WITHOUT AUTH: Extended type definition ====================
@@ -48,6 +49,7 @@ export type AuthStackParamList = {
   Chat: { enquiryId: string };
   Notifications: undefined;
   CreatePost: undefined;
+  Settings: undefined;
 };
 // ==================== END WITHOUT AUTH ====================
 
@@ -76,7 +78,7 @@ export const AuthNavigator = () => {
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />
       <Stack.Screen name="OTPVerification" component={OTPVerificationScreen} />
-      
+
       {/* ==================== WITHOUT AUTH: Main app screens ==================== */}
       <Stack.Screen name="MainTabs" component={BottomTabs} />
       <Stack.Screen
@@ -143,8 +145,14 @@ export const AuthNavigator = () => {
           presentation: 'card',
         }}
       />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          presentation: 'card',
+        }}
+      />
       {/* ==================== END WITHOUT AUTH ==================== */}
     </Stack.Navigator>
   );
 };
-
