@@ -11,6 +11,9 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  Share,
+  Alert,
+  Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -28,7 +31,6 @@ import {
   Settings,
   Share2,
   QrCode,
-  TrendingUp,
   Grid3x3,
   User,
   MapPin,
@@ -38,9 +40,9 @@ import {
   CheckCircle,
   Heart,
   MessageCircle,
-  ChevronRight,
   Trophy,
   Award,
+  X,
 } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
@@ -107,6 +109,37 @@ const mockPosts = [
 export const ProfileScreen = () => {
   const navigation = useNavigation<any>();
   const [activeTab, setActiveTab] = useState('Posts');
+  const [showQRModal, setShowQRModal] = useState(false);
+
+  const handleShare = async () => {
+    try {
+      const result = await Share.share({
+        message:
+          'Check out my profile on Asael! 🌟\n\nRajesh Kumar - Master Carpenter & Furniture Designer\nRating: 4.9/5 ⭐\n150+ Jobs Completed\n\nDownload the Asael app to connect with skilled professionals.',
+        title: 'Share Profile',
+      });
+
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          console.log('Shared with activity type:', result.activityType);
+        } else {
+          console.log('Profile shared successfully');
+        }
+      } else if (result.action === Share.dismissedAction) {
+        console.log('Share dismissed');
+      }
+    } catch (error) {
+      Alert.alert('Error', 'Failed to share profile. Please try again.');
+    }
+  };
+
+  const handleShowQR = () => {
+    setShowQRModal(true);
+  };
+
+  const handleCloseQR = () => {
+    setShowQRModal(false);
+  };
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -244,13 +277,13 @@ export const ProfileScreen = () => {
             </View>
             <AppText style={styles.actionLabel}>Settings</AppText>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.actionButton}>
+          <TouchableOpacity style={styles.actionButton} onPress={handleShare}>
             <View style={styles.actionIcon}>
               <Share2 size={20} color={theme.colors.primaryDark} />
             </View>
             <AppText style={styles.actionLabel}>Share</AppText>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.actionButton}>
+          <TouchableOpacity style={styles.actionButton} onPress={handleShowQR}>
             <View style={styles.actionIcon}>
               <QrCode size={20} color={theme.colors.primaryDark} />
             </View>
@@ -607,6 +640,55 @@ export const ProfileScreen = () => {
           </View>
         </View>
       </ScrollView>
+
+      {/* QR Code Modal */}
+      <Modal
+        visible={showQRModal}
+        transparent
+        animationType="fade"
+        onRequestClose={handleCloseQR}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.qrModal}>
+            <View style={styles.qrModalHeader}>
+              <AppText style={styles.qrModalTitle}>My Profile QR Code</AppText>
+              <TouchableOpacity
+                onPress={handleCloseQR}
+                style={styles.qrCloseButton}
+              >
+                <X size={24} color={theme.colors.primary} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.qrContent}>
+              <View style={styles.qrPlaceholder}>
+                <QrCode size={200} color={theme.colors.primaryDark} />
+              </View>
+              <AppText style={styles.qrName}>Rajesh Kumar</AppText>
+              <AppText style={styles.qrTitle}>
+                Master Carpenter & Furniture Designer
+              </AppText>
+              <View style={styles.qrRating}>
+                <Star
+                  size={16}
+                  color={theme.colors.badge.gold}
+                  fill={theme.colors.badge.gold}
+                />
+                <AppText style={styles.qrRatingText}>4.9 (234 reviews)</AppText>
+              </View>
+            </View>
+
+            <View style={styles.qrActions}>
+              <TouchableOpacity style={styles.qrSaveButton}>
+                <AppText style={styles.qrSaveButtonText}>Save QR Code</AppText>
+              </TouchableOpacity>
+              <AppText style={styles.qrHint}>
+                Share this QR code to let others view your profile
+              </AppText>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -1142,6 +1224,106 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   achievementSubLabel: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+  },
+  // QR Modal Styles
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  qrModal: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    width: '100%',
+    maxWidth: 400,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.3,
+    shadowRadius: 20,
+    elevation: 10,
+  },
+  qrModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: theme.colors.border,
+  },
+  qrModalTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: theme.colors.primary,
+  },
+  qrCloseButton: {
+    padding: 4,
+  },
+  qrContent: {
+    alignItems: 'center',
+    paddingVertical: 32,
+    paddingHorizontal: 20,
+  },
+  qrPlaceholder: {
+    width: 240,
+    height: 240,
+    backgroundColor: '#F3F4F6',
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 24,
+    borderWidth: 2,
+    borderColor: theme.colors.border,
+  },
+  qrName: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: theme.colors.primary,
+    marginBottom: 4,
+  },
+  qrTitle: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+    marginBottom: 12,
+  },
+  qrRating: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  qrRatingText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: theme.colors.primary,
+  },
+  qrActions: {
+    paddingHorizontal: 20,
+    paddingBottom: 24,
+  },
+  qrSaveButton: {
+    backgroundColor: theme.colors.secondary,
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginBottom: 12,
+    shadowColor: theme.colors.secondary,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  qrSaveButtonText: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  qrHint: {
     fontSize: 12,
     color: theme.colors.text.secondary,
     textAlign: 'center',
