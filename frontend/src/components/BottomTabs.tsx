@@ -20,7 +20,7 @@ import { ProfileScreen } from '../screens/ProfileScreen';
 import { useNavigation } from '@react-navigation/native';
 import { AppText } from './AppText';
 import { theme } from '../theme/theme';
-import { Home, Search, Plus, User } from 'lucide-react-native';
+import { Home, Search, Plus, User, Briefcase } from 'lucide-react-native';
 
 const Tab = createBottomTabNavigator();
 
@@ -79,7 +79,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
         case 'Profile':
           return <User size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
         case 'Jobs':
-          return <Home size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
+          return <Briefcase size={iconSize} color={color} fill={isFocused ? color : 'transparent'} />;
         default:
           return null;
       }
@@ -147,7 +147,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
       style={[
         styles.tabBarContainer,
         {
-          paddingBottom: Math.max(insets.bottom, 12),
+          paddingBottom: Math.max(insets.bottom, 8),
         },
       ]}
     >
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.panel,
     borderTopWidth: 1,
     borderTopColor: '#E5E7EB',
-    paddingTop: 12,
+    paddingTop: 8,
     paddingHorizontal: 16,
     ...Platform.select({
       ios: {
@@ -208,13 +208,13 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
+    gap: 2,
   },
   tabLabel: {
     fontSize: 10,
     color: '#9CA3AF',
     fontWeight: '500',
-    marginTop: 2,
+    marginTop: 1,
   },
   tabLabelActive: {
     color: theme.colors.secondary,
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
+    gap: 2,
   },
   createButtonContainer: {
     width: 48,
@@ -249,6 +249,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: theme.colors.secondary,
     fontWeight: '500',
-    marginTop: 2,
+    marginTop: 1,
   },
 });

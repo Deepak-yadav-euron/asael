@@ -6,7 +6,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  SafeAreaView,
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
@@ -15,6 +14,7 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppText } from '../components/AppText';
@@ -68,6 +68,18 @@ export const SignupScreen = () => {
   };
 
   const handleSignup = async () => {
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // No validation - just go to home
+    setLoading(true);
+
+    // Small delay for better UX
+    setTimeout(() => {
+      setLoading(false);
+      navigation.replace('MainTabs');
+    }, 500);
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     if (!email.trim()) {
       showAlert('Error', 'Please enter your email address', 'error');
       return;
@@ -113,6 +125,7 @@ export const SignupScreen = () => {
       const errorMessage = error.message || 'Signup failed. Please try again.';
       showAlert('Signup Failed', errorMessage, 'error');
     }
+    ==================== END WITH AUTH ==================== */
   };
 
   const strength = getStrengthLevel();
@@ -131,7 +144,7 @@ export const SignupScreen = () => {
           <View style={styles.content}>
             {/* Back Button */}
             <TouchableOpacity
-              onPress={() => navigation.goBack()}
+              onPress={() => navigation.navigate('Onboarding')}
               style={styles.backButton}
             >
               <ArrowLeft size={20} color={theme.colors.primaryDark} />
@@ -149,13 +162,19 @@ export const SignupScreen = () => {
                 />
               </View>
               <AppText style={styles.title}>Create Your Account</AppText>
-              <AppText style={styles.subtitle}>Join Asael and start showcasing your talent</AppText>
+              <AppText style={styles.subtitle}>
+                Join Asael and start showcasing your talent
+              </AppText>
             </View>
 
             {/* Google Sign Up Button */}
             <TouchableOpacity style={styles.googleButton}>
-              <AppText style={styles.googleButtonText}>G</AppText>
-              <AppText style={styles.googleButtonLabel}>Continue with Google</AppText>
+              <View style={styles.googleIconCircle}>
+                <AppText style={styles.googleButtonText}>G</AppText>
+              </View>
+              <AppText style={styles.googleButtonLabel}>
+                Continue with Google
+              </AppText>
             </TouchableOpacity>
 
             {/* Divider */}
@@ -189,7 +208,9 @@ export const SignupScreen = () => {
               <View style={styles.inputWrapper}>
                 <AppText style={styles.label}>Mobile Number</AppText>
                 <View style={styles.mobileRow}>
-                  <View style={[styles.inputContainer, styles.countryCodeContainer]}>
+                  <View
+                    style={[styles.inputContainer, styles.countryCodeContainer]}
+                  >
                     <TextInput
                       value={countryCode}
                       onChangeText={setCountryCode}
@@ -197,12 +218,16 @@ export const SignupScreen = () => {
                       editable={false}
                     />
                   </View>
-                  <View style={[styles.inputContainer, styles.mobileInputContainer]}>
+                  <View
+                    style={[styles.inputContainer, styles.mobileInputContainer]}
+                  >
                     <TextInput
                       placeholder="Enter 10 digit number"
                       placeholderTextColor="#9CA3AF"
                       value={mobile}
-                      onChangeText={(text) => setMobile(text.replace(/[^0-9]/g, '').slice(0, 10))}
+                      onChangeText={text =>
+                        setMobile(text.replace(/[^0-9]/g, '').slice(0, 10))
+                      }
                       keyboardType="phone-pad"
                       maxLength={10}
                       style={styles.textInput}
@@ -242,8 +267,12 @@ export const SignupScreen = () => {
                 {password.length > 0 && (
                   <View style={styles.passwordStrength}>
                     <View style={styles.strengthHeader}>
-                      <AppText style={styles.strengthLabel}>Password Strength</AppText>
-                      <AppText style={[styles.strengthText, { color: strength.color }]}>
+                      <AppText style={styles.strengthLabel}>
+                        Password Strength
+                      </AppText>
+                      <AppText
+                        style={[styles.strengthText, { color: strength.color }]}
+                      >
                         {strength.text}
                       </AppText>
                     </View>
@@ -251,34 +280,75 @@ export const SignupScreen = () => {
                       <View
                         style={[
                           styles.strengthBarFill,
-                          { width: strength.width, backgroundColor: strength.color },
+                          {
+                            width: strength.width,
+                            backgroundColor: strength.color,
+                          },
                         ]}
                       />
                     </View>
                     <View style={styles.requirements}>
                       <View style={styles.requirement}>
-                        <View style={[styles.requirementDot, passwordStrength.length && styles.requirementDotMet]}>
-                          {passwordStrength.length && <Check size={8} color="#10B981" />}
+                        <View
+                          style={[
+                            styles.requirementDot,
+                            passwordStrength.length && styles.requirementDotMet,
+                          ]}
+                        >
+                          {passwordStrength.length && (
+                            <Check size={8} color="#10B981" />
+                          )}
                         </View>
-                        <AppText style={styles.requirementText}>Minimum 8 characters</AppText>
+                        <AppText style={styles.requirementText}>
+                          Minimum 8 characters
+                        </AppText>
                       </View>
                       <View style={styles.requirement}>
-                        <View style={[styles.requirementDot, passwordStrength.uppercase && styles.requirementDotMet]}>
-                          {passwordStrength.uppercase && <Check size={8} color="#10B981" />}
+                        <View
+                          style={[
+                            styles.requirementDot,
+                            passwordStrength.uppercase &&
+                              styles.requirementDotMet,
+                          ]}
+                        >
+                          {passwordStrength.uppercase && (
+                            <Check size={8} color="#10B981" />
+                          )}
                         </View>
-                        <AppText style={styles.requirementText}>At least one uppercase letter</AppText>
+                        <AppText style={styles.requirementText}>
+                          At least one uppercase letter
+                        </AppText>
                       </View>
                       <View style={styles.requirement}>
-                        <View style={[styles.requirementDot, passwordStrength.number && styles.requirementDotMet]}>
-                          {passwordStrength.number && <Check size={8} color="#10B981" />}
+                        <View
+                          style={[
+                            styles.requirementDot,
+                            passwordStrength.number && styles.requirementDotMet,
+                          ]}
+                        >
+                          {passwordStrength.number && (
+                            <Check size={8} color="#10B981" />
+                          )}
                         </View>
-                        <AppText style={styles.requirementText}>At least one number</AppText>
+                        <AppText style={styles.requirementText}>
+                          At least one number
+                        </AppText>
                       </View>
                       <View style={styles.requirement}>
-                        <View style={[styles.requirementDot, passwordStrength.special && styles.requirementDotMet]}>
-                          {passwordStrength.special && <Check size={8} color="#10B981" />}
+                        <View
+                          style={[
+                            styles.requirementDot,
+                            passwordStrength.special &&
+                              styles.requirementDotMet,
+                          ]}
+                        >
+                          {passwordStrength.special && (
+                            <Check size={8} color="#10B981" />
+                          )}
                         </View>
-                        <AppText style={styles.requirementText}>At least one special character</AppText>
+                        <AppText style={styles.requirementText}>
+                          At least one special character
+                        </AppText>
                       </View>
                     </View>
                   </View>
@@ -290,8 +360,15 @@ export const SignupScreen = () => {
                 onPress={() => setNewsletter(!newsletter)}
                 style={styles.checkboxRow}
               >
-                <View style={[styles.checkbox, newsletter && styles.checkboxChecked]}>
-                  {newsletter && <Check size={12} color={theme.colors.secondary} />}
+                <View
+                  style={[
+                    styles.checkbox,
+                    newsletter && styles.checkboxChecked,
+                  ]}
+                >
+                  {newsletter && (
+                    <Check size={12} color={theme.colors.secondary} />
+                  )}
                 </View>
                 <AppText style={styles.checkboxLabel}>
                   Receive news, updates and exclusive deals from Asael
@@ -302,14 +379,15 @@ export const SignupScreen = () => {
                 onPress={() => setTerms(!terms)}
                 style={styles.checkboxRow}
               >
-                <View style={[styles.checkbox, terms && styles.checkboxChecked]}>
+                <View
+                  style={[styles.checkbox, terms && styles.checkboxChecked]}
+                >
                   {terms && <Check size={12} color={theme.colors.secondary} />}
                 </View>
                 <AppText style={styles.checkboxLabel}>
                   I agree to the{' '}
-                  <AppText style={styles.linkText}>Terms of Service</AppText>
-                  {' '}and{' '}
-                  <AppText style={styles.linkText}>Privacy Policy</AppText>
+                  <AppText style={styles.linkText}>Terms of Service</AppText>{' '}
+                  and <AppText style={styles.linkText}>Privacy Policy</AppText>
                 </AppText>
               </TouchableOpacity>
 
@@ -396,23 +474,39 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    height: 48,
-    backgroundColor: theme.colors.panel,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
+    height: 52,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#DADCE0',
+    borderRadius: 14,
     marginBottom: 24,
-    gap: 12,
+    gap: 10,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
+  },
+  googleIconCircle: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   googleButtonText: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#DB4437',
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#4285F4',
+    fontFamily: Platform.OS === 'ios' ? 'Arial' : 'sans-serif-medium',
   },
   googleButtonLabel: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '600',
-    color: theme.colors.text.secondary,
+    color: theme.colors.text.primary,
   },
   divider: {
     flexDirection: 'row',

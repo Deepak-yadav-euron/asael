@@ -6,7 +6,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  SafeAreaView,
   StyleSheet,
   KeyboardAvoidingView,
   Platform,
@@ -15,6 +14,7 @@ import {
   TouchableOpacity,
   Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppText } from '../components/AppText';
@@ -34,6 +34,18 @@ export const LoginScreen = () => {
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // No validation or API call - just go to home
+    setLoading(true);
+
+    // Small delay for better UX
+    setTimeout(() => {
+      setLoading(false);
+      navigation.replace('MainTabs');
+    }, 500);
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     if (!email.trim()) {
       showAlert('Error', 'Please enter your email or phone', 'error');
       return;
@@ -66,9 +78,16 @@ export const LoginScreen = () => {
       const errorMessage = error.message || 'Login failed. Please check your credentials and try again.';
       showAlert('Login Failed', errorMessage, 'error');
     }
+    ==================== END WITH AUTH ==================== */
   };
 
   const handleSkip = async () => {
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // Skip directly to home
+    navigation.replace('MainTabs');
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     // Set user as logged in with mock data
     await AsyncStorage.setItem('authToken', 'mock-token-skip');
     await AsyncStorage.setItem('isLoggedIn', 'true');
@@ -76,6 +95,7 @@ export const LoginScreen = () => {
     await AsyncStorage.setItem('userId', '1');
     await AsyncStorage.setItem('userName', 'Skip User');
     // AppNavigator will detect the logged in state and switch to MainNavigator
+    ==================== END WITH AUTH ==================== */
   };
 
   return (
@@ -93,15 +113,12 @@ export const LoginScreen = () => {
             {/* Back Button and Skip Button */}
             <View style={styles.topButtons}>
               <TouchableOpacity
-                onPress={() => navigation.goBack()}
+                onPress={() => navigation.navigate('Onboarding')}
                 style={styles.backButton}
               >
                 <ArrowLeft size={20} color={theme.colors.primaryDark} />
               </TouchableOpacity>
-              <TouchableOpacity
-                onPress={handleSkip}
-                style={styles.skipButton}
-              >
+              <TouchableOpacity onPress={handleSkip} style={styles.skipButton}>
                 <AppText style={styles.skipButtonText}>Skip</AppText>
               </TouchableOpacity>
             </View>
@@ -118,7 +135,9 @@ export const LoginScreen = () => {
                 />
               </View>
               <AppText style={styles.title}>Welcome Back</AppText>
-              <AppText style={styles.subtitle}>Sign in to continue to Asael</AppText>
+              <AppText style={styles.subtitle}>
+                Sign in to continue to Asael
+              </AppText>
             </View>
 
             {/* Form */}
@@ -174,13 +193,22 @@ export const LoginScreen = () => {
                   onPress={() => setRememberMe(!rememberMe)}
                   style={styles.checkboxRow}
                 >
-                  <View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
-                    {rememberMe && <Check size={12} color={theme.colors.secondary} />}
+                  <View
+                    style={[
+                      styles.checkbox,
+                      rememberMe && styles.checkboxChecked,
+                    ]}
+                  >
+                    {rememberMe && (
+                      <Check size={12} color={theme.colors.secondary} />
+                    )}
                   </View>
                   <AppText style={styles.checkboxLabel}>Remember me</AppText>
                 </TouchableOpacity>
                 <TouchableOpacity>
-                  <AppText style={styles.forgotPassword}>Forgot Password?</AppText>
+                  <AppText style={styles.forgotPassword}>
+                    Forgot Password?
+                  </AppText>
                 </TouchableOpacity>
               </View>
 
@@ -201,14 +229,20 @@ export const LoginScreen = () => {
 
               {/* Social Login Buttons */}
               <View style={styles.socialButtons}>
-                <TouchableOpacity style={styles.socialButton}>
-                  <AppText style={styles.socialIconText}>G</AppText>
+                <TouchableOpacity
+                  style={[styles.socialButton, styles.googleButton]}
+                >
+                  <AppText style={styles.googleIcon}>G</AppText>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.socialButton}>
-                  <AppText style={styles.socialIconText}>f</AppText>
+                <TouchableOpacity
+                  style={[styles.socialButton, styles.facebookButton]}
+                >
+                  <AppText style={styles.facebookIcon}>f</AppText>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.socialButton}>
-                  <AppText style={styles.socialIconText}>🍎</AppText>
+                <TouchableOpacity
+                  style={[styles.socialButton, styles.linkedinButton]}
+                >
+                  <AppText style={styles.linkedinIcon}>in</AppText>
                 </TouchableOpacity>
               </View>
 
@@ -389,20 +423,59 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     marginBottom: 24,
+    paddingHorizontal: 4,
   },
   socialButton: {
     flex: 1,
-    height: 48,
-    backgroundColor: theme.colors.panel,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 12,
+    height: 54,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+      },
+      android: {
+        elevation: 2,
+      },
+    }),
   },
-  socialIconText: {
-    fontSize: 20,
-    fontWeight: '600',
+  googleButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#DADCE0',
+  },
+  googleIcon: {
+    fontSize: 26,
+    fontWeight: '700',
+    color: '#4285F4',
+    fontFamily: Platform.OS === 'ios' ? 'Arial' : 'sans-serif-medium',
+  },
+  facebookButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#DADCE0',
+  },
+  facebookIcon: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#1877F2',
+    fontFamily: Platform.OS === 'ios' ? 'Helvetica Neue' : 'sans-serif',
+  },
+  linkedinButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#DADCE0',
+  },
+  linkedinIcon: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#0A66C2',
+    fontFamily: Platform.OS === 'ios' ? 'Helvetica Neue' : 'sans-serif-medium',
   },
   signupContainer: {
     alignItems: 'center',

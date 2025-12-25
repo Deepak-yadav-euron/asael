@@ -4,7 +4,8 @@
  */
 
 import React from 'react';
-import { View, SafeAreaView, StyleSheet, Alert } from 'react-native';
+import { View, StyleSheet, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { AppText } from '../components/AppText';
 import { AppButton } from '../components/AppButton';
@@ -54,7 +55,8 @@ export const LogoutScreen = () => {
           color={theme.colors.textSecondary}
           style={styles.message}
         >
-          Are you sure you want to logout? You'll need to sign in again to access your account.
+          Are you sure you want to logout? You'll need to sign in again to
+          access your account.
         </AppText>
 
         <View style={styles.buttons}>
@@ -94,10 +96,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: theme.spacing.xl,
   },
-  buttons: {
-  },
+  buttons: {},
   button: {
     width: '100%',
   },
 });
-

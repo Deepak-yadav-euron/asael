@@ -2,7 +2,7 @@
  * Root app navigator
  * NO AUTH REQUIRED - Direct flow to app
  * Flow: Splash -> Onboarding (with skip) -> Home
- * 
+ *
  * TO RESTORE AUTH:
  * - Uncomment the code block marked "WITH AUTH"
  * - Comment out the code block marked "WITHOUT AUTH"
@@ -124,4 +124,3 @@ export const AppNavigator = () => {
   );
   ==================== END WITH AUTH ==================== */
 };
-

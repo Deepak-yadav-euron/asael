@@ -21,7 +21,7 @@ import { BottomTabs } from '../components/BottomTabs';
 import { ProfileCreationScreen } from '../screens/ProfileCreationScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { LogoutScreen } from '../screens/LogoutScreen';
-import { SearchScreen } from '../screens/SearchScreen';
+// SearchScreen is handled by BottomTabs, no need to import it here
 import { CreateJobScreen } from '../screens/CreateJobScreen';
 import { JobsListScreen } from '../screens/JobsListScreen';
 import { JobDetailScreen } from '../screens/JobDetailScreen';
@@ -41,7 +41,7 @@ export type AuthStackParamList = {
   ProfileCreation: undefined;
   Profile: undefined;
   Logout: undefined;
-  Search: undefined;
+  // Search is handled by BottomTabs, not as a separate screen
   CreateJob: undefined;
   JobsList: undefined;
   JobDetail: { jobId: string };
@@ -100,13 +100,7 @@ export const AuthNavigator = () => {
           presentation: 'modal',
         }}
       />
-      <Stack.Screen
-        name="Search"
-        component={SearchScreen}
-        options={{
-          presentation: 'card',
-        }}
-      />
+      {/* Search is handled by BottomTabs, no need to register it here */}
       <Stack.Screen
         name="CreateJob"
         component={CreateJobScreen}

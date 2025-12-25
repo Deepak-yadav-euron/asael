@@ -85,9 +85,9 @@ export const OnboardingScreen = () => {
       setCurrentIndex(currentIndex + 1);
     } else {
       // ==================== WITHOUT AUTH (CURRENT) ====================
-      // Last slide, go to home
+      // Last slide, go to login screen to show login/signup options
       await AsyncStorage.setItem('hasSeenOnboarding', 'true');
-      navigation.replace('MainTabs');
+      navigation.replace('Login');
       // ==================== END WITHOUT AUTH ====================
 
       /* ==================== WITH AUTH (COMMENTED OUT) ====================
@@ -101,8 +101,8 @@ export const OnboardingScreen = () => {
     await AsyncStorage.setItem('hasSeenOnboarding', 'true');
     
     // ==================== WITHOUT AUTH (CURRENT) ====================
-    // Go directly to home - no authentication required
-    navigation.replace('MainTabs');
+    // Go to signup screen (no actual auth required, just UI)
+    navigation.replace('Signup');
     // ==================== END WITHOUT AUTH ====================
 
     /* ==================== WITH AUTH (COMMENTED OUT) ====================
@@ -127,15 +127,13 @@ export const OnboardingScreen = () => {
         horizontal
         scrollEnabled={false}
       >
-        {onboardingData.map((slide, index) => (
-          <View key={slide.id} style={styles.slide}>
-            <View style={styles.imageContainer}>
-              <Image source={{ uri: slide.image }} style={styles.image} resizeMode="contain" />
-            </View>
-            <AppText style={styles.title}>{slide.title}</AppText>
-            <AppText style={styles.description}>{slide.description}</AppText>
+        <View key={currentSlide.id} style={styles.slide}>
+          <View style={styles.imageContainer}>
+            <Image source={{ uri: currentSlide.image }} style={styles.image} resizeMode="contain" />
           </View>
-        ))}
+          <AppText style={styles.title}>{currentSlide.title}</AppText>
+          <AppText style={styles.description}>{currentSlide.description}</AppText>
+        </View>
       </ScrollView>
 
       <View style={styles.footer}>
@@ -158,14 +156,12 @@ export const OnboardingScreen = () => {
               onPress={handleGetStarted}
               style={styles.primaryButton}
             />
-            {/* ==================== WITH AUTH: Uncomment to restore Sign In button ====================
             <AppButton
               title="Sign In"
               variant="outline"
-              onPress={() => navigation.replace('Auth', { screen: 'Login' })}
+              onPress={() => navigation.replace('Login')}
               style={styles.secondaryButton}
             />
-            ==================== END WITH AUTH ==================== */}
           </View>
         ) : (
           <AppButton
@@ -203,11 +199,10 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   slide: {
-    width,
+    width: width - 32, // Account for container paddingHorizontal
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
   },
   imageContainer: {
     width: '100%',
@@ -215,7 +210,7 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.panel,
     borderRadius: 24,
     marginBottom: 32,
-    padding: 32,
+    padding: 24,
     alignItems: 'center',
     justifyContent: 'center',
     ...theme.shadows.lg,

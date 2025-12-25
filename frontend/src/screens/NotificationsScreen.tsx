@@ -6,12 +6,12 @@
 import React, { useState } from 'react';
 import {
   View,
-  SafeAreaView,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   Image,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { AppText } from '../components/AppText';
 import { InitialsAvatar } from '../components/InitialsAvatar';

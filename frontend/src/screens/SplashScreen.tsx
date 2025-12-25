@@ -180,10 +180,13 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 60,
+    lineHeight: 72, // Added lineHeight to prevent text clipping
     fontFamily: 'PinyonScript-Regular', // You may need to add this font
     color: theme.colors.primaryDark,
     marginBottom: 8,
     fontWeight: '400',
+    includeFontPadding: false, // Android: Remove extra padding
+    textAlignVertical: 'center', // Android: Ensure proper vertical alignment
   },
   subtitle: {
     fontSize: 14,
