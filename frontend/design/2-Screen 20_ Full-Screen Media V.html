@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Viewer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<!-- Full-Screen Image Viewer -->
+<div id="image-viewer" class="fixed inset-0 z-50 bg-black">
+    <!-- Top Bar -->
+    <div id="image-viewer-top-bar" class="absolute top-0 left-0 right-0 z-10 bg-gradient-to-b from-black/80 to-transparent px-4 py-4 transition-opacity duration-300">
+        <div class="flex items-center justify-between">
+            <button id="close-image-viewer" class="w-10 h-10 flex items-center justify-center text-white">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <div class="flex items-center space-x-4">
+                <button class="w-10 h-10 flex items-center justify-center text-white">
+                    <i class="fas fa-share-alt text-xl"></i>
+                </button>
+                <button class="w-10 h-10 flex items-center justify-center text-white">
+                    <i class="fas fa-ellipsis-v text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Container with Swipe Support -->
+    <div id="image-container" class="absolute inset-0 flex items-center justify-center overflow-hidden">
+        <div id="image-slider" class="flex transition-transform duration-300 ease-out h-full">
+            <!-- Image 1 -->
+            <div class="flex-shrink-0 w-screen h-full flex items-center justify-center px-4">
+                <img id="zoomable-image-1" class="max-w-full max-h-full object-contain transition-transform duration-300" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e38ad3be44-339261e45c04b526b880.png" alt="Modern minimalist bedroom interior design with wooden furniture and warm lighting" />
+            </div>
+            <!-- Image 2 -->
+            <div class="flex-shrink-0 w-screen h-full flex items-center justify-center px-4">
+                <img id="zoomable-image-2" class="max-w-full max-h-full object-contain transition-transform duration-300" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png" alt="Custom handcrafted wooden dining table with chairs in workshop" />
+            </div>
+            <!-- Image 3 -->
+            <div class="flex-shrink-0 w-screen h-full flex items-center justify-center px-4">
+                <img id="zoomable-image-3" class="max-w-full max-h-full object-contain transition-transform duration-300" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b929ec4d28-ab5edcdf04f11af8ae66.png" alt="Beautiful landscaped garden with colorful flowers and stone pathway" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Indicators -->
+    <div id="image-indicators" class="absolute top-20 left-0 right-0 flex justify-center space-x-2 z-10">
+        <div class="w-2 h-2 bg-white rounded-full"></div>
+        <div class="w-2 h-2 bg-white/40 rounded-full"></div>
+        <div class="w-2 h-2 bg-white/40 rounded-full"></div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div id="image-viewer-bottom-bar" class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/80 to-transparent px-4 py-6 transition-opacity duration-300">
+        <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center space-x-4">
+                <button id="like-image-btn" class="flex items-center space-x-2">
+                    <i class="far fa-heart text-white text-2xl"></i>
+                    <span class="text-white text-sm font-medium">1.2K</span>
+                </button>
+                <button class="flex items-center space-x-2">
+                    <i class="far fa-comment text-white text-2xl"></i>
+                    <span class="text-white text-sm font-medium">89</span>
+                </button>
+            </div>
+            <button class="flex items-center space-x-2">
+                <i class="far fa-bookmark text-white text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex items-start space-x-3">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-8 h-8 rounded-full object-cover">
+            <div class="flex-1">
+                <p class="text-white text-sm"><span class="font-semibold">Priya Sharma</span> Modern bedroom design project completed for a client in Koramangala. Love how the natural light enhances the space!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full-Screen Video Player -->
+<div id="video-player" class="fixed inset-0 z-50 bg-black hidden">
+    <!-- Video Element -->
+    <div id="video-container" class="absolute inset-0 flex items-center justify-center">
+        <video id="main-video" class="w-full h-full object-contain" playsinline>
+            <source src="https://storage.googleapis.com/uxpilot-auth.appspot.com/sample-video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Video Controls Overlay -->
+    <div id="video-controls-overlay" class="absolute inset-0 bg-black/20 transition-opacity duration-300">
+        <!-- Top Bar -->
+        <div id="video-top-bar" class="absolute top-0 left-0 right-0 z-10 bg-gradient-to-b from-black/80 to-transparent px-4 py-4">
+            <div class="flex items-center justify-between">
+                <button id="close-video-player" class="w-10 h-10 flex items-center justify-center text-white">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <div class="flex items-center space-x-4">
+                    <button class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-share-alt text-xl"></i>
+                    </button>
+                    <button class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-ellipsis-v text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Play/Pause Button -->
+        <div id="center-play-btn" class="absolute inset-0 flex items-center justify-center">
+            <button id="play-pause-center" class="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center transition-transform duration-200 active:scale-95">
+                <i class="fas fa-play text-white text-3xl ml-1"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div id="video-bottom-controls" class="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/80 to-transparent px-4 py-4">
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="flex items-center space-x-2 mb-1">
+                    <span id="current-time" class="text-white text-xs font-medium">0:00</span>
+                    <div class="flex-1 relative">
+                        <input type="range" id="video-progress" min="0" max="100" value="0" class="w-full h-1 bg-white/30 rounded-full appearance-none cursor-pointer" style="accent-color: #006FFD;">
+                    </div>
+                    <span id="total-time" class="text-white text-xs font-medium">0:00</span>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <button id="play-pause-btn" class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-play text-xl"></i>
+                    </button>
+                    <button id="rewind-btn" class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-rotate-left text-lg"></i>
+                    </button>
+                    <button id="forward-btn" class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-rotate-right text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="volume-btn" class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-volume-up text-lg"></i>
+                    </button>
+                    <button id="fullscreen-btn" class="w-10 h-10 flex items-center justify-center text-white">
+                        <i class="fas fa-expand text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Video Info -->
+            <div class="flex items-center justify-between mt-4 pt-4 border-t border-white/20">
+                <div class="flex items-center space-x-4">
+                    <button id="like-video-btn" class="flex items-center space-x-2">
+                        <i class="far fa-heart text-white text-xl"></i>
+                        <span class="text-white text-sm font-medium">890</span>
+                    </button>
+                    <button class="flex items-center space-x-2">
+                        <i class="far fa-comment text-white text-xl"></i>
+                        <span class="text-white text-sm font-medium">45</span>
+                    </button>
+                </div>
+                <button class="flex items-center space-x-2">
+                    <i class="far fa-bookmark text-white text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Demo Trigger Buttons (for testing) -->
+<div id="demo-triggers" class="min-h-screen bg-background px-4 py-8">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-bold text-primary mb-6">Media Viewer Demo</h1>
+        
+        <div class="space-y-4">
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <h3 class="text-base font-semibold text-primary mb-3">Image Gallery</h3>
+                <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div class="aspect-square rounded-lg overflow-hidden cursor-pointer" onclick="openImageViewer(0)">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e38ad3be44-339261e45c04b526b880.png" alt="Modern bedroom" />
+                    </div>
+                    <div class="aspect-square rounded-lg overflow-hidden cursor-pointer" onclick="openImageViewer(1)">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png" alt="Dining table" />
+                    </div>
+                    <div class="aspect-square rounded-lg overflow-hidden cursor-pointer" onclick="openImageViewer(2)">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b929ec4d28-ab5edcdf04f11af8ae66.png" alt="Garden" />
+                    </div>
+                </div>
+                <p class="text-sm text-text-secondary">Tap any image to view in full screen</p>
+            </div>
+
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <h3 class="text-base font-semibold text-primary mb-3">Video Content</h3>
+                <div class="aspect-video rounded-lg overflow-hidden cursor-pointer mb-3" onclick="openVideoPlayer()">
+                    <div class="w-full h-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-play-circle text-white text-5xl mb-2"></i>
+                            <p class="text-white text-sm font-medium">Tap to play video</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-text-secondary">Full-screen video player with controls</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-4">
+                <h3 class="text-sm font-semibold text-primary mb-2">Features:</h3>
+                <ul class="space-y-2 text-sm text-primary">
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check text-secondary mt-0.5"></i>
+                        <span>Pinch to zoom & double-tap zoom on images</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check text-secondary mt-0.5"></i>
+                        <span>Swipe left/right for multiple images</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check text-secondary mt-0.5"></i>
+                        <span>Swipe down to close viewer</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check text-secondary mt-0.5"></i>
+                        <span>Video controls auto-hide after 3 seconds</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check text-secondary mt-0.5"></i>
+                        <span>Like, comment, and share from viewer</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentImageIndex = 0;
+    let totalImages = 3;
+    let isZoomed = false;
+    let startX = 0;
+    let startY = 0;
+    let isDragging = false;
+    let controlsTimeout;
+
+    function openImageViewer(index) {
+        currentImageIndex = index;
+        document.getElementById('image-viewer').classList.remove('hidden');
+        updateImageSlider();
+        updateIndicators();
+    }
+
+    function closeImageViewer() {
+        document.getElementById('image-viewer').classList.add('hidden');
+        resetZoom();
+    }
+
+    function updateImageSlider() {
+        const slider = document.getElementById('image-slider');
+        slider.style.transform = `translateX(-${currentImageIndex * 100}vw)`;
+    }
+
+    function updateIndicators() {
+        const indicators = document.getElementById('image-indicators').children;
+        for (let i = 0; i < indicators.length; i++) {
+            if (i === currentImageIndex) {
+                indicators[i].classList.remove('bg-white/40');
+                indicators[i].classList.add('bg-white');
+            } else {
+                indicators[i].classList.remove('bg-white');
+                indicators[i].classList.add('bg-white/40');
+            }
+        }
+    }
+
+    function resetZoom() {
+        for (let i = 1; i <= totalImages; i++) {
+            const img = document.getElementById(`zoomable-image-${i}`);
+            if (img) {
+                img.style.transform = 'scale(1)';
+            }
+        }
+        isZoomed = false;
+    }
+
+    document.getElementById('close-image-viewer').addEventListener('click', closeImageViewer);
+
+    const imageContainer = document.getElementById('image-container');
+    imageContainer.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isDragging = true;
+    });
+
+    imageContainer.addEventListener('touchmove', (e) => {
+        if (!isDragging || isZoomed) return;
+        const deltaY = e.touches[0].clientY - startY;
+        if (Math.abs(deltaY) > 50) {
+            closeImageViewer();
+        }
+    });
+
+    imageContainer.addEventListener('touchend', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.changedTouches[0].clientX - startX;
+        if (Math.abs(deltaX) > 50 && !isZoomed) {
+            if (deltaX > 0 && currentImageIndex > 0) {
+                currentImageIndex--;
+                updateImageSlider();
+                updateIndicators();
+            } else if (deltaX < 0 && currentImageIndex < totalImages - 1) {
+                currentImageIndex++;
+                updateImageSlider();
+                updateIndicators();
+            }
+        }
+        isDragging = false;
+    });
+
+    for (let i = 1; i <= totalImages; i++) {
+        const img = document.getElementById(`zoomable-image-${i}`);
+        if (img) {
+            img.addEventListener('dblclick', (e) => {
+                if (!isZoomed) {
+                    img.style.transform = 'scale(2)';
+                    isZoomed = true;
+                } else {
+                    img.style.transform = 'scale(1)';
+                    isZoomed = false;
+                }
+            });
+        }
+    }
+
+    document.getElementById('like-image-btn').addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('far')) {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            icon.style.color = '#FF3B30';
+        } else {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            icon.style.color = '';
+        }
+    });
+
+    function openVideoPlayer() {
+        document.getElementById('video-player').classList.remove('hidden');
+        const video = document.getElementById('main-video');
+        video.load();
+        showControls();
+    }
+
+    function closeVideoPlayer() {
+        const video = document.getElementById('main-video');
+        video.pause();
+        document.getElementById('video-player').classList.add('hidden');
+    }
+
+    document.getElementById('close-video-player').addEventListener('click', closeVideoPlayer);
+
+    const video = document.getElementById('main-video');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const playPauseCenter = document.getElementById('play-pause-center');
+    const progressBar = document.getElementById('video-progress');
+    const currentTimeEl = document.getElementById('current-time');
+    const totalTimeEl = document.getElementById('total-time');
+    const volumeBtn = document.getElementById('volume-btn');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const rewindBtn = document.getElementById('rewind-btn');
+    const forwardBtn = document.getElementById('forward-btn');
+    const controlsOverlay = document.getElementById('video-controls-overlay');
+
+    function togglePlayPause() {
+        if (video.paused) {
+            video.play();
+            playPauseBtn.querySelector('i').classList.remove('fa-play');
+            playPauseBtn.querySelector('i').classList.add('fa-pause');
+            playPauseCenter.querySelector('i').classList.remove('fa-play');
+            playPauseCenter.querySelector('i').classList.add('fa-pause');
+        } else {
+            video.pause();
+            playPauseBtn.querySelector('i').classList.remove('fa-pause');
+            playPauseBtn.querySelector('i').classList.add('fa-play');
+            playPauseCenter.querySelector('i').classList.remove('fa-pause');
+            playPauseCenter.querySelector('i').classList.add('fa-play');
+        }
+    }
+
+    playPauseBtn.addEventListener('click', togglePlayPause);
+    playPauseCenter.addEventListener('click', togglePlayPause);
+
+    video.addEventListener('timeupdate', () => {
+        const progress = (video.currentTime / video.duration) * 100;
+        progressBar.value = progress;
+        currentTimeEl.textContent = formatTime(video.currentTime);
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+        totalTimeEl.textContent = formatTime(video.duration);
+    });
+
+    progressBar.addEventListener('input', (e) => {
+        const time = (e.target.value / 100) * video.duration;
+        video.currentTime = time;
+    });
+
+    rewindBtn.addEventListener('click', () => {
+        video.currentTime = Math.max(0, video.currentTime - 10);
+    });
+
+    forwardBtn.addEventListener('click', () => {
+        video.currentTime = Math.min(video.duration, video.currentTime + 10);
+    });
+
+    volumeBtn.addEventListener('click', () => {
+        if (video.muted) {
+            video.muted = false;
+            volumeBtn.querySelector('i').classList.remove('fa-volume-mute');
+            volumeBtn.querySelector('i').classList.add('fa-volume-up');
+        } else {
+            video.muted = true;
+            volumeBtn.querySelector('i').classList.remove('fa-volume-up');
+            volumeBtn.querySelector('i').classList.add('fa-volume-mute');
+        }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+            document.getElementById('video-player').requestFullscreen();
+            fullscreenBtn.querySelector('i').classList.remove('fa-expand');
+            fullscreenBtn.querySelector('i').classList.add('fa-compress');
+        } else {
+            document.exitFullscreen();
+            fullscreenBtn.querySelector('i').classList.remove('fa-compress');
+            fullscreenBtn.querySelector('i').classList.add('fa-expand');
+        }
+    });
+
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function showControls() {
+        controlsOverlay.style.opacity = '1';
+        clearTimeout(controlsTimeout);
+        controlsTimeout = setTimeout(() => {
+            if (!video.paused) {
+                controlsOverlay.style.opacity = '0';
+            }
+        }, 3000);
+    }
+
+    video.addEventListener('click', showControls);
+    controlsOverlay.addEventListener('click', (e) => {
+        if (e.target === controlsOverlay) {
+            showControls();
+        }
+    });
+
+    video.addEventListener('play', () => {
+        controlsTimeout = setTimeout(() => {
+            controlsOverlay.style.opacity = '0';
+        }, 3000);
+    });
+
+    video.addEventListener('pause', () => {
+        clearTimeout(controlsTimeout);
+        controlsOverlay.style.opacity = '1';
+    });
+
+    document.getElementById('like-video-btn').addEventListener('click', function() {
+        const icon = this.querySelector('i');
+        if (icon.classList.contains('far')) {
+            icon.classList.remove('far');
+            icon.classList.add('fas');
+            icon.style.color = '#FF3B30';
+        } else {
+            icon.classList.remove('fas');
+            icon.classList.add('far');
+            icon.style.color = '';
+        }
+    });
+</script>
+
+</body>
+</html>

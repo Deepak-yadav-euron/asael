@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Post</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="post-talent-screen" class="min-h-screen bg-background pb-6">
+    <!-- Header -->
+    <div id="post-header" class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button id="close-btn" class="text-primary-dark">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">New Post</h1>
+            <button id="post-btn" class="px-6 py-2 bg-gray-300 text-gray-500 rounded-lg font-semibold text-sm" disabled>
+                Post
+            </button>
+        </div>
+    </div>
+
+    <!-- Upload Progress Overlay -->
+    <div id="upload-overlay" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden">
+        <div class="bg-panel rounded-2xl p-6 w-80 mx-4">
+            <div class="text-center mb-4">
+                <i class="fas fa-cloud-upload-alt text-5xl text-primary-dark mb-3"></i>
+                <h3 class="text-lg font-bold text-primary mb-2">Uploading Post</h3>
+                <p class="text-sm text-text-secondary">Please wait while we upload your content...</p>
+            </div>
+            <div class="w-full h-2 bg-background rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-secondary transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="progress-text" class="text-center text-sm text-text-secondary mt-2">0%</p>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="success-toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-secondary text-white px-6 py-3 rounded-full shadow-lg z-50 hidden">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-check-circle"></i>
+            <span class="font-medium">Post uploaded successfully!</span>
+        </div>
+    </div>
+
+    <div class="px-4 py-4 space-y-4">
+        <!-- Media Upload Section -->
+        <div id="media-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <h3 class="text-sm font-semibold text-primary mb-3">Media</h3>
+            
+            <!-- Empty State -->
+            <div id="upload-empty" class="border-2 border-dashed border-gray-300 rounded-xl p-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-background rounded-full flex items-center justify-center mx-auto mb-3 shadow-inner" style="box-shadow: inset 0 2px 4px 0 #eaf2ff;">
+                        <i class="fas fa-camera text-primary-dark text-2xl"></i>
+                    </div>
+                    <h4 class="text-base font-semibold text-primary mb-2">Add Photos or Videos</h4>
+                    <p class="text-sm text-text-secondary mb-4">Showcase your best work to attract clients</p>
+                    <div class="flex flex-col space-y-2">
+                        <button id="camera-btn" class="w-full h-12 bg-secondary text-white rounded-lg font-semibold flex items-center justify-center space-x-2 shadow-lg">
+                            <i class="fas fa-camera"></i>
+                            <span>Take Photo</span>
+                        </button>
+                        <button id="gallery-btn" class="w-full h-12 bg-background text-primary rounded-lg font-semibold flex items-center justify-center space-x-2 border border-gray-300">
+                            <i class="fas fa-images"></i>
+                            <span>Choose from Gallery</span>
+                        </button>
+                    </div>
+                    <p class="text-xs text-text-secondary mt-3">Images: Max 10MB | Videos: Max 500MB, 10 min</p>
+                </div>
+            </div>
+
+            <!-- Selected Media Preview -->
+            <div id="media-preview" class="hidden">
+                <div class="overflow-x-auto -mx-4 px-4">
+                    <div id="media-container" class="flex space-x-3">
+                        <!-- Media items will be added here -->
+                    </div>
+                </div>
+                <button id="add-more-btn" class="w-full h-12 bg-background text-primary rounded-lg font-semibold flex items-center justify-center space-x-2 mt-3 border border-gray-300">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add More Media</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Caption Input -->
+        <div id="caption-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold text-primary">Caption</h3>
+                <span id="char-count" class="text-xs text-text-secondary">0/500</span>
+            </div>
+            <textarea id="caption-input" placeholder="Describe your work... What makes it special? What techniques did you use?" class="w-full h-32 bg-background border border-gray-300 rounded-lg p-3 text-sm text-primary focus:outline-none focus:border-secondary" maxlength="500"></textarea>
+        </div>
+
+        <!-- Category Selector -->
+        <div id="category-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <h3 class="text-sm font-semibold text-primary mb-3">Category</h3>
+            <div class="relative">
+                <select id="category-select" class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 pr-10 text-sm text-primary appearance-none focus:outline-none focus:border-secondary">
+                    <option value="">Select a category</option>
+                    <option value="carpentry">Carpentry & Woodwork</option>
+                    <option value="electrical">Electrical Services</option>
+                    <option value="plumbing">Plumbing</option>
+                    <option value="painting">Painting & Decoration</option>
+                    <option value="interior">Interior Design</option>
+                    <option value="gardening">Gardening & Landscaping</option>
+                    <option value="culinary">Culinary Arts</option>
+                    <option value="art">Art & Craft</option>
+                    <option value="photography">Photography</option>
+                    <option value="other">Other</option>
+                </select>
+                <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 pointer-events-none"></i>
+            </div>
+        </div>
+
+        <!-- Availability Section -->
+        <div id="availability-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <h3 class="text-sm font-semibold text-primary">Availability Status</h3>
+                    <p class="text-xs text-text-secondary">Let clients know if you're available for work</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="availability-toggle" class="sr-only peer" checked>
+                    <div class="w-11 h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+                </label>
+            </div>
+
+            <!-- Availability Options -->
+            <div id="availability-options" class="space-y-2">
+                <label class="flex items-center space-x-3 p-3 bg-background rounded-lg cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/10">
+                    <input type="radio" name="availability-type" value="full-time" class="w-4 h-4 text-secondary focus:ring-secondary">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-primary">Full-time</p>
+                        <p class="text-xs text-text-secondary">Available for long-term projects</p>
+                    </div>
+                </label>
+                <label class="flex items-center space-x-3 p-3 bg-background rounded-lg cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/10">
+                    <input type="radio" name="availability-type" value="part-time" class="w-4 h-4 text-secondary focus:ring-secondary" checked>
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-primary">Part-time</p>
+                        <p class="text-xs text-text-secondary">Available for smaller projects</p>
+                    </div>
+                </label>
+                <label class="flex items-center space-x-3 p-3 bg-background rounded-lg cursor-pointer border border-transparent has-[:checked]:border-secondary has-[:checked]:bg-secondary/10">
+                    <input type="radio" name="availability-type" value="schedule" class="w-4 h-4 text-secondary focus:ring-secondary">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-primary">By Schedule</p>
+                        <p class="text-xs text-text-secondary">Available on specific days/times</p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Location Tag -->
+        <div id="location-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <h3 class="text-sm font-semibold text-primary mb-3">Location</h3>
+            <div class="relative">
+                <input type="text" id="location-input" placeholder="Add location (optional)" class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-12 pr-4 text-sm text-primary focus:outline-none focus:border-secondary">
+                <i class="fas fa-map-marker-alt absolute left-4 top-4 text-gray-400"></i>
+            </div>
+            <p class="text-xs text-text-secondary mt-2">Your profile location: Indiranagar, Bangalore</p>
+        </div>
+
+        <!-- Tags Input -->
+        <div id="tags-section" class="bg-panel rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-semibold text-primary">Tags</h3>
+                <span class="text-xs text-text-secondary">Max 10 tags</span>
+            </div>
+            <div class="relative mb-3">
+                <input type="text" id="tags-input" placeholder="Add tags (comma separated)" class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-12 pr-4 text-sm text-primary focus:outline-none focus:border-secondary">
+                <i class="fas fa-hashtag absolute left-4 top-4 text-gray-400"></i>
+            </div>
+            <div id="tags-container" class="flex flex-wrap gap-2">
+                <!-- Tags will appear here -->
+            </div>
+            <p class="text-xs text-text-secondary mt-2">Suggested: #CustomFurniture #Woodwork #HandCrafted #ModernDesign</p>
+        </div>
+
+        <!-- Post Button (Mobile) -->
+        <button id="post-btn-mobile" class="w-full h-12 bg-gray-300 text-gray-500 rounded-lg font-semibold shadow-lg" disabled>
+            Post to Feed
+        </button>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', function() {
+        const uploadEmpty = document.getElementById('upload-empty');
+        const mediaPreview = document.getElementById('media-preview');
+        const mediaContainer = document.getElementById('media-container');
+        const cameraBtn = document.getElementById('camera-btn');
+        const galleryBtn = document.getElementById('gallery-btn');
+        const addMoreBtn = document.getElementById('add-more-btn');
+        const captionInput = document.getElementById('caption-input');
+        const charCount = document.getElementById('char-count');
+        const categorySelect = document.getElementById('category-select');
+        const availabilityToggle = document.getElementById('availability-toggle');
+        const availabilityOptions = document.getElementById('availability-options');
+        const tagsInput = document.getElementById('tags-input');
+        const tagsContainer = document.getElementById('tags-container');
+        const postBtn = document.getElementById('post-btn');
+        const postBtnMobile = document.getElementById('post-btn-mobile');
+        const uploadOverlay = document.getElementById('upload-overlay');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const successToast = document.getElementById('success-toast');
+        const closeBtn = document.getElementById('close-btn');
+
+        let selectedMedia = [];
+        let tags = [];
+
+        // Character counter
+        captionInput.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = count + '/500';
+            validateForm();
+        });
+
+        // Availability toggle
+        availabilityToggle.addEventListener('change', function() {
+            if (this.checked) {
+                availabilityOptions.classList.remove('hidden');
+            } else {
+                availabilityOptions.classList.add('hidden');
+            }
+        });
+
+        // Tags input
+        tagsInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                addTag(this.value.trim());
+                this.value = '';
+            }
+        });
+
+        tagsInput.addEventListener('blur', function() {
+            if (this.value.trim()) {
+                addTag(this.value.trim());
+                this.value = '';
+            }
+        });
+
+        function addTag(tagText) {
+            if (!tagText || tags.length >= 10) return;
+            
+            tagText = tagText.replace(/^#/, '');
+            
+            if (!tags.includes(tagText)) {
+                tags.push(tagText);
+                const tagEl = document.createElement('span');
+                tagEl.className = 'inline-flex items-center space-x-2 bg-background text-primary px-3 py-1.5 rounded-full text-sm border border-gray-300';
+                tagEl.innerHTML = `
+                    <span>#${tagText}</span>
+                    <button onclick="removeTag('${tagText}')" class="text-text-secondary hover:text-primary">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                `;
+                tagsContainer.appendChild(tagEl);
+                validateForm();
+            }
+        }
+
+        window.removeTag = function(tagText) {
+            tags = tags.filter(t => t !== tagText);
+            renderTags();
+            validateForm();
+        };
+
+        function renderTags() {
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const tagEl = document.createElement('span');
+                tagEl.className = 'inline-flex items-center space-x-2 bg-background text-primary px-3 py-1.5 rounded-full text-sm border border-gray-300';
+                tagEl.innerHTML = `
+                    <span>#${tag}</span>
+                    <button onclick="removeTag('${tag}')" class="text-text-secondary hover:text-primary">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                `;
+                tagsContainer.appendChild(tagEl);
+            });
+        }
+
+        // Media upload simulation
+        function handleMediaUpload() {
+            uploadEmpty.classList.add('hidden');
+            mediaPreview.classList.remove('hidden');
+            
+            const mediaTypes = ['image', 'image', 'video'];
+            const randomType = mediaTypes[Math.floor(Math.random() * mediaTypes.length)];
+            
+            const mediaItem = document.createElement('div');
+            mediaItem.className = 'flex-shrink-0 w-40 h-40 rounded-xl overflow-hidden relative';
+            
+            if (randomType === 'image') {
+                mediaItem.innerHTML = `
+                    <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/${Math.random().toString(36).substring(7)}-${Math.random().toString(36).substring(7)}.png" alt="Custom wooden furniture craftsmanship detail shot" />
+                    <button onclick="removeMedia(this)" class="absolute top-2 right-2 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+            } else {
+                mediaItem.innerHTML = `
+                    <div class="w-full h-full bg-gray-900 flex items-center justify-center">
+                        <i class="fas fa-play-circle text-white text-4xl"></i>
+                    </div>
+                    <button onclick="removeMedia(this)" class="absolute top-2 right-2 w-8 h-8 bg-black/60 text-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <span class="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">2:34</span>
+                `;
+            }
+            
+            mediaContainer.appendChild(mediaItem);
+            selectedMedia.push(randomType);
+            validateForm();
+        }
+
+        window.removeMedia = function(btn) {
+            btn.parentElement.remove();
+            selectedMedia.pop();
+            
+            if (selectedMedia.length === 0) {
+                uploadEmpty.classList.remove('hidden');
+                mediaPreview.classList.add('hidden');
+            }
+            validateForm();
+        };
+
+        cameraBtn.addEventListener('click', handleMediaUpload);
+        galleryBtn.addEventListener('click', handleMediaUpload);
+        addMoreBtn.addEventListener('click', handleMediaUpload);
+
+        // Form validation
+        function validateForm() {
+            const hasMedia = selectedMedia.length > 0;
+            const hasCaption = captionInput.value.trim().length > 0;
+            const hasCategory = categorySelect.value !== '';
+            
+            const isValid = hasMedia && hasCaption && hasCategory;
+            
+            postBtn.disabled = !isValid;
+            postBtnMobile.disabled = !isValid;
+            
+            if (isValid) {
+                postBtn.classList.remove('bg-gray-300', 'text-gray-500');
+                postBtn.classList.add('bg-secondary', 'text-white');
+                postBtnMobile.classList.remove('bg-gray-300', 'text-gray-500');
+                postBtnMobile.classList.add('bg-secondary', 'text-white');
+            } else {
+                postBtn.classList.add('bg-gray-300', 'text-gray-500');
+                postBtn.classList.remove('bg-secondary', 'text-white');
+                postBtnMobile.classList.add('bg-gray-300', 'text-gray-500');
+                postBtnMobile.classList.remove('bg-secondary', 'text-white');
+            }
+        }
+
+        categorySelect.addEventListener('change', validateForm);
+
+        // Post submission
+        function handlePost() {
+            uploadOverlay.classList.remove('hidden');
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        uploadOverlay.classList.add('hidden');
+                        successToast.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            successToast.classList.add('hidden');
+                        }, 3000);
+                    }, 500);
+                }
+            }, 200);
+        }
+
+        postBtn.addEventListener('click', handlePost);
+        postBtnMobile.addEventListener('click', handlePost);
+
+        closeBtn.addEventListener('click', function() {
+            if (confirm('Discard this post?')) {
+                window.history.back();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

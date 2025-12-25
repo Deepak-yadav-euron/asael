@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Job</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<!-- Post Job Screen -->
+<div id="post-job-screen" class="min-h-screen bg-background pb-24">
+    <!-- Header -->
+    <div id="post-job-header" class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button class="text-primary-dark">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">Post a Job</h1>
+            <button class="text-secondary font-semibold text-sm">Preview</button>
+        </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div id="progress-indicator" class="bg-panel px-4 py-3 border-b border-gray-200">
+        <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-primary">Step 1 of 3</span>
+            <span class="text-xs text-text-secondary">Basic Details</span>
+        </div>
+        <div class="w-full h-2 bg-background rounded-full overflow-hidden">
+            <div class="h-full bg-secondary rounded-full transition-all duration-300" style="width: 33%"></div>
+        </div>
+    </div>
+
+    <!-- Info Banner -->
+    <div id="info-banner" class="mx-4 mt-4 bg-blue-100 border border-blue-200 rounded-xl p-4">
+        <div class="flex items-start space-x-3">
+            <i class="fas fa-info-circle text-secondary text-lg mt-0.5"></i>
+            <div class="flex-1">
+                <h3 class="text-sm font-semibold text-primary mb-1">Free Job Posting</h3>
+                <p class="text-xs text-text-secondary">Your first 50 job postings are completely free. Post quality jobs to attract the best talent.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Content -->
+    <div id="form-content" class="px-4 py-4">
+        <!-- Step 1: Basic Details -->
+        <div id="step-1" class="space-y-4">
+            <!-- Job Title -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Job Title <span class="text-red-500">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    placeholder="e.g., Senior Carpenter for Furniture Work" 
+                    maxlength="100"
+                    class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                >
+                <div class="flex items-center justify-between mt-2">
+                    <span class="text-xs text-text-secondary">Be specific and clear</span>
+                    <span class="text-xs text-text-secondary">0/100</span>
+                </div>
+            </div>
+
+            <!-- Category -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Category <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <select class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 pr-10 text-sm text-primary-dark focus:outline-none focus:border-secondary appearance-none">
+                        <option value="">Select category</option>
+                        <option value="carpenter">Carpenter</option>
+                        <option value="electrician">Electrician</option>
+                        <option value="plumber">Plumber</option>
+                        <option value="painter">Painter</option>
+                        <option value="designer">Designer</option>
+                        <option value="chef">Chef</option>
+                        <option value="gardener">Gardener</option>
+                        <option value="mechanic">Mechanic</option>
+                        <option value="cleaner">Cleaner</option>
+                        <option value="driver">Driver</option>
+                    </select>
+                    <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Job Type -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-3">
+                    Job Type <span class="text-red-500">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="h-12 border-2 border-secondary bg-secondary text-white rounded-lg text-sm font-medium flex items-center justify-center space-x-2">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Full-time</span>
+                    </button>
+                    <button class="h-12 border-2 border-gray-300 bg-panel text-primary rounded-lg text-sm font-medium flex items-center justify-center">
+                        Part-time
+                    </button>
+                    <button class="h-12 border-2 border-gray-300 bg-panel text-primary rounded-lg text-sm font-medium flex items-center justify-center">
+                        Contract
+                    </button>
+                    <button class="h-12 border-2 border-gray-300 bg-panel text-primary rounded-lg text-sm font-medium flex items-center justify-center">
+                        Gig
+                    </button>
+                    <button class="h-12 border-2 border-gray-300 bg-panel text-primary rounded-lg text-sm font-medium flex items-center justify-center col-span-2">
+                        Internship
+                    </button>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Location <span class="text-red-500">*</span>
+                </label>
+                <div class="relative mb-3">
+                    <input 
+                        type="text" 
+                        placeholder="Enter city name" 
+                        class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-12 pr-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                    >
+                    <i class="fas fa-map-marker-alt absolute left-4 top-4 text-primary-dark"></i>
+                </div>
+                <input 
+                    type="text" 
+                    placeholder="Enter pincode" 
+                    maxlength="6"
+                    class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                >
+            </div>
+
+            <!-- Experience Required -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Experience Required <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <select class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 pr-10 text-sm text-primary-dark focus:outline-none focus:border-secondary appearance-none">
+                        <option value="">Select experience level</option>
+                        <option value="fresher">Fresher (No experience)</option>
+                        <option value="1-2">1-2 years</option>
+                        <option value="3-5">3-5 years</option>
+                        <option value="5+">5+ years</option>
+                    </select>
+                    <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 pointer-events-none"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Job Details (Hidden by default) -->
+        <div id="step-2" class="space-y-4 hidden">
+            <!-- Salary Range -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-3">
+                    Salary Range <span class="text-red-500">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                        <label class="block text-xs text-text-secondary mb-1">Minimum</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3 text-sm text-primary-dark">₹</span>
+                            <input 
+                                type="number" 
+                                placeholder="10000" 
+                                class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-8 pr-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                            >
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-text-secondary mb-1">Maximum</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-3 text-sm text-primary-dark">₹</span>
+                            <input 
+                                type="number" 
+                                placeholder="25000" 
+                                class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-8 pr-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                            >
+                        </div>
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button class="flex-1 h-10 border-2 border-secondary bg-secondary text-white rounded-lg text-xs font-medium">Per Month</button>
+                    <button class="flex-1 h-10 border-2 border-gray-300 bg-panel text-primary rounded-lg text-xs font-medium">Per Day</button>
+                    <button class="flex-1 h-10 border-2 border-gray-300 bg-panel text-primary rounded-lg text-xs font-medium">Per Year</button>
+                </div>
+            </div>
+
+            <!-- Working Hours -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Working Hours
+                </label>
+                <input 
+                    type="text" 
+                    placeholder="e.g., 9 AM - 6 PM or Flexible" 
+                    class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                >
+            </div>
+
+            <!-- Job Description -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Job Description <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                    placeholder="Describe the job responsibilities, daily tasks, and what you're looking for..."
+                    rows="6"
+                    class="w-full bg-background border border-gray-300 rounded-lg px-4 py-3 text-sm text-primary-dark focus:outline-none focus:border-secondary resize-none"
+                ></textarea>
+                <div class="flex items-center justify-between mt-2">
+                    <span class="text-xs text-text-secondary">Minimum 100 characters</span>
+                    <span class="text-xs text-text-secondary">0/1000</span>
+                </div>
+            </div>
+
+            <!-- Requirements -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Requirements & Skills <span class="text-red-500">*</span>
+                </label>
+                <textarea 
+                    placeholder="List required skills, qualifications, certifications, or tools knowledge..."
+                    rows="5"
+                    class="w-full bg-background border border-gray-300 rounded-lg px-4 py-3 text-sm text-primary-dark focus:outline-none focus:border-secondary resize-none"
+                ></textarea>
+                <div class="mt-3">
+                    <p class="text-xs font-medium text-text-secondary mb-2">Suggested Skills:</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-3 py-1.5 bg-background text-primary text-xs rounded-full border border-gray-300">+ Woodworking</button>
+                        <button class="px-3 py-1.5 bg-background text-primary text-xs rounded-full border border-gray-300">+ Power Tools</button>
+                        <button class="px-3 py-1.5 bg-background text-primary text-xs rounded-full border border-gray-300">+ Measurements</button>
+                        <button class="px-3 py-1.5 bg-background text-primary text-xs rounded-full border border-gray-300">+ Blueprint Reading</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Additional Details (Hidden by default) -->
+        <div id="step-3" class="space-y-4 hidden">
+            <!-- Application Deadline -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Application Deadline <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <input 
+                        type="date" 
+                        class="w-full h-12 bg-background border border-gray-300 rounded-lg px-4 pr-10 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                    >
+                    <i class="fas fa-calendar-alt absolute right-4 top-4 text-gray-400 pointer-events-none"></i>
+                </div>
+                <p class="text-xs text-text-secondary mt-2">Last date for candidates to apply</p>
+            </div>
+
+            <!-- Contact Email -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-2">
+                    Contact Email <span class="text-red-500">*</span>
+                </label>
+                <div class="relative">
+                    <input 
+                        type="email" 
+                        placeholder="applications@company.com" 
+                        class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-12 pr-4 text-sm text-primary-dark focus:outline-none focus:border-secondary"
+                    >
+                    <i class="fas fa-envelope absolute left-4 top-4 text-primary-dark"></i>
+                </div>
+                <p class="text-xs text-text-secondary mt-2">Applications will be sent to this email</p>
+            </div>
+
+            <!-- Additional Benefits -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-3">
+                    Additional Benefits (Optional)
+                </label>
+                <div class="space-y-2">
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Health Insurance</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Paid Leave</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Performance Bonus</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Food Provided</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Transportation</span>
+                    </label>
+                    <label class="flex items-center space-x-3">
+                        <input type="checkbox" class="w-5 h-5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                        <span class="text-sm text-primary">Accommodation</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Job Visibility -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="block text-sm font-semibold text-primary mb-3">
+                    Job Visibility
+                </label>
+                <div class="space-y-3">
+                    <label class="flex items-start space-x-3">
+                        <input type="radio" name="visibility" checked class="w-5 h-5 mt-0.5 text-secondary border-gray-300 focus:ring-secondary">
+                        <div>
+                            <p class="text-sm font-medium text-primary">Public</p>
+                            <p class="text-xs text-text-secondary">Visible to all users on the platform</p>
+                        </div>
+                    </label>
+                    <label class="flex items-start space-x-3">
+                        <input type="radio" name="visibility" class="w-5 h-5 mt-0.5 text-secondary border-gray-300 focus:ring-secondary">
+                        <div>
+                            <p class="text-sm font-medium text-primary">Invite Only</p>
+                            <p class="text-xs text-text-secondary">Only invited candidates can see and apply</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Terms Agreement -->
+            <div class="bg-panel rounded-xl p-4 shadow-sm">
+                <label class="flex items-start space-x-3">
+                    <input type="checkbox" class="w-5 h-5 mt-0.5 text-secondary border-gray-300 rounded focus:ring-secondary">
+                    <div>
+                        <p class="text-sm text-primary">I agree to the <a href="#" class="text-secondary font-medium">Terms of Service</a> and confirm that this job posting complies with all applicable laws and regulations.</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Preview Card -->
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200">
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-eye text-primary-dark text-xl mt-1"></i>
+                    <div>
+                        <h3 class="text-sm font-semibold text-primary mb-1">Preview Your Job Post</h3>
+                        <p class="text-xs text-text-secondary mb-3">See how your job will appear to candidates before publishing</p>
+                        <button class="text-sm font-medium text-primary flex items-center space-x-1">
+                            <span>View Preview</span>
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Bottom Actions -->
+    <div id="bottom-actions" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-4 shadow-lg">
+        <div class="flex space-x-3">
+            <button id="back-btn" class="h-12 px-6 border-2 border-gray-300 text-primary rounded-lg font-semibold hidden">
+                <i class="fas fa-arrow-left mr-2"></i>Back
+            </button>
+            <button id="next-btn" class="flex-1 h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg">
+                Continue
+            </button>
+        </div>
+        <div id="publish-actions" class="hidden space-y-3">
+            <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg flex items-center justify-center space-x-2">
+                <i class="fas fa-check-circle"></i>
+                <span>Publish Job</span>
+            </button>
+            <button class="w-full h-12 border-2 border-gray-300 text-primary rounded-lg font-semibold flex items-center justify-center space-x-2">
+                <i class="far fa-save"></i>
+                <span>Save as Draft</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal (Hidden by default) -->
+<div id="success-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center px-4 z-50 hidden">
+    <div class="bg-panel rounded-2xl p-6 max-w-sm w-full">
+        <div class="text-center">
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check-circle text-secondary text-4xl"></i>
+            </div>
+            <h2 class="text-xl font-bold text-primary mb-2">Job Posted Successfully!</h2>
+            <p class="text-sm text-text-secondary mb-6">Your job posting is now live and visible to qualified candidates. You'll receive applications via email.</p>
+            <div class="space-y-3">
+                <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold">View Job Post</button>
+                <button class="w-full h-12 border-2 border-gray-300 text-primary rounded-lg font-semibold">Post Another Job</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const step3 = document.getElementById('step-3');
+    const nextBtn = document.getElementById('next-btn');
+    const backBtn = document.getElementById('back-btn');
+    const publishActions = document.getElementById('publish-actions');
+    const progressBar = document.querySelector('#progress-indicator .bg-secondary');
+    const stepText = document.querySelector('#progress-indicator .text-text-secondary');
+    const stepNumber = document.querySelector('#progress-indicator .text-primary');
+
+    nextBtn.addEventListener('click', function() {
+        if (currentStep < totalSteps) {
+            currentStep++;
+            updateStep();
+        }
+    });
+
+    backBtn.addEventListener('click', function() {
+        if (currentStep > 1) {
+            currentStep--;
+            updateStep();
+        }
+    });
+
+    function updateStep() {
+        step1.classList.add('hidden');
+        step2.classList.add('hidden');
+        step3.classList.add('hidden');
+        
+        if (currentStep === 1) {
+            step1.classList.remove('hidden');
+            backBtn.classList.add('hidden');
+            nextBtn.classList.remove('hidden');
+            publishActions.classList.add('hidden');
+            progressBar.style.width = '33%';
+            stepNumber.textContent = 'Step 1 of 3';
+            stepText.textContent = 'Basic Details';
+        } else if (currentStep === 2) {
+            step2.classList.remove('hidden');
+            backBtn.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            publishActions.classList.add('hidden');
+            progressBar.style.width = '66%';
+            stepNumber.textContent = 'Step 2 of 3';
+            stepText.textContent = 'Job Details';
+        } else if (currentStep === 3) {
+            step3.classList.remove('hidden');
+            backBtn.classList.remove('hidden');
+            nextBtn.classList.add('hidden');
+            publishActions.classList.remove('hidden');
+            progressBar.style.width = '100%';
+            stepNumber.textContent = 'Step 3 of 3';
+            stepText.textContent = 'Final Details';
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>

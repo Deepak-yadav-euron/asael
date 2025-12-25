@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="my-profile-screen" class="min-h-screen bg-background pb-20">
+    <div id="profile-header-top" class="bg-gradient-to-br from-primary to-secondary px-4 pt-4 pb-24">
+        <div class="flex items-center justify-between mb-6">
+            <button class="text-white">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-white">My Profile</h1>
+            <button class="text-white">
+                <i class="fas fa-ellipsis-v text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="profile-main-content" class="px-4 -mt-16">
+        <div id="profile-card" class="bg-panel rounded-3xl p-6 shadow-xl mb-4">
+            <div class="flex flex-col items-center mb-6">
+                <div class="relative mb-4">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="My Profile" class="w-28 h-28 rounded-3xl object-cover border-4 border-white shadow-lg">
+                    <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-badge-diamond rounded-full border-4 border-white flex items-center justify-center shadow-lg" style="box-shadow: 0 4px 14px 0 #eaf2ff;">
+                        <i class="fas fa-gem text-primary-dark text-lg"></i>
+                    </div>
+                    <button class="absolute bottom-0 right-0 w-10 h-10 bg-primary rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                        <i class="fas fa-camera text-white text-sm"></i>
+                    </button>
+                </div>
+                
+                <h2 class="text-2xl font-bold text-primary mb-1">Rajesh Kumar</h2>
+                <p class="text-sm text-text-secondary mb-3">Master Carpenter & Furniture Designer</p>
+                
+                <div class="flex items-center space-x-2 mb-4">
+                    <div class="flex items-center space-x-1">
+                        <i class="fas fa-star text-badge-gold text-sm"></i>
+                        <span class="text-base font-bold text-primary">4.9</span>
+                        <span class="text-sm text-text-secondary">(234 reviews)</span>
+                    </div>
+                    <span class="text-sm text-text-secondary">•</span>
+                    <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">Available</span>
+                </div>
+                
+                <p class="text-sm text-text-secondary text-center leading-relaxed mb-4">
+                    Professional carpenter with 12+ years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles.
+                </p>
+                
+                <button class="w-full h-12 bg-secondary text-white rounded-xl font-semibold flex items-center justify-center space-x-2 shadow-lg mb-2">
+                    <i class="fas fa-edit"></i>
+                    <span>Edit Profile</span>
+                </button>
+            </div>
+            
+            <div id="profile-stats" class="grid grid-cols-4 gap-3 pt-4 border-t border-gray-200">
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">234</p>
+                    <p class="text-xs text-text-secondary">Posts</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">150K</p>
+                    <p class="text-xs text-text-secondary">Followers</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">892</p>
+                    <p class="text-xs text-text-secondary">Following</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-badge-gold">4.9</p>
+                    <p class="text-xs text-text-secondary">Rating</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="quick-actions-grid" class="grid grid-cols-4 gap-3 mb-4">
+            <button class="bg-panel rounded-2xl p-4 shadow-sm flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 bg-background rounded-2xl flex items-center justify-center" style="box-shadow: 0 4px 14px 0 #eaf2ff;">
+                    <i class="fas fa-cog text-primary-dark text-lg"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Settings</span>
+            </button>
+            
+            <button class="bg-panel rounded-2xl p-4 shadow-sm flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 bg-background rounded-2xl flex items-center justify-center" style="box-shadow: 0 4px 14px 0 #eaf2ff;">
+                    <i class="fas fa-share-alt text-primary-dark text-lg"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Share</span>
+            </button>
+            
+            <button class="bg-panel rounded-2xl p-4 shadow-sm flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 bg-background rounded-2xl flex items-center justify-center" style="box-shadow: 0 4px 14px 0 #eaf2ff;">
+                    <i class="fas fa-qrcode text-primary-dark text-lg"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">QR Code</span>
+            </button>
+            
+            <button class="bg-panel rounded-2xl p-4 shadow-sm flex flex-col items-center space-y-2">
+                <div class="w-12 h-12 bg-background rounded-2xl flex items-center justify-center" style="box-shadow: 0 4px 14px 0 #eaf2ff;">
+                    <i class="fas fa-chart-line text-primary-dark text-lg"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Analytics</span>
+            </button>
+        </div>
+        
+        <div id="profile-tabs" class="bg-panel rounded-2xl shadow-sm mb-4">
+            <div class="flex border-b border-gray-200">
+                <button class="flex-1 py-4 text-sm font-semibold text-primary border-b-2 border-secondary">
+                    <i class="fas fa-th mr-2 text-primary-dark"></i>Posts
+                </button>
+                <button class="flex-1 py-4 text-sm font-medium text-text-secondary">
+                    <i class="fas fa-user mr-2 text-primary-dark"></i>About
+                </button>
+                <button class="flex-1 py-4 text-sm font-medium text-text-secondary">
+                    <i class="fas fa-star mr-2 text-primary-dark"></i>Reviews
+                </button>
+            </div>
+            
+            <div id="posts-tab-content" class="p-4">
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png" alt="Custom wooden dining table project" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">1.2K</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">89</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png" alt="Handcrafted wooden bookshelf" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">956</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">67</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png" alt="Modern bedroom wardrobe design" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">2.1K</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">145</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png" alt="Custom kitchen cabinets installation" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">1.8K</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">112</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png" alt="Wooden TV unit with storage" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">1.5K</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">98</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png" alt="Custom dining furniture set" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">890</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">54</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png" alt="Wooden furniture restoration project" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">743</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">42</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden relative group">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png" alt="Handcrafted wooden chairs detail" />
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-3">
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-heart text-sm"></i>
+                                <span class="text-xs">1.1K</span>
+                            </div>
+                            <div class="flex items-center space-x-1 text-white">
+                                <i class="fas fa-comment text-sm"></i>
+                                <span class="text-xs">76</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <p class="text-3xl font-bold mb-1">+226</p>
+                            <p class="text-xs">More Posts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="about-tab-content" class="p-4 hidden">
+                <div class="space-y-4">
+                    <div>
+                        <h3 class="text-sm font-semibold text-primary mb-2">About Me</h3>
+                        <p class="text-sm text-text-secondary leading-relaxed">
+                            Professional carpenter with over 12 years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles with attention to detail and quality craftsmanship. I take pride in creating unique pieces that perfectly match my clients' vision.
+                        </p>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <h3 class="text-sm font-semibold text-primary mb-3">Details</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-background rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-primary-dark"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-text-secondary">Location</p>
+                                    <p class="text-sm font-medium text-primary">Indiranagar, Bangalore, Karnataka</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-background rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-briefcase text-primary-dark"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-text-secondary">Experience</p>
+                                    <p class="text-sm font-medium text-primary">12 Years</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-background rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-calendar text-primary-dark"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-text-secondary">Member Since</p>
+                                    <p class="text-sm font-medium text-primary">January 2015</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-background rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-clock text-primary-dark"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-text-secondary">Response Time</p>
+                                    <p class="text-sm font-medium text-primary">~2 hours</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-background rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-check-circle text-green-500"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-text-secondary">Verification</p>
+                                    <p class="text-sm font-medium text-green-600">Verified Professional</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <h3 class="text-sm font-semibold text-primary mb-3">Skills & Specializations</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Custom Furniture</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Interior Design</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Woodworking</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Renovation</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Installation</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Repair</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Consultation</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">3D Design</span>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-200 pt-4">
+                        <h3 class="text-sm font-semibold text-primary mb-3">Languages</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">English</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Hindi</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Kannada</span>
+                            <span class="px-3 py-1.5 bg-background text-primary text-xs rounded-lg font-medium">Tamil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="reviews-tab-content" class="p-4 hidden">
+                <div class="mb-4 pb-4 border-b border-gray-200">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <span class="text-4xl font-bold text-primary">4.9</span>
+                        <div>
+                            <div class="flex space-x-1 mb-1">
+                                <i class="fas fa-star text-badge-gold"></i>
+                                <i class="fas fa-star text-badge-gold"></i>
+                                <i class="fas fa-star text-badge-gold"></i>
+                                <i class="fas fa-star text-badge-gold"></i>
+                                <i class="fas fa-star text-badge-gold"></i>
+                            </div>
+                            <p class="text-xs text-text-secondary">Based on 234 reviews</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-text-secondary w-8">5★</span>
+                            <div class="flex-1 h-2 bg-background rounded-full overflow-hidden">
+                                <div class="h-full bg-badge-gold" style="width: 85%"></div>
+                            </div>
+                            <span class="text-xs text-text-secondary w-8">199</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-text-secondary w-8">4★</span>
+                            <div class="flex-1 h-2 bg-background rounded-full overflow-hidden">
+                                <div class="h-full bg-badge-gold" style="width: 10%"></div>
+                            </div>
+                            <span class="text-xs text-text-secondary w-8">23</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-text-secondary w-8">3★</span>
+                            <div class="flex-1 h-2 bg-background rounded-full overflow-hidden">
+                                <div class="h-full bg-badge-gold" style="width: 3%"></div>
+                            </div>
+                            <span class="text-xs text-text-secondary w-8">7</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-text-secondary w-8">2★</span>
+                            <div class="flex-1 h-2 bg-background rounded-full overflow-hidden">
+                                <div class="h-full bg-badge-gold" style="width: 1%"></div>
+                            </div>
+                            <span class="text-xs text-text-secondary w-8">3</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-text-secondary w-8">1★</span>
+                            <div class="flex-1 h-2 bg-background rounded-full overflow-hidden">
+                                <div class="h-full bg-badge-gold" style="width: 1%"></div>
+                            </div>
+                            <span class="text-xs text-text-secondary w-8">2</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="pb-4 border-b border-gray-200">
+                        <div class="flex items-start space-x-3 mb-2">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-7.jpg" alt="Reviewer" class="w-10 h-10 rounded-full object-cover">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-semibold text-primary">Sneha Reddy</h4>
+                                    <div class="flex space-x-1">
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-text-secondary mb-2">2 days ago</p>
+                                <p class="text-sm text-text-secondary mb-2">Excellent work! Rajesh created a beautiful custom dining set for our home. The quality is outstanding and he completed it ahead of schedule. Highly recommended!</p>
+                                <div class="flex space-x-2">
+                                    <div class="w-16 h-16 rounded-lg overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png" alt="Review photo" />
+                                    </div>
+                                    <div class="w-16 h-16 rounded-lg overflow-hidden">
+                                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png" alt="Review photo" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pb-4 border-b border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="Reviewer" class="w-10 h-10 rounded-full object-cover">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-semibold text-primary">Arjun Mehta</h4>
+                                    <div class="flex space-x-1">
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-text-secondary mb-2">1 week ago</p>
+                                <p class="text-sm text-text-secondary">Very professional and skilled craftsman. The wardrobe he built fits perfectly in our bedroom and the finish is flawless. Great communication throughout the project!</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pb-4 border-b border-gray-200">
+                        <div class="flex items-start space-x-3">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Reviewer" class="w-10 h-10 rounded-full object-cover">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-semibold text-primary">Kavya Nair</h4>
+                                    <div class="flex space-x-1">
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                                        <i class="fas fa-star text-gray-300 text-xs"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-text-secondary mb-2">2 weeks ago</p>
+                                <p class="text-sm text-text-secondary">Good quality work and reasonable pricing. The TV unit looks amazing in our living room. Would definitely hire again for future projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full h-12 bg-background text-primary rounded-xl font-semibold">
+                        Load More Reviews
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="achievements-section" class="bg-panel rounded-2xl p-4 shadow-sm mb-4">
+            <h3 class="text-base font-bold text-primary mb-3">Achievements & Badges</h3>
+            <div class="grid grid-cols-4 gap-3">
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-badge-diamond to-blue-400 rounded-2xl flex items-center justify-center mb-2 shadow-lg">
+                        <i class="fas fa-gem text-white text-2xl"></i>
+                    </div>
+                    <p class="text-xs text-primary font-medium text-center">Diamond</p>
+                    <p class="text-xs text-text-secondary text-center">Level</p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-badge-gold to-yellow-500 rounded-2xl flex items-center justify-center mb-2 shadow-lg">
+                        <i class="fas fa-trophy text-white text-2xl"></i>
+                    </div>
+                    <p class="text-xs text-primary font-medium text-center">Top Rated</p>
+                    <p class="text-xs text-text-secondary text-center">2024</p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mb-2 shadow-lg">
+                        <i class="fas fa-check-circle text-white text-2xl"></i>
+                    </div>
+                    <p class="text-xs text-primary font-medium text-center">Verified</p>
+                    <p class="text-xs text-text-secondary text-center">Pro</p>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-2 shadow-lg">
+                        <i class="fas fa-award text-white text-2xl"></i>
+                    </div>
+                    <p class="text-xs text-primary font-medium text-center">Expert</p>
+                    <p class="text-xs text-text-secondary text-center">Badge</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-6 shadow-lg">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-xs">Messages</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-primary">
+                <i class="fas fa-user text-xl text-primary-dark"></i>
+                <span class="text-xs font-medium">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('#profile-tabs button');
+        const tabContents = {
+            'Posts': document.getElementById('posts-tab-content'),
+            'About': document.getElementById('about-tab-content'),
+            'Reviews': document.getElementById('reviews-tab-content')
+        };
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('text-primary', 'border-b-2', 'border-secondary', 'font-semibold');
+                    btn.classList.add('text-text-secondary', 'font-medium');
+                });
+                
+                this.classList.remove('text-text-secondary', 'font-medium');
+                this.classList.add('text-primary', 'border-b-2', 'border-secondary', 'font-semibold');
+                
+                Object.values(tabContents).forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                const tabName = this.textContent.trim().split(' ')[0];
+                if (tabContents[tabName]) {
+                    tabContents[tabName].classList.remove('hidden');
+                }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

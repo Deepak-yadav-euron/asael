@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="job-detail-screen" class="min-h-screen bg-background pb-24">
+    <div id="job-detail-header" class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button class="text-primary-dark">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">Job Details</h1>
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-share-alt text-xl"></i>
+                </button>
+                <button class="text-primary-dark">
+                    <i class="far fa-bookmark text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="company-header-section" class="bg-panel px-4 py-5">
+        <div class="flex items-start space-x-4">
+            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg p-2">
+                <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b546c75f8d-a07ff6401f300531fee2.png" alt="Asael app logo" />
+            </div>
+            <div class="flex-1">
+                <div class="flex items-start justify-between mb-1">
+                    <h2 class="text-lg font-bold text-primary">TechCraft Solutions</h2>
+                    <div class="flex items-center space-x-1 bg-green-100 px-2 py-1 rounded-full">
+                        <i class="fas fa-check-circle text-green-500 text-xs"></i>
+                        <span class="text-xs text-green-600 font-medium">Verified</span>
+                    </div>
+                </div>
+                <p class="text-sm text-text-secondary mb-2">Technology & IT Services</p>
+                <div class="flex items-center space-x-3">
+                    <div class="flex items-center space-x-1">
+                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                        <span class="text-sm font-semibold text-primary">4.5</span>
+                        <span class="text-xs text-text-secondary">(89)</span>
+                    </div>
+                    <span class="text-xs text-text-secondary">•</span>
+                    <span class="text-xs text-text-secondary">250+ employees</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job-info-card" class="bg-panel px-4 py-5 mt-2">
+        <div class="mb-4">
+            <h2 class="text-2xl font-bold text-primary mb-2">Senior Carpenter</h2>
+            <button class="text-base text-primary font-medium mb-3">TechCraft Solutions</button>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1.5 bg-accent/10 text-accent text-sm font-medium rounded-lg">Full-time</span>
+                <span class="px-3 py-1.5 bg-green-100 text-green-600 text-sm font-medium rounded-lg">On-site</span>
+                <span class="px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-lg">Urgent</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-4">
+            <div class="bg-background rounded-xl p-4">
+                <div class="flex items-center space-x-2 mb-2">
+                    <i class="fas fa-wallet text-primary-dark"></i>
+                    <span class="text-xs text-text-secondary">Salary</span>
+                </div>
+                <p class="text-lg font-bold text-primary">₹35K - ₹45K</p>
+                <p class="text-xs text-text-secondary">per month</p>
+            </div>
+            
+            <div class="bg-background rounded-xl p-4">
+                <div class="flex items-center space-x-2 mb-2">
+                    <i class="fas fa-briefcase text-primary-dark"></i>
+                    <span class="text-xs text-text-secondary">Experience</span>
+                </div>
+                <p class="text-lg font-bold text-primary">5-8 Years</p>
+                <p class="text-xs text-text-secondary">required</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-map-marker-alt text-primary-dark w-5"></i>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-primary">Location</p>
+                    <p class="text-sm text-text-secondary">Whitefield, Bangalore, Karnataka 560066</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-clock text-primary-dark w-5"></i>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-primary">Posted</p>
+                    <p class="text-sm text-text-secondary">2 days ago</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-users text-primary-dark w-5"></i>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-primary">Applicants</p>
+                    <p class="text-sm text-text-secondary">23 professionals applied</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="job-description-section" class="bg-panel px-4 py-5 mt-2">
+        <h3 class="text-lg font-bold text-primary mb-3">Job Description</h3>
+        <div class="space-y-3 text-sm text-text-primary leading-relaxed">
+            <p>We are seeking an experienced Senior Carpenter to join our construction and interior design team. The ideal candidate will have extensive experience in custom furniture making, interior woodwork, and project management.</p>
+            
+            <p>As a Senior Carpenter, you will be responsible for leading carpentry projects from conception to completion, ensuring high-quality craftsmanship and timely delivery. You will work closely with our design team and clients to bring their visions to life.</p>
+            
+            <div class="mt-4">
+                <h4 class="font-semibold text-primary mb-2">Key Responsibilities:</h4>
+                <ul class="space-y-2 ml-4">
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Lead and execute custom furniture and carpentry projects</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Read and interpret architectural drawings and specifications</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Supervise and mentor junior carpenters</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Ensure quality standards and safety protocols are maintained</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Collaborate with clients and design teams</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-check-circle text-green-500 text-sm mt-1"></i>
+                        <span>Manage project timelines and material requirements</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="requirements-section" class="bg-panel px-4 py-5 mt-2">
+        <h3 class="text-lg font-bold text-primary mb-3">Requirements & Skills</h3>
+        <div class="space-y-4">
+            <div>
+                <h4 class="font-semibold text-primary mb-2 text-sm">Required Skills:</h4>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Custom Furniture</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Woodworking</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Blueprint Reading</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Interior Design</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Project Management</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Team Leadership</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Quality Control</span>
+                    <span class="px-3 py-1.5 bg-background text-primary text-sm rounded-lg">Safety Standards</span>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-primary mb-2 text-sm">Qualifications:</h4>
+                <ul class="space-y-2 text-sm text-text-primary">
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>5-8 years of professional carpentry experience</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>Proven portfolio of completed projects</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>Strong knowledge of woodworking tools and techniques</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>Excellent attention to detail and craftsmanship</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>Good communication and client interaction skills</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-circle text-primary-dark text-xs mt-1.5"></i>
+                        <span>Ability to work independently and lead teams</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-primary mb-2 text-sm">Preferred:</h4>
+                <ul class="space-y-2 text-sm text-text-secondary">
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-plus-circle text-green-500 text-xs mt-1.5"></i>
+                        <span>Certification in carpentry or related field</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-plus-circle text-green-500 text-xs mt-1.5"></i>
+                        <span>Experience with modern woodworking machinery</span>
+                    </li>
+                    <li class="flex items-start space-x-2">
+                        <i class="fas fa-plus-circle text-green-500 text-xs mt-1.5"></i>
+                        <span>Knowledge of CAD software</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="benefits-section" class="bg-panel px-4 py-5 mt-2">
+        <h3 class="text-lg font-bold text-primary mb-3">Benefits & Perks</h3>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="flex items-start space-x-3 p-3 bg-background rounded-lg">
+                <i class="fas fa-shield-alt text-green-500 text-lg mt-0.5"></i>
+                <div>
+                    <p class="text-sm font-semibold text-primary">Health Insurance</p>
+                    <p class="text-xs text-text-secondary">Medical coverage</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-background rounded-lg">
+                <i class="fas fa-calendar-check text-green-500 text-lg mt-0.5"></i>
+                <div>
+                    <p class="text-sm font-semibold text-primary">Paid Leave</p>
+                    <p class="text-xs text-text-secondary">Annual & sick leave</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-background rounded-lg">
+                <i class="fas fa-graduation-cap text-green-500 text-lg mt-0.5"></i>
+                <div>
+                    <p class="text-sm font-semibold text-primary">Training</p>
+                    <p class="text-xs text-text-secondary">Skill development</p>
+                </div>
+            </div>
+            
+            <div class="flex items-start space-x-3 p-3 bg-background rounded-lg">
+                <i class="fas fa-trophy text-green-500 text-lg mt-0.5"></i>
+                <div>
+                    <p class="text-sm font-semibold text-primary">Performance Bonus</p>
+                    <p class="text-xs text-text-secondary">Quarterly incentives</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="company-info-section" class="bg-panel px-4 py-5 mt-2">
+        <h3 class="text-lg font-bold text-primary mb-3">About TechCraft Solutions</h3>
+        <div class="space-y-3">
+            <p class="text-sm text-text-primary leading-relaxed">
+                TechCraft Solutions is a leading construction and interior design company specializing in residential and commercial projects. With over 15 years of experience, we pride ourselves on delivering exceptional quality and innovative designs.
+            </p>
+            
+            <div class="grid grid-cols-3 gap-3 py-3">
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">250+</p>
+                    <p class="text-xs text-text-secondary">Employees</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">500+</p>
+                    <p class="text-xs text-text-secondary">Projects</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">15+</p>
+                    <p class="text-xs text-text-secondary">Years</p>
+                </div>
+            </div>
+            
+            <button class="w-full h-11 bg-background text-primary rounded-lg font-semibold text-sm flex items-center justify-center space-x-2">
+                <span>View Company Profile</span>
+                <i class="fas fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="similar-jobs-section" class="bg-panel px-4 py-5 mt-2">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-bold text-primary">Similar Jobs</h3>
+            <button class="text-sm font-medium text-secondary">View All</button>
+        </div>
+        
+        <div class="overflow-x-auto -mx-4 px-4">
+            <div class="flex space-x-3">
+                <div class="flex-shrink-0 w-72">
+                    <div class="bg-background rounded-xl p-4">
+                        <div class="flex items-start space-x-3 mb-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-accent to-blue-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-hammer text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-semibold text-primary mb-1">Junior Carpenter</h4>
+                                <p class="text-xs text-text-secondary">BuildPro Industries</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-map-marker-alt text-text-secondary text-xs"></i>
+                            <span class="text-xs text-text-secondary">Koramangala, Bangalore</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-primary">₹20K - ₹28K</span>
+                            <span class="text-xs bg-accent/10 text-accent px-2 py-1 rounded">Full-time</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-72">
+                    <div class="bg-background rounded-xl p-4">
+                        <div class="flex items-start space-x-3 mb-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-tools text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-semibold text-primary mb-1">Furniture Designer</h4>
+                                <p class="text-xs text-text-secondary">Design Hub Co.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-map-marker-alt text-text-secondary text-xs"></i>
+                            <span class="text-xs text-text-secondary">Indiranagar, Bangalore</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-primary">₹30K - ₹40K</span>
+                            <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">Full-time</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-72">
+                    <div class="bg-background rounded-xl p-4">
+                        <div class="flex items-start space-x-3 mb-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-ruler-combined text-white text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-semibold text-primary mb-1">Master Carpenter</h4>
+                                <p class="text-xs text-text-secondary">Elite Woodworks</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-map-marker-alt text-text-secondary text-xs"></i>
+                            <span class="text-xs text-text-secondary">HSR Layout, Bangalore</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-primary">₹40K - ₹55K</span>
+                            <span class="text-xs bg-accent/10 text-accent px-2 py-1 rounded">Full-time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="apply-button-section" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-4 shadow-lg">
+        <button id="apply-btn-active" class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg flex items-center justify-center space-x-2">
+            <i class="fas fa-paper-plane"></i>
+            <span>Apply Now</span>
+        </button>
+    </div>
+</div>
+
+<div id="job-applied-variant" class="min-h-screen bg-background pb-24 hidden">
+    <div class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button class="text-primary-dark">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">Job Details</h1>
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-share-alt text-xl"></i>
+                </button>
+                <button class="text-primary-dark">
+                    <i class="fas fa-bookmark text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-green-100 px-4 py-3 border-l-4 border-green-500 mx-4 my-4 rounded-r-lg">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-check-circle text-green-500 text-lg"></i>
+            <span class="text-sm font-semibold text-green-600">Application Submitted Successfully</span>
+        </div>
+        <p class="text-xs text-text-secondary mt-1 ml-7">Applied on Dec 10, 2024</p>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-4 shadow-lg">
+        <button class="w-full h-12 bg-gray-300 text-gray-500 rounded-lg font-semibold flex items-center justify-center space-x-2 cursor-not-allowed">
+            <i class="fas fa-check-circle"></i>
+            <span>Applied</span>
+        </button>
+    </div>
+</div>
+
+<div id="job-closed-variant" class="min-h-screen bg-background pb-24 hidden">
+    <div class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button class="text-primary-dark">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">Job Details</h1>
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-share-alt text-xl"></i>
+                </button>
+                <button class="text-primary-dark">
+                    <i class="far fa-bookmark text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-red-50 px-4 py-3 border-l-4 border-red-500 mx-4 my-4 rounded-r-lg">
+        <div class="flex items-center space-x-2">
+            <i class="fas fa-info-circle text-red-500 text-lg"></i>
+            <span class="text-sm font-semibold text-red-600">Position Filled</span>
+        </div>
+        <p class="text-xs text-text-secondary mt-1 ml-7">This position is no longer accepting applications</p>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-4 shadow-lg">
+        <button class="w-full h-12 bg-gray-300 text-gray-500 rounded-lg font-semibold flex items-center justify-center space-x-2 cursor-not-allowed">
+            <i class="fas fa-lock"></i>
+            <span>Position Filled</span>
+        </button>
+    </div>
+</div>
+
+<div id="job-loading-variant" class="min-h-screen bg-background pb-24 hidden">
+    <div class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between">
+            <button class="text-primary-dark">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </button>
+            <h1 class="text-lg font-bold text-primary">Job Details</h1>
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-share-alt text-xl"></i>
+                </button>
+                <button class="text-primary-dark">
+                    <i class="far fa-bookmark text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-4 shadow-lg">
+        <button class="w-full h-12 bg-secondary/70 text-white rounded-lg font-semibold flex items-center justify-center space-x-2 cursor-wait">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Submitting Application...</span>
+        </button>
+    </div>
+</div>
+
+</body>
+</html>

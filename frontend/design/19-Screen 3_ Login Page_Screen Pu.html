@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="login-screen" class="min-h-screen bg-background flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md mx-auto">
+        <button class="mb-8 text-primary-dark">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        
+        <div class="mb-8">
+            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-lg p-2">
+                <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b546c75f8d-c0f664a6547cbaa5793d.png" alt="Asael app logo, a hyper-realistic full moon with a detailed blue feather resting on it, on a transparent background" />
+            </div>
+            <h1 class="text-3xl font-bold text-primary mb-2">Welcome Back</h1>
+            <p class="text-base text-text-secondary">Sign in to continue to Asael</p>
+        </div>
+        
+        <form id="login-form" class="space-y-4 mb-6">
+            <div>
+                <label for="email-input" class="block text-sm font-medium text-primary mb-2">Email or Phone</label>
+                <div class="relative">
+                    <input type="text" id="email-input" placeholder="Enter your email or phone" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pr-10 text-primary focus:outline-none focus:border-secondary">
+                    <i class="fas fa-envelope absolute right-4 top-4 text-gray-400"></i>
+                </div>
+                <p id="email-error" class="text-xs text-red-500 mt-1 hidden">Please enter a valid email or phone</p>
+            </div>
+            
+            <div>
+                <label for="password-input" class="block text-sm font-medium text-primary mb-2">Password</label>
+                <div class="relative">
+                    <input type="password" id="password-input" placeholder="Enter your password" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pr-10 text-primary focus:outline-none focus:border-secondary">
+                    <button type="button" id="toggle-password" class="absolute right-4 top-4 text-gray-400">
+                        <i class="fas fa-eye-slash"></i>
+                    </button>
+                </div>
+                <p id="password-error" class="text-xs text-red-500 mt-1 hidden">Incorrect password. Please try again</p>
+            </div>
+        </form>
+        
+        <div class="flex items-center justify-between mb-6">
+            <label class="flex items-center cursor-pointer">
+                <input type="checkbox" id="remember-me" class="w-4 h-4 text-secondary bg-gray-100 border-gray-300 rounded focus:ring-secondary">
+                <span class="ml-2 text-sm text-text-secondary">Remember me</span>
+            </label>
+            <a href="#" class="text-sm font-medium text-primary">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" form="login-form" class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg hover:bg-blue-700 transition-all mb-6">Sign In</button>
+        
+        <div class="relative mb-6">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-background text-text-secondary">Or continue with</span>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-3 mb-6">
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center hover:shadow-md transition-shadow">
+                <i class="fab fa-google text-xl text-red-500"></i>
+            </button>
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center hover:shadow-md transition-shadow">
+                <i class="fab fa-facebook text-xl text-blue-600"></i>
+            </button>
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center hover:shadow-md transition-shadow">
+                <i class="fab fa-apple text-xl text-gray-900"></i>
+            </button>
+        </div>
+        
+        <p class="text-center text-sm text-text-secondary">
+            Don't have an account? <a href="#" class="text-secondary font-semibold">Sign Up</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', function() {
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password-input');
+        const loginForm = document.getElementById('login-form');
+        const emailInput = document.getElementById('email-input');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-eye-slash');
+            icon.classList.toggle('fa-eye');
+        });
+        
+        emailInput.addEventListener('input', () => emailError.classList.add('hidden'));
+        passwordInput.addEventListener('input', () => passwordError.classList.add('hidden'));
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let hasError = false;
+            
+            if (!emailInput.value.trim()) {
+                emailError.classList.remove('hidden');
+                hasError = true;
+            }
+            
+            if (!passwordInput.value.trim()) {
+                passwordError.classList.remove('hidden');
+                hasError = true;
+            }
+            
+            if (!hasError) {
+                console.log('Form submitted successfully');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

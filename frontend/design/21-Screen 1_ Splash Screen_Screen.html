@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asael</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<!-- Splash Screen -->
+<div id="splash-screen" class="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center">
+    <div class="splash-content text-center animate-fade-in">
+        <div class="mb-4">
+            <img class="w-40 h-40 object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b546c75f8d-4b33a1051d1e2835871f.png" alt="Asael app logo, a hyper-realistic full moon with a detailed blue feather resting on it, on a transparent background" />
+        </div>
+        <h1 class="text-6xl font-script text-primary-dark mb-2">Asael</h1>
+        <p class="text-sm text-text-secondary mb-8">Your Talent, Your Currency</p>
+        <div class="flex space-x-2 justify-center">
+            <div class="w-2 h-2 bg-secondary rounded-full animate-bounce" style="animation-delay: 0s"></div>
+            <div class="w-2 h-2 bg-secondary rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-2 bg-secondary rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Onboarding Screen 1 -->
+<div id="onboarding-1" class="min-h-screen bg-background px-4 py-8 hidden">
+    <div class="max-w-md mx-auto h-full flex flex-col">
+        <div class="flex justify-end mb-8">
+            <button class="text-text-secondary text-sm font-medium">Skip</button>
+        </div>
+        
+        <div class="flex-1 flex flex-col items-center justify-center">
+            <div class="w-full h-80 mb-8 rounded-3xl overflow-hidden bg-panel p-8 flex items-center justify-center shadow-lg">
+                <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/613d0dc1d1-677c718ec84ae29f013e.png" alt="Mobile app illustration showing diverse workers and artisans connecting through smartphones, modern flat design style with blue and gray colors" />
+            </div>
+            
+            <h2 class="text-3xl font-bold text-primary text-center mb-4">Connect with Local Talent</h2>
+            <p class="text-base text-text-secondary text-center mb-8 px-4">Find skilled workers, artisans, and creative professionals in your area instantly</p>
+            
+            <div class="flex space-x-2 mb-8">
+                <div class="w-8 h-2 bg-secondary rounded-full"></div>
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+            </div>
+        </div>
+        
+        <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg">Next</button>
+    </div>
+</div>
+
+<!-- Onboarding Screen 2 -->
+<div id="onboarding-2" class="min-h-screen bg-background px-4 py-8 hidden">
+    <div class="max-w-md mx-auto h-full flex flex-col">
+        <div class="flex justify-end mb-8">
+            <button class="text-text-secondary text-sm font-medium">Skip</button>
+        </div>
+        
+        <div class="flex-1 flex flex-col items-center justify-center">
+            <div class="w-full h-80 mb-8 rounded-3xl overflow-hidden bg-panel p-8 flex items-center justify-center shadow-lg">
+                <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/613d0dc1d1-f58b80a6e24f7648de85.png" alt="Mobile app illustration showing user profile with ratings, badges, and portfolio gallery, modern flat design style with blue and gray colors" />
+            </div>
+            
+            <h2 class="text-3xl font-bold text-primary text-center mb-4">Showcase Your Skills</h2>
+            <p class="text-base text-text-secondary text-center mb-8 px-4">Build your profile, upload your work, and earn recognition through ratings and badges</p>
+            
+            <div class="flex space-x-2 mb-8">
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                <div class="w-8 h-2 bg-secondary rounded-full"></div>
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+            </div>
+        </div>
+        
+        <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg">Next</button>
+    </div>
+</div>
+
+<!-- Onboarding Screen 3 -->
+<div id="onboarding-3" class="min-h-screen bg-background px-4 py-8 hidden">
+    <div class="max-w-md mx-auto h-full flex flex-col">
+        <div class="flex justify-end mb-8">
+            <button class="text-text-secondary text-sm font-medium">Skip</button>
+        </div>
+        
+        <div class="flex-1 flex flex-col items-center justify-center">
+            <div class="w-full h-80 mb-8 rounded-3xl overflow-hidden bg-panel p-8 flex items-center justify-center shadow-lg">
+                <img class="w-full h-full object-contain" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/613d0dc1d1-7c471894b00b964d44db.png" alt="Mobile app illustration showing direct messaging, job bookings, and secure payments, modern flat design style with blue and gray colors" />
+            </div>
+            
+            <h2 class="text-3xl font-bold text-primary text-center mb-4">Direct Communication</h2>
+            <p class="text-base text-text-secondary text-center mb-8 px-4">Chat directly, book services, and manage projects all in one place</p>
+            
+            <div class="flex space-x-2 mb-8">
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                <div class="w-2 h-2 bg-gray-300 rounded-full"></div>
+                <div class="w-8 h-2 bg-secondary rounded-full"></div>
+            </div>
+        </div>
+        
+        <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg mb-3">Get Started</button>
+        <button class="w-full h-12 bg-transparent border-2 border-secondary text-secondary rounded-lg font-semibold">Sign In</button>
+    </div>
+</div>
+
+<!-- Login Screen -->
+<div id="login-screen" class="min-h-screen bg-background px-4 py-8 hidden">
+    <div class="max-w-md mx-auto">
+        <button class="mb-8 text-primary-dark">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        
+        <div class="mb-8">
+            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                <img class="w-10 h-10" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/87249ecea7-b30727a241418a6ae1e2.png" alt="Asael app logo, a moon with a blue feather, simplified for icon" />
+            </div>
+            <h1 class="text-3xl font-bold text-primary mb-2">Welcome Back</h1>
+            <p class="text-base text-text-secondary">Sign in to continue to Asael</p>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Email or Phone</label>
+                <div class="relative">
+                    <input type="text" placeholder="Enter your email or phone" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pr-10 text-primary focus:outline-none focus:border-secondary">
+                    <i class="fas fa-envelope absolute right-4 top-4 text-gray-400"></i>
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Password</label>
+                <div class="relative">
+                    <input type="password" placeholder="Enter your password" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 pr-10 text-primary focus:outline-none focus:border-secondary">
+                    <i class="fas fa-eye-slash absolute right-4 top-4 text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center justify-between mb-6">
+            <label class="flex items-center">
+                <input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded">
+                <span class="ml-2 text-sm text-text-secondary">Remember me</span>
+            </label>
+            <a href="#" class="text-sm font-medium text-primary">Forgot Password?</a>
+        </div>
+        
+        <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg mb-4">Sign In</button>
+        
+        <div class="relative mb-6">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+            </div>
+            <div class="relative flex justify-center text-sm">
+                <span class="px-4 bg-background text-text-secondary">Or continue with</span>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-3 mb-6">
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center">
+                <i class="fab fa-google text-xl text-red-500"></i>
+            </button>
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center">
+                <i class="fab fa-facebook text-xl text-blue-600"></i>
+            </button>
+            <button class="h-12 bg-white border border-gray-300 rounded-lg flex items-center justify-center">
+                <i class="fab fa-apple text-xl text-gray-900"></i>
+            </button>
+        </div>
+        
+        <p class="text-center text-sm text-text-secondary">
+            Don't have an account? <a href="#" class="text-secondary font-semibold">Sign Up</a>
+        </p>
+    </div>
+</div>
+
+<!-- Registration Screen -->
+<div id="registration-screen" class="min-h-screen bg-background px-4 py-8 hidden">
+    <div class="max-w-md mx-auto">
+        <button class="mb-8 text-primary-dark">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-primary mb-2">Create Account</h1>
+            <p class="text-base text-text-secondary">Join Asael and start showcasing your talent</p>
+        </div>
+        
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Full Name</label>
+                <input type="text" placeholder="Enter your full name" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 text-primary focus:outline-none focus:border-secondary">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Email</label>
+                <input type="email" placeholder="Enter your email" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 text-primary focus:outline-none focus:border-secondary">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Phone Number</label>
+                <div class="flex space-x-2">
+                    <select class="w-24 h-12 bg-white border border-gray-300 rounded-lg px-3 text-primary focus:outline-none focus:border-secondary">
+                        <option>+91</option>
+                        <option>+1</option>
+                        <option>+44</option>
+                    </select>
+                    <input type="tel" placeholder="Enter phone number" class="flex-1 h-12 bg-white border border-gray-300 rounded-lg px-4 text-primary focus:outline-none focus:border-secondary">
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Password</label>
+                <input type="password" placeholder="Create a password" class="w-full h-12 bg-white border border-gray-300 rounded-lg px-4 text-primary focus:outline-none focus:border-secondary">
+                <p class="text-xs text-text-secondary mt-1">Must be at least 8 characters</p>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-primary mb-2">Account Type</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="h-24 bg-secondary text-white rounded-lg flex flex-col items-center justify-center space-y-2 shadow-lg">
+                        <i class="fas fa-user-tie text-2xl"></i>
+                        <span class="text-sm font-semibold">Service Provider</span>
+                    </button>
+                    <button class="h-24 bg-white border-2 border-gray-300 text-primary rounded-lg flex flex-col items-center justify-center space-y-2">
+                        <i class="fas fa-briefcase text-2xl"></i>
+                        <span class="text-sm font-semibold">Employer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <label class="flex items-start mb-6">
+            <input type="checkbox" class="w-4 h-4 mt-1 text-secondary border-gray-300 rounded">
+            <span class="ml-2 text-sm text-text-secondary">
+                I agree to the <a href="#" class="text-secondary font-medium">Terms of Service</a> and <a href="#" class="text-secondary font-medium">Privacy Policy</a>
+            </span>
+        </label>
+        
+        <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg mb-4">Create Account</button>
+        
+        <p class="text-center text-sm text-text-secondary">
+            Already have an account? <a href="#" class="text-secondary font-semibold">Sign In</a>
+        </p>
+    </div>
+</div>
+
+<!-- Home Screen / Discovery Feed -->
+<div id="home-screen" class="min-h-screen bg-background pb-20">
+    <div id="home-header" class="bg-white px-4 py-4 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-primary-dark rounded-full flex items-center justify-center">
+                    <i class="fas fa-feather text-white"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-text-secondary">Location</p>
+                    <div class="flex items-center space-x-1">
+                        <span class="text-sm font-semibold text-primary">Bangalore, KA</span>
+                        <i class="fas fa-chevron-down text-xs text-primary"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button class="relative">
+                    <i class="far fa-bell text-xl text-primary-dark"></i>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                </button>
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Profile" class="w-10 h-10 rounded-full object-cover border-2 border-secondary">
+            </div>
+        </div>
+        
+        <div class="relative">
+            <input type="text" placeholder="Search for services, skills, or people..." class="w-full h-12 bg-background border border-gray-300 rounded-lg pl-12 pr-4 text-sm text-primary focus:outline-none focus:border-secondary">
+            <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+        </div>
+    </div>
+    
+    <div id="category-tabs" class="bg-white px-4 py-3 overflow-x-auto">
+        <div class="flex space-x-2">
+            <button class="px-4 py-2 bg-secondary text-white rounded-full text-sm font-medium whitespace-nowrap">All</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Carpenters</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Electricians</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Plumbers</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Designers</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Artists</button>
+        </div>
+    </div>
+    
+    <div id="featured-banner" class="px-4 py-4">
+        <div class="bg-gradient-to-r from-primary-dark to-secondary rounded-2xl p-6 text-white">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold bg-white/20 px-3 py-1 rounded-full">Featured</span>
+                <i class="fas fa-star text-badge-gold"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Premium Talent Pool</h3>
+            <p class="text-sm mb-4 opacity-90">Browse verified professionals with top ratings</p>
+            <button class="bg-white text-secondary px-6 py-2 rounded-lg text-sm font-semibold">Explore Now</button>
+        </div>
+    </div>
+    
+    <div id="quick-stats" class="px-4 py-2">
+        <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-background rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-users text-primary-dark text-lg"></i>
+                </div>
+                <p class="text-lg font-bold text-primary">2.5K+</p>
+                <p class="text-xs text-text-secondary">Professionals</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-background rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-briefcase text-secondary text-lg"></i>
+                </div>
+                <p class="text-lg font-bold text-secondary">15K+</p>
+                <p class="text-xs text-text-secondary">Jobs Done</p>
+            </div>
+            <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                <div class="w-10 h-10 bg-background rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fas fa-star text-badge-gold text-lg"></i>
+                </div>
+                <p class="text-lg font-bold text-badge-gold">4.8</p>
+                <p class="text-xs text-text-secondary">Avg Rating</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="top-rated-section" class="px-4 py-4">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-primary">Top Rated Professionals</h2>
+            <button class="text-sm font-medium text-secondary">View All</button>
+        </div>
+        
+        <div class="space-y-3">
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg" alt="Professional" class="w-16 h-16 rounded-xl object-cover">
+                        <div class="absolute -top-1 -right-1 w-6 h-6 bg-badge-diamond rounded-full border-2 border-white flex items-center justify-center">
+                            <i class="fas fa-gem text-xs text-primary-dark"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-1">
+                            <div>
+                                <h3 class="text-base font-semibold text-primary">Rajesh Kumar</h3>
+                                <p class="text-xs text-text-secondary">Master Carpenter</p>
+                            </div>
+                            <button class="text-gray-400">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-badge-gold text-xs"></i>
+                                <span class="text-sm font-semibold text-primary">4.9</span>
+                                <span class="text-xs text-text-secondary">(234)</span>
+                            </div>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-text-secondary">150K+ followers</span>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <i class="fas fa-map-marker-alt text-xs text-text-secondary"></i>
+                            <span class="text-xs text-text-secondary">Indiranagar, Bangalore</span>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-green-500 font-medium">Available</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Furniture</span>
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Interior</span>
+                            </div>
+                            <button class="bg-secondary text-white px-4 py-1.5 rounded-lg text-xs font-semibold">Contact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Professional" class="w-16 h-16 rounded-xl object-cover">
+                        <div class="absolute -top-1 -right-1 w-6 h-6 bg-badge-gold rounded-full border-2 border-white flex items-center justify-center">
+                            <i class="fas fa-crown text-xs text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-1">
+                            <div>
+                                <h3 class="text-base font-semibold text-primary">Priya Sharma</h3>
+                                <p class="text-xs text-text-secondary">Interior Designer</p>
+                            </div>
+                            <button class="text-red-500">
+                                <i class="fas fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-badge-gold text-xs"></i>
+                                <span class="text-sm font-semibold text-primary">4.8</span>
+                                <span class="text-xs text-text-secondary">(189)</span>
+                            </div>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-text-secondary">45K+ followers</span>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <i class="fas fa-map-marker-alt text-xs text-text-secondary"></i>
+                            <span class="text-xs text-text-secondary">Koramangala, Bangalore</span>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-green-500 font-medium">Available</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Modern</span>
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Minimal</span>
+                            </div>
+                            <button class="bg-secondary text-white px-4 py-1.5 rounded-lg text-xs font-semibold">Contact</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="relative">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="Professional" class="w-16 h-16 rounded-xl object-cover">
+                        <div class="absolute -top-1 -right-1 w-6 h-6 bg-badge-silver rounded-full border-2 border-white flex items-center justify-center">
+                            <i class="fas fa-medal text-xs text-gray-600"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between mb-1">
+                            <div>
+                                <h3 class="text-base font-semibold text-primary">Amit Patel</h3>
+                                <p class="text-xs text-text-secondary">Electrician</p>
+                            </div>
+                            <button class="text-gray-400">
+                                <i class="far fa-heart text-lg"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-badge-gold text-xs"></i>
+                                <span class="text-sm font-semibold text-primary">4.7</span>
+                                <span class="text-xs text-text-secondary">(156)</span>
+                            </div>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-text-secondary">12K+ followers</span>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <i class="fas fa-map-marker-alt text-xs text-text-secondary"></i>
+                            <span class="text-xs text-text-secondary">Whitefield, Bangalore</span>
+                            <span class="text-xs text-text-secondary">•</span>
+                            <span class="text-xs text-orange-500 font-medium">Busy</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Wiring</span>
+                                <span class="text-xs bg-background text-primary px-2 py-1 rounded">Repair</span>
+                            </div>
+                            <button class="bg-gray-200 text-text-secondary px-4 py-1.5 rounded-lg text-xs font-semibold">View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="browse-category-section" class="px-4 py-4">
+        <h2 class="text-lg font-bold text-primary mb-3">Browse by Category</h2>
+        <div class="grid grid-cols-4 gap-3">
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-hammer text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Carpenter</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-bolt text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Electrician</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-wrench text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Plumber</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-paint-brush text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Painter</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-seedling text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Gardener</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-utensils text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Chef</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-palette text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">Designer</span>
+            </button>
+            <button class="flex flex-col items-center space-y-2">
+                <div class="w-16 h-16 bg-white shadow-lg rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-ellipsis-h text-primary-dark text-xl"></i>
+                </div>
+                <span class="text-xs text-primary font-medium text-center">More</span>
+            </button>
+        </div>
+    </div>
+    
+    <div id="trending-projects-section" class="px-4 py-4">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-primary">Trending Projects</h2>
+            <button class="text-sm font-medium text-secondary">See All</button>
+        </div>
+        
+        <div class="overflow-x-auto -mx-4 px-4">
+            <div class="flex space-x-3">
+                <div class="flex-shrink-0 w-64">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-40 overflow-hidden">
+                            <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e38ad3be44-390634755993f12029b4.png" alt="Modern minimalist bedroom interior design with wooden furniture, warm lighting" />
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-semibold text-primary mb-1">Modern Bedroom Design</h3>
+                            <p class="text-xs text-text-secondary mb-2">By Priya Sharma</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-heart text-red-500 text-xs"></i>
+                                    <span class="text-xs text-text-secondary">1.2K</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-eye text-primary text-xs"></i>
+                                    <span class="text-xs text-text-secondary">5.4K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-64">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-40 overflow-hidden">
+                            <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-1558c12470707fb2e641.png" alt="Custom handcrafted wooden dining table with chairs in workshop" />
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-semibold text-primary mb-1">Custom Dining Set</h3>
+                            <p class="text-xs text-text-secondary mb-2">By Rajesh Kumar</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-heart text-red-500 text-xs"></i>
+                                    <span class="text-xs text-text-secondary">890</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-eye text-primary text-xs"></i>
+                                    <span class="text-xs text-text-secondary">3.2K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-shrink-0 w-64">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm">
+                        <div class="h-40 overflow-hidden">
+                            <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b929ec4d28-b4e6699886aae295c595.png" alt="Beautiful landscaped garden with flowers, plants and stone pathway" />
+                        </div>
+                        <div class="p-3">
+                            <h3 class="text-sm font-semibold text-primary mb-1">Garden Makeover</h3>
+                            <p class="text-xs text-text-secondary mb-2">By Suresh Nair</p>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-heart text-red-500 text-xs"></i>
+                                    <span class="text-xs text-text-secondary">654</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-eye text-primary text-xs"></i>
+                                    <span class="text-xs text-text-secondary">2.1K</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="recent-reviews-section" class="px-4 py-4">
+        <h2 class="text-lg font-bold text-primary mb-3">Recent Reviews</h2>
+        <div class="space-y-3">
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3 mb-2">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-7.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="text-sm font-semibold text-primary">Sneha Reddy</h4>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-badge-gold text-xs"></i>
+                                <span class="text-xs font-semibold text-primary">5.0</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-text-secondary">2 hours ago</p>
+                    </div>
+                </div>
+                <p class="text-sm text-text-secondary leading-relaxed mb-2">Excellent work by Rajesh! The custom furniture exceeded our expectations. Highly professional and timely delivery.</p>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs text-text-secondary">For:</span>
+                    <span class="text-xs font-medium text-primary">Rajesh Kumar</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3 mb-2">
+                    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <h4 class="text-sm font-semibold text-primary">Arjun Mehta</h4>
+                            <div class="flex items-center space-x-1">
+                                <i class="fas fa-star text-badge-gold text-xs"></i>
+                                <span class="text-xs font-semibold text-primary">4.8</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-text-secondary">5 hours ago</p>
+                    </div>
+                </div>
+                <p class="text-sm text-text-secondary leading-relaxed mb-2">Amazing interior design work! Priya understood our vision perfectly and delivered a stunning result.</p>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs text-text-secondary">For:</span>
+                    <span class="text-xs font-medium text-primary">Priya Sharma</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-3 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-secondary">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs font-medium">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center -mt-6 shadow-lg border-4 border-white">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-xs">Messages</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('load', function() {
+        const splashScreen = document.getElementById('splash-screen');
+        const homeScreen = document.getElementById('home-screen'); // Change to show home-screen after splash
+        
+        setTimeout(() => {
+            splashScreen.style.opacity = '0';
+            splashScreen.style.transition = 'opacity 300ms ease-out';
+            
+            setTimeout(() => {
+                splashScreen.classList.add('hidden');
+                homeScreen.classList.remove('hidden'); // Show home screen
+            }, 300);
+        }, 2500);
+    });
+</script>
+
+<style>
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .animate-fade-in {
+        animation: fade-in 0.6s ease-out forwards;
+    }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B'    // Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="talent-profile-screen" class="min-h-screen bg-background pb-24">
+    <div id="talent-header" class="bg-panel px-4 py-4 flex items-center justify-between shadow-sm sticky top-0 z-10">
+        <button class="text-primary-dark">
+            <i class="fas fa-arrow-left text-xl"></i>
+        </button>
+        <h1 class="text-lg font-bold text-primary">Talent</h1>
+        <button class="text-primary-dark">
+            <i class="fas fa-share-alt text-xl"></i>
+        </button>
+    </div>
+    
+    <div id="profile-hero-card" class="mx-4 mt-4 bg-panel rounded-3xl p-6 shadow-sm">
+        <div class="flex flex-col items-center">
+            <div class="relative mb-4">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Talent" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-lg">
+                <div class="absolute -bottom-1 -right-1 w-8 h-8 bg-badge-diamond rounded-full border-3 border-white flex items-center justify-center shadow-md">
+                    <i class="fas fa-gem text-primary-dark text-xs"></i>
+                </div>
+            </div>
+            
+            <h2 class="text-2xl font-bold text-primary mb-1 text-center">Priya Sharma</h2>
+            <p class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">INTERIOR DESIGNER</p>
+            
+            <p class="text-sm text-text-primary text-center leading-relaxed mb-4 max-w-sm">
+                Award-winning interior designer specializing in modern minimalist spaces. Transforming houses into dream homes with creative vision and attention to detail.
+            </p>
+            
+            <div class="flex items-center justify-center space-x-8 w-full mb-4">
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">45.2K</p>
+                    <p class="text-xs text-text-secondary">Followers</p>
+                </div>
+                <div class="w-px h-10 bg-gray-300"></div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">4.8</p>
+                    <p class="text-xs text-text-secondary">Rating</p>
+                </div>
+                <div class="w-px h-10 bg-gray-300"></div>
+                <div class="text-center">
+                    <p class="text-xl font-bold text-primary">189</p>
+                    <p class="text-xs text-text-secondary">Posts</p>
+                </div>
+            </div>
+            
+            <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold shadow-lg flex items-center justify-center space-x-2">
+                <i class="fas fa-user-plus"></i>
+                <span>Follow</span>
+            </button>
+        </div>
+    </div>
+    
+    <div id="action-tabs" class="bg-panel mt-4 px-4 py-3 flex space-x-2 sticky top-16 z-10 shadow-sm">
+        <button class="flex-1 h-10 bg-secondary text-white rounded-lg font-semibold text-sm flex items-center justify-center space-x-2">
+            <i class="fas fa-th"></i>
+            <span>Posts</span>
+        </button>
+        <button class="flex-1 h-10 bg-background text-primary rounded-lg font-semibold text-sm flex items-center justify-center space-x-2">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Schedule</span>
+        </button>
+    </div>
+    
+    <div id="media-tabs" class="bg-panel px-4 py-3 flex space-x-2 border-b border-gray-200">
+        <button class="px-4 py-2 bg-secondary text-white rounded-full text-sm font-medium">All</button>
+        <button class="px-4 py-2 bg-background text-text-primary rounded-full text-sm font-medium">Photos</button>
+        <button class="px-4 py-2 bg-background text-text-primary rounded-full text-sm font-medium">Videos</button>
+    </div>
+    
+    <div id="portfolio-grid" class="px-1 py-1">
+        <div class="grid grid-cols-3 gap-1">
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e38ad3be44-339261e45c04b526b880.png" alt="Modern minimalist bedroom interior design with wooden furniture" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/8625a0e0de-91705d731c3b42dc0a0c.png" alt="Contemporary living room with modern furniture and decor" />
+                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-primary-dark text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/81553c2195-2dea237073e4eb62fd34.png" alt="Elegant dining room interior with modern chandelier" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png" alt="Luxury bedroom with walk-in wardrobe design" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png" alt="Modern kitchen interior with marble countertops" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png" alt="Stylish home office workspace design" />
+                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-primary-dark text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png" alt="Cozy reading nook with bookshelf and armchair" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png" alt="Modern bathroom with marble tiles and fixtures" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png" alt="Minimalist entryway with console table and mirror" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b929ec4d28-ab5edcdf04f11af8ae66.png" alt="Beautiful balcony garden design with plants" />
+                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-primary-dark text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png" alt="Kids bedroom with colorful decor and storage" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png" alt="Open concept kitchen and dining area design" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/e38ad3be44-339261e45c04b526b880.png" alt="Master bedroom suite with sitting area" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/8625a0e0de-91705d731c3b42dc0a0c.png" alt="Luxurious walk-in closet organization" />
+                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-primary-dark text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/81553c2195-2dea237073e4eb62fd34.png" alt="Home theater room interior design" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png" alt="Outdoor patio lounge area design" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png" alt="Scandinavian style living room design" />
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden relative">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png" alt="Modern laundry room organization" />
+                <div class="absolute inset-0 bg-black/20 flex items-center justify-center">
+                    <div class="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center">
+                        <i class="fas fa-play text-primary-dark text-lg"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="aspect-square bg-panel rounded-sm overflow-hidden">
+                <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png" alt="Guest bedroom with ensuite bathroom" />
+            </div>
+        </div>
+    </div>
+    
+    <div id="floating-cta" class="fixed bottom-20 left-0 right-0 px-4">
+        <button class="w-full h-14 bg-secondary text-white rounded-full font-bold shadow-2xl flex items-center justify-center space-x-2 hover:bg-secondary/90 transition-all">
+            <i class="fas fa-envelope text-lg"></i>
+            <span>Send Enquiry</span>
+        </button>
+    </div>
+    
+    <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-6 shadow-lg">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-xs">Messages</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-primary-dark">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs font-semibold">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let startY = 0;
+    let currentY = 0;
+    const portfolioGrid = document.getElementById('portfolio-grid');
+    const refreshThreshold = 80;
+    
+    portfolioGrid.addEventListener('touchstart', function(e) {
+        if (window.scrollY === 0) {
+            startY = e.touches[0].pageY;
+        }
+    });
+    
+    portfolioGrid.addEventListener('touchmove', function(e) {
+        if (window.scrollY === 0) {
+            currentY = e.touches[0].pageY;
+            const diff = currentY - startY;
+            
+            if (diff > 0 && diff < refreshThreshold) {
+                portfolioGrid.style.transform = `translateY(${diff}px)`;
+            }
+        }
+    });
+    
+    portfolioGrid.addEventListener('touchend', function() {
+        const diff = currentY - startY;
+        
+        if (diff > refreshThreshold) {
+            location.reload();
+        } else {
+            portfolioGrid.style.transform = 'translateY(0)';
+        }
+        
+        startY = 0;
+        currentY = 0;
+    });
+</script>
+
+</body>
+</html>

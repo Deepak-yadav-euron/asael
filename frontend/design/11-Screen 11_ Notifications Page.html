@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<div id="notifications-screen" class="min-h-screen bg-background pb-20">
+    <div id="notifications-header" class="bg-panel px-4 py-4 shadow-sm sticky top-0 z-10">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold text-primary">Notifications</h1>
+            </div>
+            <button class="text-sm font-medium text-secondary">Mark all read</button>
+        </div>
+        
+        <div class="flex space-x-2 overflow-x-auto">
+            <button class="px-4 py-2 bg-secondary text-white rounded-full text-sm font-medium whitespace-nowrap">All</button>
+            <button class="px-4 py-2 bg-background text-text-primary rounded-full text-sm font-medium whitespace-nowrap">Enquiries</button>
+            <button class="px-4 py-2 bg-background text-text-primary rounded-full text-sm font-medium whitespace-nowrap">Jobs</button>
+            <button class="px-4 py-2 bg-background text-text-primary rounded-full text-sm font-medium whitespace-nowrap">System</button>
+        </div>
+    </div>
+    
+    <div id="notifications-content" class="px-4 py-4">
+        <div class="mb-4">
+            <h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Today</h3>
+            <div class="space-y-2">
+                <div class="bg-panel rounded-xl p-4 shadow-sm relative">
+                    <div class="absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary rounded-full"></div>
+                    <div class="flex items-start space-x-3 ml-4">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-7.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Sneha Reddy sent you an enquiry</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Interested in custom wardrobe design for bedroom. Looking for modern style with sliding doors.</p>
+                            <span class="text-xs text-text-secondary">2 minutes ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm relative">
+                    <div class="absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary rounded-full"></div>
+                    <div class="flex items-start space-x-3 ml-4">
+                        <div class="w-10 h-10 bg-badge-gold rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-white text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Arjun Mehta rated your work 5 stars</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Excellent work! The custom furniture exceeded our expectations. Highly professional.</p>
+                            <span class="text-xs text-text-secondary">1 hour ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm relative">
+                    <div class="absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 bg-secondary rounded-full"></div>
+                    <div class="flex items-start space-x-3 ml-4">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Kavya Nair started following you</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Interior Designer from Koramangala is now following your work.</p>
+                            <span class="text-xs text-text-secondary">3 hours ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-briefcase text-secondary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">New job matching your skills</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Custom dining table needed in Indiranagar. Budget: ₹25,000-₹30,000</p>
+                            <span class="text-xs text-text-secondary">5 hours ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Yesterday</h3>
+            <div class="space-y-2">
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Ramesh Kumar sent you an enquiry</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Need renovation work for living room. Interested in your portfolio.</p>
+                            <span class="text-xs text-text-secondary">Yesterday at 6:30 PM</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check-circle text-primary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Your profile is now verified</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Congratulations! Your professional profile has been verified by Asael.</p>
+                            <span class="text-xs text-text-secondary">Yesterday at 2:15 PM</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-9.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Vikram Singh started following you</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Painter & Decorator from Whitefield is now following your work.</p>
+                            <span class="text-xs text-text-secondary">Yesterday at 10:45 AM</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-badge-gold rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-white text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Priya Sharma rated your work 4 stars</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Great quality work. Very satisfied with the final result.</p>
+                            <span class="text-xs text-text-secondary">Yesterday at 9:20 AM</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">This Week</h3>
+            <div class="space-y-2">
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-briefcase text-secondary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">3 new jobs matching your skills</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Kitchen renovation, bedroom wardrobe, and living room furniture projects.</p>
+                            <span class="text-xs text-text-secondary">3 days ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-trophy text-accent text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Achievement unlocked: 100 projects</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Congratulations! You've completed 100 projects on Asael.</p>
+                            <span class="text-xs text-text-secondary">4 days ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Meera Iyer sent you an enquiry</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Looking for custom bookshelf design. Interested in discussing details.</p>
+                            <span class="text-xs text-text-secondary">5 days ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-bell text-primary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">You reached 150K followers!</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Your profile is growing! Keep up the great work.</p>
+                            <span class="text-xs text-text-secondary">6 days ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="User" class="w-10 h-10 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Suresh Nair started following you</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Gardener from HSR Layout is now following your work.</p>
+                            <span class="text-xs text-text-secondary">6 days ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mb-4">
+            <h3 class="text-xs font-semibold text-text-secondary uppercase tracking-wide mb-3">Earlier</h3>
+            <div class="space-y-2">
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-gift text-secondary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">Special offer: Premium subscription</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Get 50% off on your first month of premium membership.</p>
+                            <span class="text-xs text-text-secondary">2 weeks ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-panel rounded-xl p-4 shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-info-circle text-primary text-lg"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-semibold text-primary mb-1">New features available</p>
+                            <p class="text-sm text-text-secondary mb-2 line-clamp-2">Check out our latest app updates including video portfolios and instant booking.</p>
+                            <span class="text-xs text-text-secondary">3 weeks ago</span>
+                        </div>
+                        <i class="fas fa-chevron-right text-gray-400 text-sm"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center py-8">
+            <div class="w-16 h-16 bg-panel rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm">
+                <i class="fas fa-check-double text-primary text-2xl"></i>
+            </div>
+            <p class="text-sm text-text-secondary">You're all caught up!</p>
+        </div>
+    </div>
+    
+    <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center -mt-6 shadow-lg">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-comment-dots text-xl"></i>
+                <span class="text-xs">Messages</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-gray-400">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

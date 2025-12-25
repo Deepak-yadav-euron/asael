@@ -1,0 +1,987 @@
+/**
+ * My Profile Screen
+ * Matches design exactly - Screen 15
+ */
+
+import React, { useState } from 'react';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  Dimensions,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
+import { AppText } from '../components/AppText';
+import { AppButton } from '../components/AppButton';
+import { InitialsAvatar } from '../components/InitialsAvatar';
+import { theme } from '../theme/theme';
+import {
+  ArrowLeft,
+  MoreVertical,
+  Camera,
+  Gem,
+  Star,
+  Edit,
+  Settings,
+  Share2,
+  QrCode,
+  TrendingUp,
+  Grid3x3,
+  User,
+  MapPin,
+  Briefcase,
+  Calendar,
+  Clock,
+  CheckCircle,
+  Heart,
+  MessageCircle,
+  ChevronRight,
+  Trophy,
+  Award,
+} from 'lucide-react-native';
+
+const { width } = Dimensions.get('window');
+
+const mockPosts = [
+  { id: '1', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png', likes: 1200, comments: 89 },
+  { id: '2', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png', likes: 956, comments: 67 },
+  { id: '3', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png', likes: 2100, comments: 145 },
+  { id: '4', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png', likes: 1800, comments: 112 },
+  { id: '5', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png', likes: 1500, comments: 98 },
+  { id: '6', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png', likes: 890, comments: 54 },
+  { id: '7', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png', likes: 743, comments: 42 },
+  { id: '8', image: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png', likes: 1100, comments: 76 },
+];
+
+export const ProfileScreen = () => {
+  const navigation = useNavigation<any>();
+  const [activeTab, setActiveTab] = useState('Posts');
+
+  return (
+    <SafeAreaView style={styles.container} edges={['top']}>
+      {/* Gradient Header */}
+      <View style={styles.headerGradient}>
+        <View style={styles.headerTop}>
+          <TouchableOpacity onPress={() => navigation.goBack()}>
+            <ArrowLeft size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+          <AppText style={styles.headerTitle}>My Profile</AppText>
+          <View style={styles.headerRight}>
+            <TouchableOpacity 
+              style={styles.headerIconButton}
+              onPress={() => {
+                // Navigate to a messages list or chat screen
+                // For now, navigate to Chat with a default enquiryId
+                try {
+                  navigation.navigate('Chat', { enquiryId: 'all' });
+                } catch (error) {
+                  console.log('Navigation error:', error);
+                }
+              }}
+            >
+              <MessageCircle size={24} color="#FFFFFF" />
+            </TouchableOpacity>
+            <TouchableOpacity>
+              <MoreVertical size={24} color="#FFFFFF" />
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+
+      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {/* Profile Card */}
+        <View style={styles.profileCard}>
+          <View style={styles.profileContent}>
+            {/* Avatar */}
+            <View style={styles.avatarContainer}>
+              <InitialsAvatar
+                name="Rajesh Kumar"
+                size={120}
+              />
+              <View style={styles.badgeContainer}>
+                <Gem size={18} color={theme.colors.primaryDark} />
+              </View>
+              <TouchableOpacity style={styles.cameraButton}>
+                <Camera size={14} color="#FFFFFF" />
+              </TouchableOpacity>
+            </View>
+
+            {/* Name & Title */}
+            <AppText style={styles.name}>Rajesh Kumar</AppText>
+            <AppText style={styles.title}>Master Carpenter & Furniture Designer</AppText>
+
+            {/* Rating & Availability */}
+            <View style={styles.ratingRow}>
+              <View style={styles.ratingGroup}>
+                <Star size={14} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                <AppText style={styles.rating}>4.9</AppText>
+                <AppText style={styles.reviews}>(234 reviews)</AppText>
+              </View>
+              <AppText style={styles.separator}>•</AppText>
+              <View style={styles.availableBadge}>
+                <AppText style={styles.availableText}>Available</AppText>
+              </View>
+            </View>
+
+            {/* Bio */}
+            <AppText style={styles.bio}>
+              Professional carpenter with 12+ years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles.
+            </AppText>
+
+            {/* Edit Button */}
+            <TouchableOpacity
+              style={[styles.editButton, { backgroundColor: theme.colors.secondary }]}
+              onPress={() => navigation.navigate('ProfileCreation')}
+            >
+              <Edit size={18} color="#FFFFFF" />
+              <AppText style={styles.editButtonText}>Edit Profile</AppText>
+            </TouchableOpacity>
+          </View>
+
+          {/* Stats */}
+          <View style={styles.statsRow}>
+            <View style={styles.statItem}>
+              <AppText style={styles.statNumber}>234</AppText>
+              <AppText style={styles.statLabel}>Posts</AppText>
+            </View>
+            <View style={styles.statItem}>
+              <AppText style={styles.statNumber}>150K</AppText>
+              <AppText style={styles.statLabel}>Followers</AppText>
+            </View>
+            <View style={styles.statItem}>
+              <AppText style={styles.statNumber}>892</AppText>
+              <AppText style={styles.statLabel}>Following</AppText>
+            </View>
+            <View style={styles.statItem}>
+              <AppText style={[styles.statNumber, styles.ratingStat]}>4.9</AppText>
+              <AppText style={styles.statLabel}>Rating</AppText>
+            </View>
+          </View>
+        </View>
+
+        {/* Quick Actions */}
+        <View style={styles.quickActions}>
+          <TouchableOpacity 
+            style={styles.actionButton}
+            onPress={() => navigation.navigate('CreateJob')}
+          >
+            <View style={styles.actionIcon}>
+              <Briefcase size={20} color={theme.colors.primaryDark} />
+            </View>
+            <AppText style={styles.actionLabel}>Post Job</AppText>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.actionButton}
+            onPress={() => navigation.navigate('Settings')}
+          >
+            <View style={styles.actionIcon}>
+              <Settings size={20} color={theme.colors.primaryDark} />
+            </View>
+            <AppText style={styles.actionLabel}>Settings</AppText>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.actionButton}>
+            <View style={styles.actionIcon}>
+              <Share2 size={20} color={theme.colors.primaryDark} />
+            </View>
+            <AppText style={styles.actionLabel}>Share</AppText>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.actionButton}>
+            <View style={styles.actionIcon}>
+              <QrCode size={20} color={theme.colors.primaryDark} />
+            </View>
+            <AppText style={styles.actionLabel}>QR Code</AppText>
+          </TouchableOpacity>
+        </View>
+
+        {/* Tabs */}
+        <View style={styles.tabsContainer}>
+          <TouchableOpacity
+            style={[styles.tab, activeTab === 'Posts' && styles.tabActive]}
+            onPress={() => setActiveTab('Posts')}
+          >
+            <Grid3x3 size={16} color={activeTab === 'Posts' ? theme.colors.primary : theme.colors.text.secondary} />
+            <AppText style={[styles.tabText, activeTab === 'Posts' && styles.tabTextActive]}>
+              Posts
+            </AppText>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.tab, activeTab === 'About' && styles.tabActive]}
+            onPress={() => setActiveTab('About')}
+          >
+            <User size={16} color={activeTab === 'About' ? theme.colors.primary : theme.colors.text.secondary} />
+            <AppText style={[styles.tabText, activeTab === 'About' && styles.tabTextActive]}>
+              About
+            </AppText>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.tab, activeTab === 'Reviews' && styles.tabActive]}
+            onPress={() => setActiveTab('Reviews')}
+          >
+            <Star size={16} color={activeTab === 'Reviews' ? theme.colors.primary : theme.colors.text.secondary} />
+            <AppText style={[styles.tabText, activeTab === 'Reviews' && styles.tabTextActive]}>
+              Reviews
+            </AppText>
+          </TouchableOpacity>
+        </View>
+
+        {/* Tab Content */}
+        {activeTab === 'Posts' && (
+          <View style={styles.postsGrid}>
+            {mockPosts.map((post) => (
+              <TouchableOpacity key={post.id} style={styles.postItem}>
+                <Image source={{ uri: post.image }} style={styles.postImage} />
+                <View style={styles.postOverlay}>
+                  <View style={styles.postStat}>
+                    <Heart size={12} color="#FFFFFF" fill="#FFFFFF" />
+                    <AppText style={styles.postStatText}>
+                      {post.likes > 1000 ? `${(post.likes / 1000).toFixed(1)}K` : post.likes}
+                    </AppText>
+                  </View>
+                  <View style={styles.postStat}>
+                    <MessageCircle size={12} color="#FFFFFF" />
+                    <AppText style={styles.postStatText}>{post.comments}</AppText>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))}
+            <View style={[styles.postItem, styles.morePostsCard, styles.morePostsGradient]}>
+              <AppText style={styles.morePostsNumber}>+226</AppText>
+              <AppText style={styles.morePostsText}>More Posts</AppText>
+            </View>
+          </View>
+        )}
+
+        {activeTab === 'About' && (
+          <View style={styles.aboutContent}>
+            <View style={styles.aboutSection}>
+              <AppText style={styles.sectionTitle}>About Me</AppText>
+              <AppText style={styles.sectionText}>
+                Professional carpenter with over 12 years of experience in custom furniture design and interior woodwork. Specialized in modern and traditional styles with attention to detail and quality craftsmanship.
+              </AppText>
+            </View>
+
+            <View style={styles.detailsSection}>
+              <AppText style={styles.sectionTitle}>Details</AppText>
+              <View style={styles.detailItem}>
+                <View style={styles.detailIcon}>
+                  <MapPin size={18} color={theme.colors.primaryDark} />
+                </View>
+                <View style={styles.detailContent}>
+                  <AppText style={styles.detailLabel}>Location</AppText>
+                  <AppText style={styles.detailValue}>Indiranagar, Bangalore, Karnataka</AppText>
+                </View>
+              </View>
+              <View style={styles.detailItem}>
+                <View style={styles.detailIcon}>
+                  <Briefcase size={18} color={theme.colors.primaryDark} />
+                </View>
+                <View style={styles.detailContent}>
+                  <AppText style={styles.detailLabel}>Experience</AppText>
+                  <AppText style={styles.detailValue}>12 Years</AppText>
+                </View>
+              </View>
+              <View style={styles.detailItem}>
+                <View style={styles.detailIcon}>
+                  <Calendar size={18} color={theme.colors.primaryDark} />
+                </View>
+                <View style={styles.detailContent}>
+                  <AppText style={styles.detailLabel}>Member Since</AppText>
+                  <AppText style={styles.detailValue}>January 2015</AppText>
+                </View>
+              </View>
+              <View style={styles.detailItem}>
+                <View style={styles.detailIcon}>
+                  <Clock size={18} color={theme.colors.primaryDark} />
+                </View>
+                <View style={styles.detailContent}>
+                  <AppText style={styles.detailLabel}>Response Time</AppText>
+                  <AppText style={styles.detailValue}>~2 hours</AppText>
+                </View>
+              </View>
+              <View style={styles.detailItem}>
+                <View style={styles.detailIcon}>
+                  <CheckCircle size={18} color="#10B981" />
+                </View>
+                <View style={styles.detailContent}>
+                  <AppText style={styles.detailLabel}>Verification</AppText>
+                  <AppText style={[styles.detailValue, { color: '#059669' }]}>Verified Professional</AppText>
+                </View>
+              </View>
+            </View>
+
+            <View style={styles.skillsSection}>
+              <AppText style={styles.sectionTitle}>Skills & Specializations</AppText>
+              <View style={styles.skillsList}>
+                {['Custom Furniture', 'Interior Design', 'Woodworking', 'Renovation', 'Installation', 'Repair', 'Consultation', '3D Design'].map((skill) => (
+                  <View key={skill} style={styles.skillTag}>
+                    <AppText style={styles.skillText}>{skill}</AppText>
+                  </View>
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.languagesSection}>
+              <AppText style={styles.sectionTitle}>Languages</AppText>
+              <View style={styles.skillsList}>
+                {['English', 'Hindi', 'Kannada', 'Tamil'].map((lang) => (
+                  <View key={lang} style={styles.skillTag}>
+                    <AppText style={styles.skillText}>{lang}</AppText>
+                  </View>
+                ))}
+              </View>
+            </View>
+          </View>
+        )}
+
+        {activeTab === 'Reviews' && (
+          <View style={styles.reviewsContent}>
+            <View style={styles.reviewsHeader}>
+              <AppText style={styles.ratingLarge}>4.9</AppText>
+              <View style={styles.ratingDetails}>
+                <View style={styles.starsRow}>
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} size={16} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                  ))}
+                </View>
+                <AppText style={styles.reviewsCount}>Based on 234 reviews</AppText>
+              </View>
+            </View>
+
+            <View style={styles.ratingBars}>
+              {[
+                { stars: 5, count: 199, percent: 85 },
+                { stars: 4, count: 23, percent: 10 },
+                { stars: 3, count: 7, percent: 3 },
+                { stars: 2, count: 3, percent: 1 },
+                { stars: 1, count: 2, percent: 1 },
+              ].map((item) => (
+                <View key={item.stars} style={styles.ratingBar}>
+                  <AppText style={styles.ratingBarLabel}>{item.stars}★</AppText>
+                  <View style={styles.ratingBarBg}>
+                    <View style={[styles.ratingBarFill, { width: `${item.percent}%` }]} />
+                  </View>
+                  <AppText style={styles.ratingBarCount}>{item.count}</AppText>
+                </View>
+              ))}
+            </View>
+
+            <View style={styles.reviewsList}>
+              <View style={styles.reviewItem}>
+                <InitialsAvatar
+                  name="Sneha Reddy"
+                  size={48}
+                />
+                <View style={styles.reviewContent}>
+                  <View style={styles.reviewHeader}>
+                    <AppText style={styles.reviewerName}>Sneha Reddy</AppText>
+                    <View style={styles.reviewStars}>
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <Star key={i} size={12} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
+                      ))}
+                    </View>
+                  </View>
+                  <AppText style={styles.reviewTime}>2 days ago</AppText>
+                  <AppText style={styles.reviewText}>
+                    Excellent work! Rajesh created a beautiful custom dining set for our home. The quality is outstanding and he completed it ahead of schedule. Highly recommended!
+                  </AppText>
+                  <View style={styles.reviewImages}>
+                    <Image
+                      source={{ uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png' }}
+                      style={styles.reviewImage}
+                    />
+                    <Image
+                      source={{ uri: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png' }}
+                      style={styles.reviewImage}
+                    />
+                  </View>
+                </View>
+              </View>
+            </View>
+
+            <AppButton
+              title="Load More Reviews"
+              variant="secondary"
+              onPress={() => {}}
+              style={styles.loadMoreButton}
+            />
+          </View>
+        )}
+
+        {/* Achievements */}
+        <View style={styles.achievementsCard}>
+          <AppText style={styles.achievementsTitle}>Achievements & Badges</AppText>
+          <View style={styles.achievementsGrid}>
+            <View style={styles.achievementItem}>
+              <View style={[styles.achievementIcon, { backgroundColor: theme.colors.badge.diamond }]}>
+                <Gem size={32} color="#FFFFFF" />
+              </View>
+              <AppText style={styles.achievementLabel}>Diamond</AppText>
+              <AppText style={styles.achievementSubLabel}>Level</AppText>
+            </View>
+            <View style={styles.achievementItem}>
+              <View style={[styles.achievementIcon, { backgroundColor: theme.colors.badge.gold }]}>
+                <Trophy size={32} color="#FFFFFF" />
+              </View>
+              <AppText style={styles.achievementLabel}>Top Rated</AppText>
+              <AppText style={styles.achievementSubLabel}>2024</AppText>
+            </View>
+            <View style={styles.achievementItem}>
+              <View style={[styles.achievementIcon, { backgroundColor: '#10B981' }]}>
+                <CheckCircle size={32} color="#FFFFFF" />
+              </View>
+              <AppText style={styles.achievementLabel}>Verified</AppText>
+              <AppText style={styles.achievementSubLabel}>Pro</AppText>
+            </View>
+            <View style={styles.achievementItem}>
+              <View style={[styles.achievementIcon, { backgroundColor: '#A855F7' }]}>
+                <Award size={32} color="#FFFFFF" />
+              </View>
+              <AppText style={styles.achievementLabel}>Expert</AppText>
+              <AppText style={styles.achievementSubLabel}>Badge</AppText>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  },
+  headerGradient: {
+    paddingTop: 16,
+    paddingBottom: 30,
+    paddingHorizontal: 16,
+    backgroundColor: theme.colors.primary,
+  },
+  headerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+  },
+  headerIconButton: {
+    padding: 4,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#FFFFFF',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  profileCard: {
+    backgroundColor: theme.colors.panel,
+    borderRadius: 24,
+    marginHorizontal: 16,
+    marginTop: -20,
+    padding: 24,
+    ...theme.shadows.lg,
+  },
+  profileContent: {
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  avatarContainer: {
+    position: 'relative',
+    marginBottom: 16,
+  },
+  avatar: {
+    width: 112,
+    height: 112,
+    borderRadius: 24,
+    borderWidth: 4,
+    borderColor: '#FFFFFF',
+  },
+  badgeContainer: {
+    position: 'absolute',
+    bottom: -8,
+    right: -8,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: theme.colors.badge.diamond,
+    borderWidth: 4,
+    borderColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...theme.shadows.lg,
+  },
+  cameraButton: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: theme.colors.primary,
+    borderWidth: 4,
+    borderColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...theme.shadows.lg,
+  },
+  name: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: theme.colors.primary,
+    marginBottom: 4,
+  },
+  title: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+    marginBottom: 12,
+  },
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 16,
+  },
+  ratingGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  rating: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.primary,
+  },
+  reviews: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+  },
+  separator: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+  },
+  availableBadge: {
+    backgroundColor: '#D1FAE5',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 16,
+  },
+  availableText: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: '#065F46',
+  },
+  bio: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+    lineHeight: 20,
+    marginBottom: 16,
+  },
+  editButton: {
+    width: '100%',
+    height: 48,
+    borderRadius: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 8,
+    ...theme.shadows.lg,
+  },
+  editButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+  },
+  statsRow: {
+    flexDirection: 'row',
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+    gap: 12,
+  },
+  statItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statNumber: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: theme.colors.primary,
+    marginBottom: 4,
+  },
+  ratingStat: {
+    color: theme.colors.badge.gold,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginTop: 16,
+    gap: 12,
+  },
+  actionButton: {
+    flex: 1,
+    backgroundColor: theme.colors.panel,
+    borderRadius: 16,
+    padding: 16,
+    alignItems: 'center',
+    gap: 8,
+    ...theme.shadows.sm,
+  },
+  actionIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: theme.colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...theme.shadows.sm,
+  },
+  actionLabel: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: theme.colors.primary,
+    textAlign: 'center',
+  },
+  tabsContainer: {
+    flexDirection: 'row',
+    backgroundColor: theme.colors.panel,
+    borderRadius: 16,
+    marginHorizontal: 16,
+    marginTop: 16,
+    marginBottom: 16,
+    ...theme.shadows.sm,
+  },
+  tab: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    gap: 8,
+  },
+  tabActive: {
+    borderBottomWidth: 2,
+    borderBottomColor: theme.colors.secondary,
+  },
+  tabText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: theme.colors.text.secondary,
+  },
+  tabTextActive: {
+    fontWeight: '600',
+    color: theme.colors.primary,
+  },
+  postsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginHorizontal: 16,
+    gap: 2,
+    marginBottom: 16,
+  },
+  postItem: {
+    width: (width - 32) / 3 - 2,
+    aspectRatio: 1,
+    borderRadius: 0,
+    overflow: 'hidden',
+    marginBottom: 2,
+  },
+  postImage: {
+    width: '100%',
+    height: '100%',
+  },
+  postOverlay: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    paddingVertical: 8,
+  },
+  postStat: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  postStatText: {
+    fontSize: 12,
+    color: '#FFFFFF',
+  },
+  morePostsCard: {
+    overflow: 'hidden',
+  },
+  morePostsGradient: {
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.primary,
+  },
+  morePostsNumber: {
+    fontSize: 32,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginBottom: 4,
+  },
+  morePostsText: {
+    fontSize: 12,
+    color: '#FFFFFF',
+  },
+  aboutContent: {
+    paddingHorizontal: 16,
+    marginBottom: 16,
+  },
+  aboutSection: {
+    marginBottom: 16,
+  },
+  sectionTitle: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: theme.colors.primary,
+    marginBottom: 8,
+  },
+  sectionText: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+    lineHeight: 20,
+  },
+  detailsSection: {
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+    marginBottom: 16,
+  },
+  detailItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    marginBottom: 12,
+  },
+  detailIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: theme.colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  detailContent: {
+    flex: 1,
+  },
+  detailLabel: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    marginBottom: 2,
+  },
+  detailValue: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: theme.colors.primary,
+  },
+  skillsSection: {
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+    marginBottom: 16,
+  },
+  languagesSection: {
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopColor: '#E5E7EB',
+    marginBottom: 16,
+  },
+  skillsList: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  skillTag: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+    backgroundColor: theme.colors.background,
+  },
+  skillText: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: theme.colors.primary,
+  },
+  reviewsContent: {
+    paddingHorizontal: 16,
+    marginBottom: 16,
+  },
+  reviewsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 16,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  ratingLarge: {
+    fontSize: 36,
+    fontWeight: '700',
+    color: theme.colors.primary,
+  },
+  ratingDetails: {
+    flex: 1,
+  },
+  starsRow: {
+    flexDirection: 'row',
+    gap: 2,
+    marginBottom: 4,
+  },
+  reviewsCount: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+  },
+  ratingBars: {
+    gap: 8,
+    marginBottom: 16,
+  },
+  ratingBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  ratingBarLabel: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    width: 32,
+  },
+  ratingBarBg: {
+    flex: 1,
+    height: 8,
+    backgroundColor: theme.colors.background,
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
+  ratingBarFill: {
+    height: '100%',
+    backgroundColor: theme.colors.badge.gold,
+  },
+  ratingBarCount: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    width: 32,
+    textAlign: 'right',
+  },
+  reviewsList: {
+    gap: 16,
+    marginBottom: 16,
+  },
+  reviewItem: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E5E7EB',
+  },
+  reviewerAvatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+  },
+  reviewContent: {
+    flex: 1,
+  },
+  reviewHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  reviewerName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: theme.colors.primary,
+  },
+  reviewStars: {
+    flexDirection: 'row',
+    gap: 2,
+  },
+  reviewTime: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    marginBottom: 8,
+  },
+  reviewText: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+    marginBottom: 8,
+    lineHeight: 20,
+  },
+  reviewImages: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  reviewImage: {
+    width: 64,
+    height: 64,
+    borderRadius: 8,
+  },
+  loadMoreButton: {
+    width: '100%',
+  },
+  achievementsCard: {
+    backgroundColor: theme.colors.panel,
+    borderRadius: 16,
+    padding: 16,
+    marginHorizontal: 16,
+    marginBottom: 100,
+    ...theme.shadows.sm,
+  },
+  achievementsTitle: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: theme.colors.primary,
+    marginBottom: 12,
+  },
+  achievementsGrid: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  achievementItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  achievementIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+    ...theme.shadows.lg,
+  },
+  achievementLabel: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: theme.colors.primary,
+    textAlign: 'center',
+    marginBottom: 2,
+  },
+  achievementSubLabel: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+  },
+});

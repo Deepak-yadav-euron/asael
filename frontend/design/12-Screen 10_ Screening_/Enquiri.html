@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquiries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <style>::-webkit-scrollbar { display: none;}</style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#0070C0', // Main Text Color
+                            dark: '#00008B' // Logo Font, Icon Color
+                        },
+                        secondary: '#006FFD', // Button Color
+                        accent: '#0EA5E9',
+                        background: '#eaf2ff',
+                        panel: '#FFFFFF',
+                        text: {
+                            primary: '#0070C0',
+                            secondary: '#475569'
+                        },
+                        badge: {
+                            diamond: '#B9F2FF',
+                            gold: '#FFD700',
+                            silver: '#C0C0C0',
+                            bronze: '#CD7F32'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        script: ['Pinyon Script', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background font-sans">
+
+<!-- Enquiries Screen -->
+<div id="enquiries-screen" class="min-h-screen bg-background pb-20">
+    <!-- Header -->
+    <div id="enquiries-header" class="bg-panel px-4 py-4 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold text-primary">Enquiries</h1>
+            </div>
+            <button class="text-primary-dark">
+                <i class="fas fa-filter text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="flex space-x-2 overflow-x-auto">
+            <button class="px-4 py-2 bg-primary text-white rounded-full text-sm font-medium whitespace-nowrap">All (12)</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">New (5)</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Responded (6)</button>
+            <button class="px-4 py-2 bg-background text-primary rounded-full text-sm font-medium whitespace-nowrap">Archived (1)</button>
+        </div>
+    </div>
+    
+    <!-- Enquiry List -->
+    <div id="enquiry-list" class="px-4 py-4">
+        <div class="space-y-3">
+            <!-- Enquiry Card 1 - New -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                            <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full border-2 border-white"></div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Kavya Nair</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full font-medium">New</span>
+                                        <span class="text-xs text-text-secondary">2h ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2 line-clamp-2">Hi! I'm looking for a custom dining table for my new home. I saw your work and I'm really impressed. Can we discuss the details and pricing?</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-secondary text-white rounded-lg text-xs font-semibold shadow-md">Reply</button>
+                                <button class="h-9 w-9 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-archive text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enquiry Card 2 - New -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-9.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                            <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full border-2 border-white"></div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Ramesh Kumar</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full font-medium">New</span>
+                                        <span class="text-xs text-text-secondary">4h ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2 line-clamp-2">Need urgent furniture repair service. My wardrobe door is broken and needs fixing. Are you available this week?</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-secondary text-white rounded-lg text-xs font-semibold shadow-md">Reply</button>
+                                <button class="h-9 w-9 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-archive text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enquiry Card 3 - Responded -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-7.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Sneha Reddy</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">Responded</span>
+                                        <span class="text-xs text-text-secondary">1 day ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2 line-clamp-2">Thank you for the quote! I'd like to proceed with the custom wardrobe project. When can we schedule the site visit?</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-background text-primary rounded-lg text-xs font-semibold">View Conversation</button>
+                                <button class="h-9 w-9 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-archive text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enquiry Card 4 - New with Job Request -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden border-2 border-accent/20">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-4.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                            <div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full border-2 border-white"></div>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Arjun Mehta</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full font-medium">Job Request</span>
+                                        <span class="text-xs text-text-secondary">5h ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <div class="bg-background rounded-lg p-3 mt-2">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fas fa-briefcase text-primary text-sm"></i>
+                                    <span class="text-xs font-semibold text-primary">Kitchen Cabinet Installation</span>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-calendar text-xs text-text-secondary"></i>
+                                        <span class="text-xs text-text-secondary">Required by: Dec 20, 2024</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-rupee-sign text-xs text-text-secondary"></i>
+                                        <span class="text-xs text-text-secondary">Budget: ₹25,000 - ₹30,000</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <i class="fas fa-map-marker-alt text-xs text-text-secondary"></i>
+                                        <span class="text-xs text-text-secondary">HSR Layout, Bangalore</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2">Looking for an experienced carpenter for complete kitchen cabinet installation. Premium quality wood preferred.</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-green-500 text-white rounded-lg text-xs font-semibold shadow-md">Accept</button>
+                                <button class="flex-1 h-9 bg-background text-primary rounded-lg text-xs font-semibold">Decline</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enquiry Card 5 - Pending -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Priya Sharma</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-medium">Pending</span>
+                                        <span class="text-xs text-text-secondary">2 days ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2 line-clamp-2">I sent you the design specifications yesterday. Please let me know if you received them and your thoughts on the project timeline.</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-secondary text-white rounded-lg text-xs font-semibold shadow-md">Reply</button>
+                                <button class="h-9 w-9 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-archive text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enquiry Card 6 - Responded -->
+            <div class="bg-panel rounded-xl shadow-sm overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-start space-x-3">
+                        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-3.jpg" alt="Sender" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-1">
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-semibold text-primary">Amit Patel</h4>
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <span class="text-xs bg-green-100 text-green-600 px-2 py-0.5 rounded-full font-medium">Responded</span>
+                                        <span class="text-xs text-text-secondary">3 days ago</span>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-text-secondary mt-2 line-clamp-2">Perfect! The quote looks good. I'll transfer the advance payment today and confirm the start date for next week.</p>
+                            <div class="flex items-center space-x-2 mt-3">
+                                <button class="flex-1 h-9 bg-background text-primary rounded-lg text-xs font-semibold">View Conversation</button>
+                                <button class="h-9 w-9 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-archive text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation -->
+    <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-6 shadow-lg border-4 border-panel">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-primary">
+                <div class="relative">
+                    <i class="fas fa-inbox text-xl"></i>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 bg-accent text-white text-xs rounded-full flex items-center justify-center">5</span>
+                </div>
+                <span class="text-xs font-medium">Enquiries</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Enquiry Detail View -->
+<div id="enquiry-detail-screen" class="min-h-screen bg-background pb-20 hidden">
+    <!-- Header -->
+    <div id="enquiry-detail-header" class="bg-panel px-4 py-4 shadow-sm">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-lg font-bold text-primary">Enquiry Details</h1>
+            </div>
+            <button class="text-primary-dark">
+                <i class="fas fa-ellipsis-v text-xl"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Sender Profile Preview -->
+    <div id="sender-profile-preview" class="bg-panel px-4 py-4 border-b border-gray-200">
+        <div class="flex items-center space-x-3">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-6.jpg" alt="Sender" class="w-16 h-16 rounded-full object-cover">
+            <div class="flex-1">
+                <h3 class="text-base font-semibold text-primary">Kavya Nair</h3>
+                <p class="text-xs text-text-secondary">Member since 2023</p>
+                <div class="flex items-center space-x-2 mt-1">
+                    <div class="flex items-center space-x-1">
+                        <i class="fas fa-star text-badge-gold text-xs"></i>
+                        <span class="text-xs font-semibold text-primary">4.7</span>
+                    </div>
+                    <span class="text-xs text-text-secondary">•</span>
+                    <span class="text-xs text-text-secondary">12 projects completed</span>
+                </div>
+            </div>
+            <button class="text-sm font-medium text-secondary">View Profile</button>
+        </div>
+    </div>
+    
+    <!-- Enquiry Message -->
+    <div id="enquiry-message" class="bg-panel px-4 py-4 mt-2">
+        <div class="flex items-center justify-between mb-3">
+            <span class="text-xs bg-accent/10 text-accent px-3 py-1 rounded-full font-medium">New Enquiry</span>
+            <span class="text-xs text-text-secondary">2 hours ago</span>
+        </div>
+        
+        <h3 class="text-base font-semibold text-primary mb-3">Custom Dining Table Project</h3>
+        
+        <div class="space-y-3 mb-4">
+            <div class="flex items-start space-x-2">
+                <i class="fas fa-envelope text-primary mt-1"></i>
+                <div class="flex-1">
+                    <p class="text-sm text-text-secondary leading-relaxed">
+                        Hi! I'm looking for a custom dining table for my new home. I saw your work and I'm really impressed with the quality and craftsmanship. 
+                    </p>
+                    <p class="text-sm text-text-secondary leading-relaxed mt-2">
+                        I need a table that can seat 6-8 people, modern design with a natural wood finish. My budget is around ₹35,000 - ₹40,000. Can we discuss the details and pricing?
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="space-y-2">
+            <div class="flex items-center space-x-2 text-sm">
+                <i class="fas fa-calendar text-text-secondary"></i>
+                <span class="text-text-secondary">Required by:</span>
+                <span class="font-medium text-primary">End of January 2025</span>
+            </div>
+            <div class="flex items-center space-x-2 text-sm">
+                <i class="fas fa-rupee-sign text-text-secondary"></i>
+                <span class="text-text-secondary">Budget:</span>
+                <span class="font-medium text-primary">₹35,000 - ₹40,000</span>
+            </div>
+            <div class="flex items-center space-x-2 text-sm">
+                <i class="fas fa-map-marker-alt text-text-secondary"></i>
+                <span class="text-text-secondary">Location:</span>
+                <span class="font-medium text-primary">Koramangala, Bangalore</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Reply Templates -->
+    <div id="quick-reply-templates" class="bg-panel px-4 py-4 mt-2">
+        <h3 class="text-sm font-semibold text-primary mb-3">Quick Replies</h3>
+        <div class="space-y-2">
+            <button class="w-full text-left p-3 bg-background rounded-lg text-primary hover:bg-primary/10 transition-colors">
+                <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                Thank you for your interest! I'd be happy to help with your project.
+            </button>
+            <button class="w-full text-left p-3 bg-background rounded-lg text-primary hover:bg-primary/10 transition-colors">
+                <i class="fas fa-calendar-check text-accent mr-2"></i>
+                Can we schedule a call to discuss the details?
+            </button>
+            <button class="w-full text-left p-3 bg-background rounded-lg text-primary hover:bg-primary/10 transition-colors">
+                <i class="fas fa-file-invoice text-primary mr-2"></i>
+                I'll send you a detailed quote within 24 hours.
+            </button>
+        </div>
+    </div>
+    
+    <!-- Reply Input -->
+    <div class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center space-x-2 mb-3">
+            <div class="flex-1 relative">
+                <textarea placeholder="Type your reply..." rows="3" class="w-full bg-background border border-gray-300 rounded-lg px-4 py-3 text-sm text-primary focus:outline-none focus:border-secondary resize-none"></textarea>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button class="flex-1 h-11 bg-secondary text-white rounded-lg font-semibold text-sm shadow-lg">Send Reply</button>
+            <button class="h-11 w-11 bg-background text-primary-dark rounded-lg flex items-center justify-center">
+                <i class="fas fa-paperclip text-lg"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Empty State Screen -->
+<div id="enquiries-empty-screen" class="min-h-screen bg-background pb-20 hidden">
+    <!-- Header -->
+    <div id="empty-header" class="bg-panel px-4 py-4 shadow-sm">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button class="text-primary-dark">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold text-primary">Enquiries</h1>
+            </div>
+            <button class="text-primary-dark">
+                <i class="fas fa-filter text-xl"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Empty State Content -->
+    <div id="empty-state-content" class="flex flex-col items-center justify-center px-6 py-16">
+        <div class="w-48 h-48 mb-6 flex items-center justify-center">
+            <div class="relative">
+                <div class="w-32 h-32 bg-panel rounded-3xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-inbox text-6xl text-primary/20"></i>
+                </div>
+                <div class="absolute -top-4 -right-4 w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center">
+                    <i class="fas fa-envelope text-2xl text-accent"></i>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="text-xl font-bold text-primary text-center mb-2">No Enquiries Yet</h2>
+        <p class="text-sm text-text-secondary text-center mb-6 max-w-xs">
+            When clients show interest in your work, their enquiries will appear here. Keep your profile updated to attract more clients!
+        </p>
+        
+        <div class="space-y-3 w-full max-w-xs">
+            <button class="w-full h-12 bg-secondary text-white rounded-lg font-semibold flex items-center justify-center space-x-2 shadow-lg">
+                <i class="fas fa-user-edit"></i>
+                <span>Update Profile</span>
+            </button>
+            <button class="w-full h-12 bg-panel text-primary rounded-lg font-semibold flex items-center justify-center space-x-2 border-2 border-secondary/20">
+                <i class="fas fa-share-alt"></i>
+                <span>Share Profile</span>
+            </button>
+        </div>
+        
+        <div class="mt-12 bg-panel rounded-xl p-4 w-full max-w-xs shadow-sm">
+            <div class="flex items-start space-x-3">
+                <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-lightbulb text-accent"></i>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-primary mb-1">Pro Tip</h4>
+                    <p class="text-xs text-text-secondary leading-relaxed">
+                        Add more portfolio images and update your skills to increase visibility and attract more enquiries from potential clients.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Navigation for Empty State -->
+    <div class="fixed bottom-0 left-0 right-0 bg-panel border-t border-gray-200 px-4 py-3 shadow-lg">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-home text-xl"></i>
+                <span class="text-xs">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-search text-xl"></i>
+                <span class="text-xs">Explore</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                 <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center -mt-6 shadow-lg border-4 border-panel">
+                    <i class="fas fa-plus text-white text-xl"></i>
+                </div>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-primary">
+                <i class="fas fa-inbox text-xl"></i>
+                <span class="text-xs font-medium">Enquiries</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 text-text-secondary">
+                <i class="fas fa-user text-xl"></i>
+                <span class="text-xs">Profile</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

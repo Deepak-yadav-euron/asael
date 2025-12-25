@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- background color produced by the generator (colors.xml) -->
+  <item android:drawable="@color/bootsplash_background" />
+
+  <!-- centered logo (references generator's bootsplash_logo.png in density folders) -->
+  <item>
+    <bitmap
+      android:gravity="center"
+      android:src="@drawable/bootsplash_logo" />
+  </item>
+</layer-list>
