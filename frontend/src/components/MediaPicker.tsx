@@ -79,7 +79,7 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
 
   const bgColor = isDark ? '#1C1C1E' : '#FFFFFF';
   const surfaceColor = isDark ? '#2C2C2E' : theme.colors.surface;
-  const textColor = isDark ? '#FFFFFF' : theme.colors.text;
+  const textColor = isDark ? '#FFFFFF' : theme.colors.primary;
   const borderColor = isDark ? '#38383A' : theme.colors.border;
   const textSecondaryColor = isDark ? '#8E8E93' : theme.colors.textSecondary;
 
@@ -89,7 +89,8 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
   // Notify parent of changes
   useEffect(() => {
     onMediaChange?.(mediaFiles);
-  }, [mediaFiles, onMediaChange]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mediaFiles]); // Only depend on mediaFiles, not onMediaChange
 
   const generateThumbnail = async (uri: string, type: 'image' | 'video'): Promise<string> => {
     if (type === 'image') {
