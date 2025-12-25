@@ -1,6 +1,10 @@
 /**
  * Splash Screen
  * Matches design exactly - Screen 1
+ * 
+ * TO RESTORE AUTH:
+ * - Comment out the "WITHOUT AUTH" section
+ * - Uncomment the "WITH AUTH" section
  */
 
 import React, { useEffect } from 'react';
@@ -40,6 +44,35 @@ export const SplashScreen = () => {
     createBounceAnimation(bounceAnim2, 200).start();
     createBounceAnimation(bounceAnim3, 400).start();
 
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // No authentication required - always go to onboarding
+    // Check if user has seen onboarding before
+    const checkOnboarding = async () => {
+      try {
+        const hasSeenOnboarding = await AsyncStorage.getItem('hasSeenOnboarding');
+
+        // Wait 2 seconds for splash animation
+        setTimeout(() => {
+          if (hasSeenOnboarding === 'true') {
+            // Skip directly to home if user has seen onboarding
+            navigation.replace('MainTabs');
+          } else {
+            // Show onboarding for first-time users
+            navigation.replace('Onboarding');
+          }
+        }, 2000);
+      } catch (error) {
+        // On error, go to onboarding
+        setTimeout(() => {
+          navigation.replace('Onboarding');
+        }, 2000);
+      }
+    };
+
+    checkOnboarding();
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     // Check if user has seen onboarding
     const checkOnboarding = async () => {
       try {
@@ -69,6 +102,7 @@ export const SplashScreen = () => {
     };
 
     checkOnboarding();
+    ==================== END WITH AUTH ==================== */
   }, []);
 
   const translateY1 = bounceAnim1.interpolate({

@@ -1,21 +1,55 @@
 /**
  * Root app navigator
- * Controls auth flow and main app navigation
+ * NO AUTH REQUIRED - Direct flow to app
+ * Flow: Splash -> Onboarding (with skip) -> Home
  * 
- * TOGGLE AUTH STATE:
- * - Check AsyncStorage for 'isLoggedIn' to control auth state
- * - Check AsyncStorage for 'isNewUser' to control profile creation flow
- * - Login/Signup screens will set these values in AsyncStorage
+ * TO RESTORE AUTH:
+ * - Uncomment the code block marked "WITH AUTH"
+ * - Comment out the code block marked "WITHOUT AUTH"
+ * - Uncomment the MainNavigator import
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+// import React, { useState, useEffect, useRef } from 'react'; // WITH AUTH: Uncomment this line
 import { NavigationContainer } from '@react-navigation/native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+// import AsyncStorage from '@react-native-async-storage/async-storage'; // WITH AUTH: Uncomment this line
 import RNBootSplash from 'react-native-bootsplash';
 import { AuthNavigator } from './AuthNavigator';
-import { MainNavigator } from './MainNavigator';
+// import { MainNavigator } from './MainNavigator'; // WITH AUTH: Uncomment this line
 
 export const AppNavigator = () => {
+  // ==================== WITHOUT AUTH (CURRENT) ====================
+  const splashHidden = useRef(false);
+
+  const hideSplashOnce = () => {
+    if (!splashHidden.current) {
+      splashHidden.current = true;
+      // Use requestAnimationFrame to ensure UI is ready
+      requestAnimationFrame(() => {
+        RNBootSplash.hide({ fade: true }).catch(() => {
+          // Ignore errors - splash might already be hidden
+        });
+      });
+    }
+  };
+
+  const handleNavigationReady = () => {
+    // Hide native splash once navigation is ready
+    setTimeout(() => {
+      hideSplashOnce();
+    }, 100);
+  };
+
+  // Show AuthNavigator which contains the full app flow
+  // No authentication required - users can skip directly to home
+  return (
+    <NavigationContainer onReady={handleNavigationReady}>
+      <AuthNavigator />
+    </NavigationContainer>
+  );
+  // ==================== END WITHOUT AUTH ====================
+
+  /* ==================== WITH AUTH (COMMENTED OUT) ====================
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const splashHidden = useRef(false);
@@ -88,5 +122,6 @@ export const AppNavigator = () => {
       {isLoggedIn ? <MainNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
+  ==================== END WITH AUTH ==================== */
 };
 

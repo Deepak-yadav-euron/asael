@@ -1,6 +1,11 @@
 /**
  * Onboarding Screens
  * Matches design exactly - Screen 2
+ * 
+ * TO RESTORE AUTH:
+ * - Comment out the "WITHOUT AUTH" sections in handleSkip, handleNext, handleGetStarted
+ * - Uncomment the "WITH AUTH" sections
+ * - Uncomment the "Sign In" button in the render section
  */
 
 import React, { useState } from 'react';
@@ -54,6 +59,12 @@ export const OnboardingScreen = () => {
   const handleSkip = async () => {
     await AsyncStorage.setItem('hasSeenOnboarding', 'true');
     
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // Skip directly to home - no authentication required
+    navigation.replace('MainTabs');
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     // Check if user is already logged in
     const isLoggedIn = await AsyncStorage.getItem('isLoggedIn');
     
@@ -66,20 +77,37 @@ export const OnboardingScreen = () => {
       // User is not logged in, go to login screen
       navigation.replace('Auth', { screen: 'Login' });
     }
+    ==================== END WITH AUTH ==================== */
   };
 
   const handleNext = async () => {
     if (currentIndex < onboardingData.length - 1) {
       setCurrentIndex(currentIndex + 1);
     } else {
+      // ==================== WITHOUT AUTH (CURRENT) ====================
+      // Last slide, go to home
+      await AsyncStorage.setItem('hasSeenOnboarding', 'true');
+      navigation.replace('MainTabs');
+      // ==================== END WITHOUT AUTH ====================
+
+      /* ==================== WITH AUTH (COMMENTED OUT) ====================
       await AsyncStorage.setItem('hasSeenOnboarding', 'true');
       navigation.replace('Auth', { screen: 'Login' });
+      ==================== END WITH AUTH ==================== */
     }
   };
 
   const handleGetStarted = async () => {
     await AsyncStorage.setItem('hasSeenOnboarding', 'true');
+    
+    // ==================== WITHOUT AUTH (CURRENT) ====================
+    // Go directly to home - no authentication required
+    navigation.replace('MainTabs');
+    // ==================== END WITHOUT AUTH ====================
+
+    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     navigation.replace('Auth', { screen: 'Signup' });
+    ==================== END WITH AUTH ==================== */
   };
 
   const currentSlide = onboardingData[currentIndex];
@@ -130,12 +158,14 @@ export const OnboardingScreen = () => {
               onPress={handleGetStarted}
               style={styles.primaryButton}
             />
+            {/* ==================== WITH AUTH: Uncomment to restore Sign In button ====================
             <AppButton
               title="Sign In"
               variant="outline"
               onPress={() => navigation.replace('Auth', { screen: 'Login' })}
               style={styles.secondaryButton}
             />
+            ==================== END WITH AUTH ==================== */}
           </View>
         ) : (
           <AppButton
