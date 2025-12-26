@@ -18,7 +18,9 @@ import {
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { AppText } from '../components/AppText';
 import { ApplyJobModal } from '../components/ApplyJobModal';
-import { Job } from '../types/job';
+import { useTheme } from '../context/ThemeContext';
+import { theme } from '../theme/theme';
+import { Job, JobType } from '../types/job';
 import {
   ArrowLeft,
   Share2,
@@ -42,31 +44,17 @@ import {
 } from 'lucide-react-native';
 import { jobsApi } from '../utils/api';
 
-const { width } = Dimensions.get('window');
-
-// Design colors matching the HTML
-const colors = {
-  primary: '#0070C0',
-  primaryDark: '#00008B',
-  secondary: '#006FFD',
-  background: '#EAF2FF',
-  panel: '#FFFFFF',
-  textPrimary: '#0070C0',
-  textSecondary: '#475569',
-  success: '#10B981',
-  successBg: '#D1FAE5',
-  successText: '#065F46',
-  warning: '#F59E0B',
-  accentBg: '#DBEAFE',
-  accentText: '#1E40AF',
-  goldBadge: '#FFD700',
-  border: '#E5E7EB',
-  greenBg: '#D1FAE5',
-  greenText: '#059669',
-};
-
 type JobDetailRouteParams = {
   jobId: string;
+};
+
+const { width } = Dimensions.get('window');
+const colors = {
+  ...theme.colors,
+  textPrimary: theme.colors.text.primary,
+  greenBg: 'rgba(52, 199, 89, 0.1)',
+  greenText: theme.colors.success,
+  goldBadge: theme.colors.badge.gold,
 };
 
 export const JobDetailScreen = () => {
@@ -77,13 +65,38 @@ export const JobDetailScreen = () => {
   const [loading, setLoading] = useState(true);
   const [showApplyModal, setShowApplyModal] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const { isDark } = useTheme();
 
   React.useEffect(() => {
     const loadJob = async () => {
       try {
-        const jobData = await jobsApi.getJob(route.params.jobId);
-        setJob(jobData);
-        setIsBookmarked(jobData.isBookmarked || false);
+        const jobData: any = await jobsApi.getJob(route.params.jobId);
+        // Transform API response to Job format
+        const job: Job = {
+          id: jobData.id,
+          title: jobData.title,
+          category: jobData.category || 'Other',
+          location: jobData.location,
+          isRemote: jobData.isRemote || false,
+          type: (jobData.type?.toLowerCase().replace(' ', '-') || 'full-time') as JobType,
+          description: jobData.description,
+          compensation: jobData.salary || jobData.compensation,
+          startDate: jobData.startDate,
+          endDate: jobData.endDate,
+          postedBy: jobData.postedBy || {
+            id: '1',
+            name: jobData.company || 'Unknown',
+            avatarUrl: undefined,
+          },
+          postedAt: jobData.postedAt || new Date().toISOString(),
+          applicationsCount: jobData.applicationsCount,
+          isBookmarked: jobData.isBookmarked,
+          hasApplied: jobData.hasApplied,
+          status: jobData.status || 'published',
+          attachments: jobData.attachments,
+        };
+        setJob(job);
+        setIsBookmarked(job.isBookmarked || false);
       } catch (error) {
         console.error('Error loading job:', error);
         Alert.alert('Error', 'Failed to load job details');
@@ -119,15 +132,14 @@ export const JobDetailScreen = () => {
         Alert.alert('Error', error.message || 'Failed to submit application');
       }
     },
-    [job],
+    [job]
   );
 
   const handleBookmark = useCallback(async () => {
     if (!job) return;
 
     try {
-      const api = await import('../utils/api');
-      const response = await api.jobsApi.bookmarkJob(job.id);
+      const response = await jobsApi.bookmarkJob(job.id);
       setIsBookmarked(response.bookmarked);
     } catch (error: any) {
       setIsBookmarked(!isBookmarked);

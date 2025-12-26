@@ -22,6 +22,7 @@ import { MediaPicker, MediaFile } from '../components/MediaPicker';
 import { useTheme } from '../context/ThemeContext';
 import { theme } from '../theme/theme';
 import { useMediaUpload } from '../hooks/useMediaUpload';
+import { postsApi } from '../utils/api';
 
 const categories = [
   'Carpentry & Woodwork',
@@ -98,7 +99,6 @@ export const TalentShowcaseScreen = () => {
       }));
 
       // Create post via API
-      const { postsApi } = await import('../utils/api');
       await postsApi.createPost({
         category,
         availability: availabilityType,

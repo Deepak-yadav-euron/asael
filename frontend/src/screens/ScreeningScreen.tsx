@@ -28,6 +28,7 @@ import { theme } from '../theme/theme';
 import { Check, X, Clock, MessageCircle, Search } from 'lucide-react-native';
 import { useEnquiries, Enquiry } from '../hooks/useEnquiries';
 import { useAlert } from '../context/AlertContext';
+import { enquiriesApi } from '../utils/api';
 
 type FilterTab = 'all' | 'pending' | 'accepted' | 'rejected';
 
@@ -246,7 +247,6 @@ export const ScreeningScreen = () => {
 
   const handleAccept = useCallback(async (id: string) => {
     try {
-      const { enquiriesApi } = await import('../utils/api');
       await enquiriesApi.acceptEnquiry(id);
       setEnquiries((prev) =>
         prev.map((enquiry) =>
@@ -261,7 +261,6 @@ export const ScreeningScreen = () => {
 
   const handleReject = useCallback(async (id: string) => {
     try {
-      const { enquiriesApi } = await import('../utils/api');
       await enquiriesApi.rejectEnquiry(id);
       setEnquiries((prev) =>
         prev.map((enquiry) =>
