@@ -1,0 +1,324 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator kysely {
+  provider     = "prisma-kysely"
+  output       = "../src/db"
+  fileName     = "types.ts"
+  enumFileName = "enums.ts"
+}
+
+// ============================================================================
+// ENUMS - Only for true system states, not dynamic data
+// ============================================================================
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum JobStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum MessageStatus {
+  SENT
+  DELIVERED
+  READ
+}
+
+enum NotificationType {
+  FOLLOW
+  RATING
+  JOB_UPDATE
+  MESSAGE
+  TALENT_POST
+  SYSTEM
+}
+
+// ============================================================================
+// USER & PROFILE MODELS
+// ============================================================================
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  username  String   @unique
+  password  String
+  role      UserRole @default(USER)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  // Relations
+  profile      Profile?
+  talentPosts  TalentPost[]
+  sentMessages Message[]           @relation("MessageSender")
+  receivedMessages Message[]       @relation("MessageReceiver")
+  sentFollows  Follow[]            @relation("FollowFollower")
+  receivedFollows Follow[]         @relation("FollowFollowing")
+  givenRatings Rating[]            @relation("RatingRater")
+  receivedRatings Rating[]         @relation("RatingRated")
+  jobs         Job[]
+  notifications Notification[]
+
+  @@index([email])
+  @@index([username])
+  @@index([deletedAt])
+  @@map("users")
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  firstName   String?
+  lastName    String?
+  bio         String?  @db.Text
+  avatarUrl   String?
+  phoneNumber String?
+  location    String?
+  website     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([deletedAt])
+  @@map("profiles")
+}
+
+// ============================================================================
+// CATEGORY MODEL (Hierarchical: main / sub / sub-sub)
+// ============================================================================
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?  @db.Text
+  parentId    String?
+  level       Int      @default(0) // 0 = main, 1 = sub, 2 = sub-sub
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  // Self-referential relation for hierarchy
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryHierarchy")
+
+  // Relations
+  talentPosts TalentPost[]
+
+  @@index([parentId])
+  @@index([slug])
+  @@index([level])
+  @@index([deletedAt])
+  @@map("categories")
+}
+
+// ============================================================================
+// TALENT POST MODEL
+// ============================================================================
+
+model TalentPost {
+  id          String   @id @default(uuid())
+  userId      String
+  categoryId  String
+  title       String
+  description String   @db.Text
+  price       Decimal? @db.Decimal(10, 2)
+  isActive    Boolean  @default(true)
+  views       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  // Relations
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  media    Media[]
+  ratings  Rating[]
+
+  @@index([userId])
+  @@index([categoryId])
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@map("talent_posts")
+}
+
+// ============================================================================
+// MEDIA MODEL (Images/Videos)
+// ============================================================================
+
+model Media {
+  id          String    @id @default(uuid())
+  talentPostId String?
+  url         String
+  type        MediaType
+  mimeType    String
+  size        Int?      // Size in bytes
+  width       Int?
+  height      Int?
+  duration    Int?      // Duration in seconds (for videos)
+  thumbnailUrl String?  // For videos
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  // Relations
+  talentPost TalentPost? @relation(fields: [talentPostId], references: [id], onDelete: Cascade)
+
+  @@index([talentPostId])
+  @@index([type])
+  @@index([deletedAt])
+  @@map("media")
+}
+
+// ============================================================================
+// FOLLOW SYSTEM
+// ============================================================================
+
+model Follow {
+  id         String   @id @default(uuid())
+  followerId String
+  followingId String
+  createdAt  DateTime @default(now())
+  deletedAt  DateTime?
+
+  // Relations
+  follower  User @relation("FollowFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FollowFollowing", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+  @@index([deletedAt])
+  @@map("follows")
+}
+
+// ============================================================================
+// RATING MODEL
+// ============================================================================
+
+model Rating {
+  id          String   @id @default(uuid())
+  raterId     String
+  ratedId     String?  // User being rated (for user-to-user ratings)
+  talentPostId String? // Talent post being rated
+  value       Int      // Rating value (e.g., 1-5)
+  comment     String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  // Relations
+  rater      User       @relation("RatingRater", fields: [raterId], references: [id], onDelete: Cascade)
+  rated      User?      @relation("RatingRated", fields: [ratedId], references: [id], onDelete: Cascade)
+  talentPost TalentPost? @relation(fields: [talentPostId], references: [id], onDelete: Cascade)
+
+  @@index([raterId])
+  @@index([ratedId])
+  @@index([talentPostId])
+  @@index([deletedAt])
+  @@map("ratings")
+}
+
+// ============================================================================
+// JOB & JOB STATUS MODELS
+// ============================================================================
+
+model Job {
+  id          String    @id @default(uuid())
+  userId      String
+  title       String
+  description String    @db.Text
+  status      JobStatus @default(PENDING)
+  budget      Decimal?  @db.Decimal(10, 2)
+  deadline    DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@map("jobs")
+}
+
+// ============================================================================
+// MESSAGE MODEL (REST-based messaging)
+// ============================================================================
+
+model Message {
+  id         String        @id @default(uuid())
+  senderId   String
+  receiverId String
+  subject    String?
+  content    String        @db.Text
+  status     MessageStatus @default(SENT)
+  readAt     DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  deletedAt DateTime?
+
+  // Relations
+  sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("MessageReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@map("messages")
+}
+
+// ============================================================================
+// NOTIFICATION MODEL
+// ============================================================================
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  message   String           @db.Text
+  link      String?          // Optional link to related resource
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  deletedAt DateTime?
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([type])
+  @@index([deletedAt])
+  @@index([createdAt])
+  @@map("notifications")
+}
