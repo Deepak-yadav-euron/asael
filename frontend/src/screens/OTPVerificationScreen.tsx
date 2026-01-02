@@ -24,7 +24,7 @@ export const OTPVerificationScreen = () => {
   const navigation = useNavigation<any>();
   const route = useRoute<any>();
   const { showAlert } = useAlert();
-  const email = route.params?.email || 'rajesh.kumar@email.com';
+  const identifier = route.params?.email || route.params?.identifier || '';
   
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [countdown, setCountdown] = useState(60);
@@ -94,39 +94,52 @@ export const OTPVerificationScreen = () => {
 
     setLoading(true);
 
-    // Simulate verification
-    setTimeout(() => {
-      setLoading(false);
-      const isValid = Math.random() > 0.3; // 70% success rate for demo
-
-      if (isValid) {
-        AsyncStorage.setItem('isVerified', 'true');
-        showAlert('Success', 'OTP verified successfully!', 'success');
-        // Navigate to profile creation or home
-        setTimeout(() => {
-          navigation.replace('Main', {
-            screen: 'MainTabs',
-            params: { screen: 'ProfileCreation' },
-          });
-        }, 1000);
-      } else {
-        showAlert('Error', 'Invalid code. Please try again.', 'error');
-        // Clear OTP
-        setOtp(['', '', '', '', '', '']);
-        inputRefs.current[0]?.focus();
+    try {
+      const { authApi } = await import('../utils/api');
+      if (!identifier) {
+        showAlert('Error', 'Identifier not found. Please try again.', 'error');
+        setLoading(false);
+        return;
       }
-    }, 1000);
+
+      const response = await authApi.verifyOtp(identifier, otpString);
+
+      setLoading(false);
+      showAlert('Success', 'OTP verified successfully!', 'success');
+
+      // Auth data is now stored in AsyncStorage
+      // AppNavigator will automatically detect the login within 3 seconds
+      // and switch from AuthNavigator to MainNavigator
+      // No manual navigation needed - the AppNavigator handles it automatically
+    } catch (error: any) {
+      setLoading(false);
+      showAlert('Error', error.message || 'Invalid code. Please try again.', 'error');
+      // Clear OTP
+      setOtp(['', '', '', '', '', '']);
+      inputRefs.current[0]?.focus();
+    }
   };
 
-  const handleResend = () => {
+  const handleResend = async () => {
     if (resendAttempts <= 0) {
       showAlert('Error', 'Maximum attempts reached. Please contact support.', 'error');
       return;
     }
 
-    setResendAttempts(resendAttempts - 1);
-    setCountdown(60);
-    showAlert('Success', 'New code sent successfully!', 'success');
+    if (!identifier) {
+      showAlert('Error', 'Identifier not found. Please try again.', 'error');
+      return;
+    }
+
+    try {
+      const { authApi } = await import('../utils/api');
+      await authApi.sendOtp(identifier);
+      setResendAttempts(resendAttempts - 1);
+      setCountdown(60);
+      showAlert('Success', 'New code sent successfully!', 'success');
+    } catch (error: any) {
+      showAlert('Error', error.message || 'Failed to resend OTP. Please try again.', 'error');
+    }
   };
 
   const isOtpComplete = otp.every((digit) => digit !== '');
@@ -156,7 +169,7 @@ export const OTPVerificationScreen = () => {
           <AppText style={styles.title}>Verify Your Account</AppText>
           <AppText style={styles.subtitle}>
             Enter the 6-digit code sent to{'\n'}
-            <AppText style={styles.emailText}>{email}</AppText>
+            <AppText style={styles.emailText}>{identifier || 'your email/phone'}</AppText>
           </AppText>
         </View>
 
@@ -165,7 +178,9 @@ export const OTPVerificationScreen = () => {
           {otp.map((digit, index) => (
             <TextInput
               key={index}
-              ref={(ref) => (inputRefs.current[index] = ref)}
+              ref={(ref) => {
+                inputRefs.current[index] = ref;
+              }}
               style={[
                 styles.otpInput,
                 digit && styles.otpInputFilled,

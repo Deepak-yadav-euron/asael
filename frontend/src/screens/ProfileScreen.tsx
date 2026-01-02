@@ -3,7 +3,7 @@
  * Matches design exactly - Screen 15
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -16,7 +16,8 @@ import {
   Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppText } from '../components/AppText';
 import { AppButton } from '../components/AppButton';
 import { InitialsAvatar } from '../components/InitialsAvatar';
@@ -43,6 +44,7 @@ import {
   Trophy,
   Award,
   X,
+  LogOut,
 } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
@@ -110,12 +112,90 @@ export const ProfileScreen = () => {
   const navigation = useNavigation<any>();
   const [activeTab, setActiveTab] = useState('Posts');
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showMenuModal, setShowMenuModal] = useState(false);
+  const [userName, setUserName] = useState<string>('');
+  const [userEmail, setUserEmail] = useState<string>('');
+
+  // Load user data on mount
+  useEffect(() => {
+    let cancelled = false;
+    
+    const loadUserData = async () => {
+      // Check if we have a token first
+      const authToken = await AsyncStorage.getItem('authToken');
+      if (!authToken) {
+        console.log('[ProfileScreen] No token found, not loading user data');
+        return;
+      }
+
+      try {
+        const { authApi } = await import('../utils/api');
+        const user = await authApi.getMe();
+        if (!cancelled) {
+          setUserName(user.name || user.username || '');
+          setUserEmail(user.email || '');
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('[ProfileScreen] Failed to load user data (not authorized)');
+          // User is not authorized - trigger logout ONCE
+          const { authEvents } = await import('../utils/authEvents');
+          authEvents.emit();
+        }
+      }
+    };
+    
+    loadUserData();
+    
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Reload user data when screen is focused
+  useFocusEffect(
+    React.useCallback(() => {
+      let cancelled = false;
+      
+      const loadUserData = async () => {
+        // Check if we have a token first
+        const authToken = await AsyncStorage.getItem('authToken');
+        if (!authToken) {
+          console.log('[ProfileScreen] No token found on focus, not loading user data');
+          return;
+        }
+
+        try {
+          const { authApi } = await import('../utils/api');
+          const user = await authApi.getMe();
+          if (!cancelled) {
+            setUserName(user.name || user.username || '');
+            setUserEmail(user.email || '');
+          }
+        } catch (error) {
+          if (!cancelled) {
+            console.error('[ProfileScreen] Failed to reload user data (not authorized)');
+            // User is not authorized - trigger logout ONCE
+            const { authEvents } = await import('../utils/authEvents');
+            authEvents.emit();
+          }
+        }
+      };
+      
+      loadUserData();
+      
+      return () => {
+        cancelled = true;
+      };
+    }, [])
+  );
 
   const handleShare = async () => {
     try {
+      const displayName = userName || userEmail || 'User';
       const result = await Share.share({
         message:
-          'Check out my profile on Asael! 🌟\n\nRajesh Kumar - Master Carpenter & Furniture Designer\nRating: 4.9/5 ⭐\n150+ Jobs Completed\n\nDownload the Asael app to connect with skilled professionals.',
+          `Check out my profile on Asael! 🌟\n\n${displayName}\n\nDownload the Asael app to connect with skilled professionals.`,
         title: 'Share Profile',
       });
 
@@ -139,6 +219,39 @@ export const ProfileScreen = () => {
 
   const handleCloseQR = () => {
     setShowQRModal(false);
+  };
+
+  const handleShowMenu = () => {
+    setShowMenuModal(true);
+  };
+
+  const handleCloseMenu = () => {
+    setShowMenuModal(false);
+  };
+
+  const handleLogout = () => {
+    Alert.alert('Log Out', 'Are you sure you want to log out?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log Out',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            const { authApi } = await import('../utils/api');
+            await authApi.logout();
+          } catch (error) {
+            console.error('Logout error:', error);
+            // Continue with logout even if API call fails
+          } finally {
+            setShowMenuModal(false);
+            // Auth data is cleared by authApi.logout()
+            // AppNavigator will automatically detect the logout within 3 seconds
+            // and switch from MainNavigator to AuthNavigator
+            // No manual navigation needed
+          }
+        },
+      },
+    ]);
   };
 
   return (
@@ -166,7 +279,7 @@ export const ProfileScreen = () => {
             >
               <MessageCircle size={24} color="#FFFFFF" />
             </TouchableOpacity> */}
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleShowMenu}>
               <MoreVertical size={24} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
@@ -182,7 +295,7 @@ export const ProfileScreen = () => {
           <View style={styles.profileContent}>
             {/* Avatar */}
             <View style={styles.avatarContainer}>
-              <InitialsAvatar name="Rajesh Kumar" size={120} />
+              <InitialsAvatar name={userName || userEmail || 'U'} size={120} />
               <View style={styles.badgeContainer}>
                 <Gem size={18} color={theme.colors.primaryDark} />
               </View>
@@ -192,10 +305,8 @@ export const ProfileScreen = () => {
             </View>
 
             {/* Name & Title */}
-            <AppText style={styles.name}>Rajesh Kumar</AppText>
-            <AppText style={styles.title}>
-              Master Carpenter & Furniture Designer
-            </AppText>
+            {userName && <AppText style={styles.name}>{userName}</AppText>}
+            {userEmail && <AppText style={styles.title}>{userEmail}</AppText>}
 
             {/* Rating & Availability */}
             <View style={styles.ratingRow}>
@@ -664,10 +775,8 @@ export const ProfileScreen = () => {
               <View style={styles.qrPlaceholder}>
                 <QrCode size={200} color={theme.colors.primaryDark} />
               </View>
-              <AppText style={styles.qrName}>Rajesh Kumar</AppText>
-              <AppText style={styles.qrTitle}>
-                Master Carpenter & Furniture Designer
-              </AppText>
+              {userName && <AppText style={styles.qrName}>{userName}</AppText>}
+              {userEmail && <AppText style={styles.qrTitle}>{userEmail}</AppText>}
               <View style={styles.qrRating}>
                 <Star
                   size={16}
@@ -688,6 +797,43 @@ export const ProfileScreen = () => {
             </View>
           </View>
         </View>
+      </Modal>
+
+      {/* Menu Modal */}
+      <Modal
+        visible={showMenuModal}
+        transparent
+        animationType="fade"
+        onRequestClose={handleCloseMenu}
+      >
+        <TouchableOpacity
+          style={styles.menuModalOverlay}
+          activeOpacity={1}
+          onPress={handleCloseMenu}
+        >
+          <View style={styles.menuModal} onStartShouldSetResponder={() => true}>
+            <TouchableOpacity
+              style={styles.menuItem}
+              onPress={() => {
+                setShowMenuModal(false);
+                navigation.navigate('Settings');
+              }}
+            >
+              <Settings size={20} color={theme.colors.primaryDark} />
+              <AppText style={styles.menuItemText}>Settings</AppText>
+            </TouchableOpacity>
+            <View style={styles.menuDivider} />
+            <TouchableOpacity
+              style={[styles.menuItem, styles.menuItemDestructive]}
+              onPress={handleLogout}
+            >
+              <LogOut size={20} color="#DC2626" />
+              <AppText style={[styles.menuItemText, styles.menuItemTextDestructive]}>
+                Log Out
+              </AppText>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
       </Modal>
     </SafeAreaView>
   );
@@ -1227,6 +1373,44 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: theme.colors.text.secondary,
     textAlign: 'center',
+  },
+  // Menu Modal Styles
+  menuModalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+  menuModal: {
+    backgroundColor: theme.colors.panel,
+    borderRadius: 12,
+    paddingVertical: 8,
+    minWidth: 200,
+    ...theme.shadows.lg,
+    position: 'absolute',
+    top: 60,
+    right: 16,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    gap: 12,
+  },
+  menuItemDestructive: {
+    // Additional styling if needed
+  },
+  menuItemText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: theme.colors.primaryDark,
+  },
+  menuItemTextDestructive: {
+    color: '#DC2626',
+  },
+  menuDivider: {
+    height: 1,
+    backgroundColor: '#E5E7EB',
+    marginVertical: 4,
   },
   // QR Modal Styles
   modalOverlay: {

@@ -34,69 +34,26 @@ export const LoginScreen = () => {
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
-    // ==================== WITHOUT AUTH (CURRENT) ====================
-    // No validation or API call - just go to home
-    setLoading(true);
-
-    // Small delay for better UX
-    setTimeout(() => {
-      setLoading(false);
-      navigation.replace('MainTabs');
-    }, 500);
-    // ==================== END WITHOUT AUTH ====================
-
-    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     if (!email.trim()) {
       showAlert('Error', 'Please enter your email or phone', 'error');
-      return;
-    }
-
-    if (!password.trim()) {
-      showAlert('Error', 'Please enter your password', 'error');
       return;
     }
 
     setLoading(true);
 
     try {
-      const response = await authApi.login(email, password);
-      
-      await AsyncStorage.setItem('authToken', response.token);
-      await AsyncStorage.setItem('isLoggedIn', 'true');
-      await AsyncStorage.setItem('userEmail', email);
-      await AsyncStorage.setItem('userId', response.user.id);
-      if (response.user.name) {
-        await AsyncStorage.setItem('userName', response.user.name);
-      }
-      if (rememberMe) {
-        await AsyncStorage.setItem('rememberMe', 'true');
-      }
-
+      const { authApi } = await import('../utils/api');
+      await authApi.sendOtp(email.trim());
       setLoading(false);
+      showAlert('Success', 'OTP sent successfully! Check your console for the code.', 'success');
+      navigation.navigate('OTPVerification', { email: email.trim() });
     } catch (error: any) {
       setLoading(false);
-      const errorMessage = error.message || 'Login failed. Please check your credentials and try again.';
-      showAlert('Login Failed', errorMessage, 'error');
+      const errorMessage = error.message || 'Failed to send OTP. Please try again.';
+      showAlert('Error', errorMessage, 'error');
     }
-    ==================== END WITH AUTH ==================== */
   };
 
-  const handleSkip = async () => {
-    // ==================== WITHOUT AUTH (CURRENT) ====================
-    // Skip directly to home
-    navigation.replace('MainTabs');
-    // ==================== END WITHOUT AUTH ====================
-
-    /* ==================== WITH AUTH (COMMENTED OUT) ====================
-    // Set user as logged in with mock data
-    await AsyncStorage.setItem('authToken', 'mock-token-skip');
-    await AsyncStorage.setItem('isLoggedIn', 'true');
-    await AsyncStorage.setItem('userEmail', 'skip@example.com');
-    await AsyncStorage.setItem('userId', '1');
-    await AsyncStorage.setItem('userName', 'Skip User');
-    // AppNavigator will detect the logged in state and switch to MainNavigator
-    ==================== END WITH AUTH ==================== */
-  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -110,16 +67,13 @@ export const LoginScreen = () => {
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.content}>
-            {/* Back Button and Skip Button */}
+            {/* Back Button */}
             <View style={styles.topButtons}>
               <TouchableOpacity
                 onPress={() => navigation.navigate('Onboarding')}
                 style={styles.backButton}
               >
                 <ArrowLeft size={20} color={theme.colors.primaryDark} />
-              </TouchableOpacity>
-              <TouchableOpacity onPress={handleSkip} style={styles.skipButton}>
-                <AppText style={styles.skipButtonText}>Skip</AppText>
               </TouchableOpacity>
             </View>
 
@@ -287,21 +241,11 @@ const styles = StyleSheet.create({
   },
   topButtons: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 32,
   },
   backButton: {
     // No marginBottom here, handled by parent
-  },
-  skipButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-  },
-  skipButtonText: {
-    fontSize: 14,
-    color: theme.colors.text.secondary,
-    fontWeight: '500',
   },
   header: {
     marginBottom: 32,

@@ -1,26 +1,133 @@
 /**
- * Mock API Client
- * All API calls now use mock data - no backend connection
+ * API Client
+ * Real backend API integration
  */
 
-import { mockApi } from './mockData';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { apiClient } from './apiClient';
+import { authEvents } from './authEvents';
 
 // Auth API
 export const authApi = {
-  register: (email: string, password: string, name: string) =>
-    mockApi.register(email, password, name),
+  /**
+   * Send OTP to email or phone
+   */
+  sendOtp: async (identifier: string) => {
+    return apiClient.post<{ message: string }>('/auth/send-otp', {
+      identifier,
+    });
+  },
 
-  login: (email: string, password: string) =>
-    mockApi.login(email, password),
+  /**
+   * Verify OTP and get auth token
+   */
+  verifyOtp: async (identifier: string, otp: string) => {
+    const response = await apiClient.post<{
+      message: string;
+      verified: boolean;
+      user: {
+        id: string;
+        email: string;
+        username: string;
+        role: string;
+        isActive: boolean;
+      };
+      token: string;
+      isNewUser: boolean;
+    }>('/auth/verify-otp', {
+      identifier,
+      otp,
+    });
 
+    // Store auth data in AsyncStorage
+    if (response.token) {
+      await AsyncStorage.setItem('authToken', response.token);
+      await AsyncStorage.setItem('userId', response.user.id);
+      await AsyncStorage.setItem('userEmail', response.user.email);
+      await AsyncStorage.setItem('userName', response.user.username);
+      await AsyncStorage.setItem('isLoggedIn', 'true');
+      if (response.isNewUser) {
+        await AsyncStorage.setItem('isNewUser', 'true');
+      }
+      
+      // Trigger auth check to navigate to home screen
+      authEvents.emit();
+    }
+
+    return response;
+  },
+
+  /**
+   * Get current authenticated user
+   */
   getMe: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    const response = await apiClient.get<{
+      user: {
+        id: string;
+        email: string;
+        username: string;
+        role: string;
+        isActive: boolean;
+      };
+    }>('/auth/me');
+
     return {
-      id: '1',
-      name: 'Rajesh Kumar',
-      email: 'rajesh.kumar@email.com',
-      avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg',
+      id: response.user.id,
+      name: response.user.username,
+      email: response.user.email,
+      username: response.user.username,
+      avatar: undefined,
     };
+  },
+
+  /**
+   * Logout (invalidate current session)
+   */
+  logout: async () => {
+    try {
+      await apiClient.post('/auth/logout');
+    } catch (error) {
+      // Continue with logout even if API call fails
+      console.error('Logout API error:', error);
+    } finally {
+      // Clear all auth data from AsyncStorage
+      await AsyncStorage.multiRemove([
+        'isLoggedIn',
+        'authToken',
+        'userId',
+        'userEmail',
+        'userName',
+        'userMobile',
+        'isNewUser',
+        'isVerified',
+      ]);
+      
+      // Trigger immediate auth check via event emitter
+      // This ensures AppNavigator checks auth state immediately
+      authEvents.emit();
+    }
+  },
+
+  /**
+   * Logout from all devices
+   */
+  logoutAll: async () => {
+    try {
+      await apiClient.post('/auth/logout-all');
+    } catch (error) {
+      console.error('Logout all API error:', error);
+    } finally {
+      await AsyncStorage.multiRemove([
+        'isLoggedIn',
+        'authToken',
+        'userId',
+        'userEmail',
+        'userName',
+        'userMobile',
+        'isNewUser',
+        'isVerified',
+      ]);
+    }
   },
 };
 
@@ -226,17 +333,29 @@ export const usersApi = {
   },
 
   getCurrentUser: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    const AsyncStorage = (await import('@react-native-async-storage/async-storage')).default;
+    const userId = await AsyncStorage.getItem('userId');
+    const userEmail = await AsyncStorage.getItem('userEmail');
+    const userName = await AsyncStorage.getItem('userName');
+    const authToken = await AsyncStorage.getItem('authToken');
+
+    if (!authToken || !userId) {
+      throw new Error('Not authenticated');
+    }
+
+    const displayName = userName || userEmail?.split('@')[0] || 'User';
+    const username = userName ? `@${userName.replace(/\s+/g, '')}` : `@${userEmail?.split('@')[0] || 'user'}`;
+
     return {
-      id: '1',
-      name: 'Rajesh Kumar',
-      username: '@Carpenter',
-      email: 'rajesh.kumar@email.com',
-      avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg',
-      badge: 'diamond',
-      rating: 4.9,
-      reviews: 234,
-      location: 'Bangalore',
+      id: userId,
+      name: displayName,
+      username: username,
+      email: userEmail || '',
+      avatar: undefined,
+      badge: undefined,
+      rating: 0,
+      reviews: 0,
+      location: undefined,
     };
   },
 

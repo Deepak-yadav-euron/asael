@@ -1,4 +1,24 @@
 import moment from "moment";
+import type { Timestamp } from "../db/types";
+
+/**
+ * Safely convert Kysely Timestamp to Date
+ * Timestamp can be Date | string, this ensures we always get a Date
+ */
+export function toDate(timestamp: Timestamp | Date | string): Date {
+  // Timestamp is ColumnType<Date, Date | string, Date | string>
+  // At runtime it's either Date or string
+  if (timestamp instanceof Date) {
+    return timestamp;
+  }
+  // If it's a string, convert it
+  if (typeof timestamp === "string") {
+    return new Date(timestamp);
+  }
+  // Fallback: convert through unknown to handle Timestamp type
+  const value = timestamp as unknown as Date | string;
+  return value instanceof Date ? value : new Date(value);
+}
 
 export function getDateAsString(): string {
   return moment().format("Do MMMM YYYY");

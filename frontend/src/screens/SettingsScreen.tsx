@@ -94,11 +94,18 @@ export const SettingsScreen = () => {
         text: 'Log Out',
         style: 'destructive',
         onPress: async () => {
-          await AsyncStorage.removeItem('isLoggedIn');
-          navigation.reset({
-            index: 0,
-            routes: [{ name: 'Login' }],
-          });
+          try {
+            const { authApi } = await import('../utils/api');
+            await authApi.logout();
+          } catch (error) {
+            console.error('Logout error:', error);
+            // Continue with logout even if API call fails
+          } finally {
+            // Auth data is cleared by authApi.logout()
+            // AppNavigator will automatically detect the logout within 3 seconds
+            // and switch from MainNavigator to AuthNavigator
+            // No manual navigation needed
+          }
         },
       },
     ]);
@@ -115,10 +122,10 @@ export const SettingsScreen = () => {
           style: 'destructive',
           onPress: async () => {
             await AsyncStorage.clear();
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Login' }],
-            });
+            // All auth data is cleared
+            // AppNavigator will automatically detect the logout within 3 seconds
+            // and switch from MainNavigator to AuthNavigator
+            // No manual navigation needed
           },
         },
       ],
