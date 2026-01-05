@@ -3,13 +3,13 @@ import { CustomError } from "./custom.error";
 export class TooManyRequestsError extends CustomError {
   statusCode = 429;
 
-  constructor() {
-    super("Too Many Requests Error");
+  constructor(message: string = "Too Many Requests Error") {
+    super(message);
 
     Object.setPrototypeOf(this, TooManyRequestsError.prototype);
   }
 
   serializeErrors() {
-    return { message: "Too Many Requests Error" };
+    return { message: this.message };
   }
 }

@@ -113,6 +113,11 @@ backend/uploads/**/*
 backend/dist/
 backend/.tsbuildinfo
 
+# Prisma generated files
+backend/src/generated/
+backend/src/db/types.ts
+backend/src/db/enums.ts
+
 # Coverage
 backend/coverage/
 backend/.nyc_output/

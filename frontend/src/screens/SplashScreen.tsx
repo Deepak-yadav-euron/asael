@@ -44,9 +44,7 @@ export const SplashScreen = () => {
     createBounceAnimation(bounceAnim2, 200).start();
     createBounceAnimation(bounceAnim3, 400).start();
 
-    // ==================== WITHOUT AUTH (CURRENT) ====================
-    // No authentication required - always go to onboarding
-    // Check if user has seen onboarding before
+    // WITH AUTH - Check onboarding status and navigate accordingly
     const checkOnboarding = async () => {
       try {
         const hasSeenOnboarding = await AsyncStorage.getItem('hasSeenOnboarding');
@@ -54,10 +52,10 @@ export const SplashScreen = () => {
         // Wait 2 seconds for splash animation
         setTimeout(() => {
           if (hasSeenOnboarding === 'true') {
-            // Skip directly to home if user has seen onboarding
-            navigation.replace('MainTabs');
+            // User has seen onboarding, go to login
+            navigation.replace('Login');
           } else {
-            // Show onboarding for first-time users
+            // First time user, show onboarding
             navigation.replace('Onboarding');
           }
         }, 2000);
@@ -70,39 +68,6 @@ export const SplashScreen = () => {
     };
 
     checkOnboarding();
-    // ==================== END WITHOUT AUTH ====================
-
-    /* ==================== WITH AUTH (COMMENTED OUT) ====================
-    // Check if user has seen onboarding
-    const checkOnboarding = async () => {
-      try {
-        const hasSeenOnboarding = await AsyncStorage.getItem('hasSeenOnboarding');
-        const isLoggedIn = await AsyncStorage.getItem('isLoggedIn');
-
-        // Wait 2 seconds for splash animation
-        setTimeout(() => {
-          if (hasSeenOnboarding === 'true') {
-            if (isLoggedIn === 'true') {
-              // User is logged in - navigate to Login screen
-              // AppNavigator will detect logged in state and switch to MainNavigator
-              navigation.replace('Login');
-            } else {
-              navigation.replace('Login');
-            }
-          } else {
-            navigation.replace('Onboarding');
-          }
-        }, 2000);
-      } catch (error) {
-        // On error, go to onboarding
-        setTimeout(() => {
-          navigation.replace('Onboarding');
-        }, 2000);
-      }
-    };
-
-    checkOnboarding();
-    ==================== END WITH AUTH ==================== */
   }, []);
 
   const translateY1 = bounceAnim1.interpolate({

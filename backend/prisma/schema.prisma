@@ -64,6 +64,7 @@ model User {
 
   // Relations
   profile      Profile?
+  sessions     Session[]
   talentPosts  TalentPost[]
   sentMessages Message[]           @relation("MessageSender")
   receivedMessages Message[]       @relation("MessageReceiver")
@@ -321,4 +322,50 @@ model Notification {
   @@index([deletedAt])
   @@index([createdAt])
   @@map("notifications")
+}
+
+model Otp {
+  id        String   @id @default(uuid())
+  identifier String  // Email or phone number
+  hashedOtp  String  // Bcrypt hashed OTP
+  expiresAt  DateTime
+  used       Boolean @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@index([expiresAt])
+  @@index([used])
+  @@index([createdAt])
+  @@map("otps")
+}
+
+
+
+
+// ============================================================================
+// SESSION MODEL (Auth Token Storage)
+// ============================================================================
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique // JWT token
+  deviceId  String?  // Optional: device identifier
+  ipAddress String?  // Optional: IP address
+  userAgent String?  // Optional: user agent string
+  expiresAt DateTime
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@index([isActive])
+  @@index([createdAt])
+  @@map("sessions")
 }

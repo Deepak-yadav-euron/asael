@@ -6,6 +6,7 @@ const config = {
   PORT: process.env.PORT ?? "4000",
 
   JWT_SECRET: process.env.JWT_SECRET ?? "your-default-jwt-secret",
+  JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "7d",
 
   SERVER_NAME: `${process.env.SERVER_NAME ?? "api-server-boilerplate"}-${process.env.NODE_ENV ?? "development"}`,
 
@@ -27,6 +28,12 @@ const config = {
   CLOUDWATCH_LOGS_ID: process.env.CLOUDWATCH_LOGS_ID ?? "your-aws-access-key-id",
   CLOUDWATCH_LOGS_SECRET: process.env.CLOUDWATCH_LOGS_SECRET ?? "your-aws-secret-access-key",
   CLOUDWATCH_LOGS_REGION: process.env.CLOUDWATCH_LOGS_REGION ?? "your-aws-region",
+
+  // OTP Configuration
+  OTP_DELIVERY_METHOD: process.env.OTP_DELIVERY_METHOD ?? "console", // console, sms, email
+  OTP_EXPIRY_MINUTES: Number(process.env.OTP_EXPIRY_MINUTES) || 5,
+  OTP_RATE_LIMIT_WINDOW_MS: Number(process.env.OTP_RATE_LIMIT_WINDOW_MS) || 60000, // 1 minute
+  OTP_RATE_LIMIT_MAX_REQUESTS: Number(process.env.OTP_RATE_LIMIT_MAX_REQUESTS) || 3,
 
 };
 
