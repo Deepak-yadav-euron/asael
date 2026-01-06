@@ -1,11 +1,16 @@
 import { Request } from "express";
 import developmentLogger from "./development";
 
+// Extended request type with user property (set by auth middleware)
+interface AuthRequest extends Request {
+  user?: { id: string; email?: string; role?: string };
+}
+
 export const getLogDataFromReqObject = (req: Request): string => {
   try {
     if (!req) return "(request object data Not Found)";
     const ip = req.headers?.["x-forwarded-for"] || req.ip || req.socket["remoteAddress"];
-    const userId = req.user?.id;
+    const userId = (req as AuthRequest).user?.id;
     const path = req.path;
 
     // Safely access params and query to avoid Express 5 getter issues

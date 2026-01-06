@@ -26,7 +26,7 @@ import { Platform } from 'react-native';
 // ⚠️ IMPORTANT: Update this with your computer's local network IP address
 // Current IP detected: 192.168.1.36
 // If your IP changes, update this value
-const DEVICE_IP = '192.168.1.36';
+const DEVICE_IP = '10.154.49.158';
 
 const getApiBaseUrl = () => {
   if (__DEV__) {

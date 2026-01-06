@@ -132,6 +132,7 @@ export type TalentPost = {
     title: string;
     description: string;
     price: string | null;
+    location: string | null;
     isActive: Generated<boolean>;
     views: Generated<number>;
     createdAt: Generated<Timestamp>;

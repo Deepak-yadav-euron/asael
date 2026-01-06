@@ -14,6 +14,7 @@ import {
   Platform,
   ActivityIndicator,
   TextInput,
+  PermissionsAndroid,
 } from 'react-native';
 import {
   launchImageLibrary,
@@ -85,6 +86,75 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
 
   const imagesCount = mediaFiles.filter((f) => f.type === 'image').length;
   const videosCount = mediaFiles.filter((f) => f.type === 'video').length;
+
+  // Request permissions for Android
+  const requestMediaPermission = async (): Promise<boolean> => {
+    if (Platform.OS !== 'android') {
+      return true;
+    }
+
+    try {
+      // Android 13+ (API 33) requires different permissions
+      const androidVersion = Platform.Version;
+      
+      if (androidVersion >= 33) {
+        // Android 13+ uses READ_MEDIA_IMAGES and READ_MEDIA_VIDEO
+        const imagePermission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES,
+          {
+            title: 'Photo Library Permission',
+            message: 'This app needs access to your photos to upload images.',
+            buttonNeutral: 'Ask Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          }
+        );
+        
+        const videoPermission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_MEDIA_VIDEO,
+          {
+            title: 'Video Library Permission',
+            message: 'This app needs access to your videos to upload videos.',
+            buttonNeutral: 'Ask Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          }
+        );
+
+        if (imagePermission === PermissionsAndroid.RESULTS.GRANTED || 
+            videoPermission === PermissionsAndroid.RESULTS.GRANTED) {
+          return true;
+        }
+      } else {
+        // Android 12 and below uses READ_EXTERNAL_STORAGE
+        const permission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE,
+          {
+            title: 'Storage Permission',
+            message: 'This app needs access to your storage to select photos and videos.',
+            buttonNeutral: 'Ask Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          }
+        );
+
+        if (permission === PermissionsAndroid.RESULTS.GRANTED) {
+          return true;
+        }
+      }
+
+      // Permission denied
+      Alert.alert(
+        'Permission Required',
+        'Please grant storage permission in Settings to select photos and videos.',
+        [{ text: 'OK' }]
+      );
+      return false;
+    } catch (error) {
+      console.error('Permission request error:', error);
+      return false;
+    }
+  };
 
   // Notify parent of changes
   useEffect(() => {
@@ -171,6 +241,12 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
       return;
     }
 
+    // Request permission first
+    const hasPermission = await requestMediaPermission();
+    if (!hasPermission) {
+      return;
+    }
+
     const options: ImageLibraryOptions = {
       mediaType: 'photo',
       quality: 1,
@@ -237,6 +313,12 @@ export const MediaPicker: React.FC<MediaPickerProps> = ({
   const handlePickVideos = async () => {
     if (videosCount >= maxVideos) {
       Alert.alert('Limit Reached', `You can only upload up to ${maxVideos} videos.`);
+      return;
+    }
+
+    // Request permission first
+    const hasPermission = await requestMediaPermission();
+    if (!hasPermission) {
       return;
     }
 

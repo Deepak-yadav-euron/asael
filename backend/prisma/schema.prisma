@@ -145,6 +145,7 @@ model TalentPost {
   title       String
   description String   @db.Text
   price       Decimal? @db.Decimal(10, 2)
+  location    String?  // Location tag for the post
   isActive    Boolean  @default(true)
   views       Int      @default(0)
   createdAt   DateTime @default(now())

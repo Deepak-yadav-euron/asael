@@ -5,6 +5,21 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+const AUTH_TOKEN_KEY = 'authToken';
+
+// Auth token functions (exported separately for apiClient)
+export async function setAuthToken(token: string): Promise<void> {
+  await AsyncStorage.setItem(AUTH_TOKEN_KEY, token);
+}
+
+export async function getAuthToken(): Promise<string | null> {
+  return await AsyncStorage.getItem(AUTH_TOKEN_KEY);
+}
+
+export async function removeAuthToken(): Promise<void> {
+  await AsyncStorage.removeItem(AUTH_TOKEN_KEY);
+}
+
 export const storage = {
   // Auth
   async setIsLoggedIn(value: boolean): Promise<void> {
@@ -26,6 +41,14 @@ export const storage = {
   },
 
   // User data
+  async setUserId(id: string): Promise<void> {
+    await AsyncStorage.setItem('userId', id);
+  },
+
+  async getUserId(): Promise<string | null> {
+    return await AsyncStorage.getItem('userId');
+  },
+
   async setUserEmail(email: string): Promise<void> {
     await AsyncStorage.setItem('userEmail', email);
   },

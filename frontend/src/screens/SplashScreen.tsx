@@ -44,9 +44,18 @@ export const SplashScreen = () => {
     createBounceAnimation(bounceAnim2, 200).start();
     createBounceAnimation(bounceAnim3, 400).start();
 
-    // WITH AUTH - Check onboarding status and navigate accordingly
-    const checkOnboarding = async () => {
+    // WITH AUTH - Check if user is already logged in, then check onboarding status
+    const checkAuthAndOnboarding = async () => {
       try {
+        // First check if user is already logged in
+        const authToken = await AsyncStorage.getItem('authToken');
+        
+        if (authToken) {
+          // User is already logged in, don't navigate (AppNavigator handles this)
+          console.log('[SplashScreen] User already logged in, skipping navigation');
+          return;
+        }
+
         const hasSeenOnboarding = await AsyncStorage.getItem('hasSeenOnboarding');
 
         // Wait 2 seconds for splash animation
@@ -60,14 +69,14 @@ export const SplashScreen = () => {
           }
         }, 2000);
       } catch (error) {
-        // On error, go to onboarding
+        // On error, go to login (safer default)
         setTimeout(() => {
-          navigation.replace('Onboarding');
+          navigation.replace('Login');
         }, 2000);
       }
     };
 
-    checkOnboarding();
+    checkAuthAndOnboarding();
   }, []);
 
   const translateY1 = bounceAnim1.interpolate({

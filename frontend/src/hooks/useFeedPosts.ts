@@ -15,20 +15,30 @@ export interface FeedFilters {
 
 export interface FeedPost {
   id: string;
+  title: string;
+  description: string;
   media: Array<{
     id: string;
     uri: string;
     type: 'image' | 'video';
     thumbnail?: string;
   }>;
+  userId: string;
   userName: string;
   userAvatarUrl?: string;
   location: string;
   city?: string;
   category: string;
-  badge: 'diamond' | 'gold' | 'silver' | 'bronze';
+  badge: 'diamond' | 'gold' | 'silver' | 'bronze' | null;
+  followerCount: number;
+  averageRating: number;
+  isFollowing: boolean;
   postedAt: string;
   distance?: number;
+  stats: {
+    ratingsCount: number;
+    averageRating: number;
+  };
 }
 
 interface FeedResponse {
@@ -42,37 +52,59 @@ import { postsApi } from '../utils/api';
 const fetchPosts = async (filters: FeedFilters): Promise<FeedResponse> => {
   try {
     const response = await postsApi.getPosts({
-      category: filters.category,
-      sort: filters.sort,
+      categoryId: filters.category,
+      search: filters.location,
       cursor: filters.cursor,
       limit: filters.limit,
-      latitude: filters.location ? undefined : undefined, // Add location if needed
-      longitude: filters.location ? undefined : undefined,
     });
 
     // Transform API response to FeedPost format
-    const posts: FeedPost[] = response.posts.map((post: any) => ({
+    // Backend returns: { data: TalentPost[], pagination: { cursor, hasMore } }
+    
+    // Helper to fix local file paths - replace with placeholder for broken paths
+    const fixMediaUrl = (url: string, mediaId: string): string => {
+      if (!url) return `https://picsum.photos/seed/${mediaId}/800/600`;
+      // Local file paths won't work - use placeholder
+      if (url.startsWith('file://') || url.startsWith('/data/')) {
+        return `https://picsum.photos/seed/${mediaId}/800/600`;
+      }
+      return url;
+    };
+
+    const posts: FeedPost[] = response.data.map((post: any) => ({
       id: post.id,
-      media: post.media.map((m: any) => ({
+      title: post.title || '',
+      description: post.description || '',
+      media: (post.media || []).map((m: any) => ({
         id: m.id,
-        uri: m.url,
-        type: m.type,
-        thumbnail: m.thumbnailUrl,
+        uri: fixMediaUrl(m.url, m.id),
+        type: m.type === 'IMAGE' ? 'image' : 'video',
+        thumbnail: fixMediaUrl(m.thumbnailUrl, m.id),
       })),
-      userName: post.userName,
-      userAvatarUrl: post.userAvatarUrl,
-      location: post.location,
-      city: post.city,
-      category: post.category,
-      badge: post.badge,
-      postedAt: post.postedAt,
-      distance: post.distance,
+      userId: post.user?.id || '',
+      userName: post.user?.profile?.firstName 
+        ? `${post.user.profile.firstName} ${post.user.profile.lastName || ''}`.trim()
+        : post.user?.username || 'Unknown',
+      userAvatarUrl: post.user?.profile?.avatarUrl,
+      location: post.location || post.user?.profile?.location || '',
+      city: post.location || post.user?.profile?.location || '',
+      category: post.category?.name || '',
+      badge: post.user?.badge || null,
+      followerCount: post.user?.followerCount || 0,
+      averageRating: post.user?.averageRating || 0,
+      isFollowing: post.user?.isFollowing || false,
+      postedAt: post.createdAt,
+      distance: undefined,
+      stats: {
+        ratingsCount: post.stats?.ratingsCount || 0,
+        averageRating: post.stats?.averageRating || 0,
+      },
     }));
 
     return {
       posts,
-      nextCursor: response.nextCursor,
-      hasMore: response.hasMore,
+      nextCursor: response.nextCursor || undefined,
+      hasMore: response.hasMore || false,
     };
   } catch (error: any) {
     const errorMsg = error?.message || '';
@@ -118,6 +150,7 @@ export const useFeedPosts = (filters: FeedFilters) => {
   const lastFetchTimeRef = useRef<number>(0);
   const consecutiveFailuresRef = useRef<number>(0);
   const lastErrorTimeRef = useRef<number>(0);
+  const postsLengthRef = useRef<number>(0);
 
   // Memoize filter values to prevent unnecessary re-renders
   const filterCategory = filters.category;
@@ -137,15 +170,22 @@ export const useFeedPosts = (filters: FeedFilters) => {
   );
 
   const loadPosts = useCallback(
-    async (reset = false) => {
+    async (reset = false, forceRefresh = false) => {
       // Prevent multiple simultaneous loads using refs
       if (isLoadingRef.current && reset) {
         return;
       }
 
-      // Throttle: Don't fetch if last fetch was less than 2 seconds ago
       const now = Date.now();
-      if (now - lastFetchTimeRef.current < 2000 && reset) {
+      
+      // Clear cache if force refreshing (e.g., after rating/follow actions)
+      if (forceRefresh) {
+        cacheRef.current.clear();
+      }
+
+      // Throttle: Don't fetch if last fetch was less than 2 seconds ago
+      // Skip throttle for force refresh
+      if (!forceRefresh && now - lastFetchTimeRef.current < 2000 && reset) {
         return;
       }
 
@@ -202,8 +242,8 @@ export const useFeedPosts = (filters: FeedFilters) => {
           cursor: currentCursor || null,
         });
 
-        // Check cache first (only for reset, not for load more)
-        if (reset && cacheRef.current.has(cacheKey)) {
+        // Check cache first (only for reset, not for load more, and not for force refresh)
+        if (reset && !forceRefresh && cacheRef.current.has(cacheKey)) {
           const cached = cacheRef.current.get(cacheKey)!;
           setPosts(cached.posts);
           setCursor(cached.nextCursor);
@@ -260,7 +300,7 @@ export const useFeedPosts = (filters: FeedFilters) => {
           errorMessage.includes('Network request failed')
         ) {
           // Only set error on first failure or if we have no posts
-          if (posts.length === 0 || consecutiveFailuresRef.current === 1) {
+          if (postsLengthRef.current === 0 || consecutiveFailuresRef.current === 1) {
             setError(new Error('Network error. Please check your connection.'));
           }
           // Don't retry immediately on network errors - the backoff will handle it
@@ -277,8 +317,12 @@ export const useFeedPosts = (filters: FeedFilters) => {
         }
       }
     },
-    [filterCategory, filterLocation, filterSort, filterLimit, cursor, posts.length]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [filterCategory, filterLocation, filterSort, filterLimit, cursor]
   );
+
+  // Update posts length ref (used for error handling without causing dependency loop)
+  postsLengthRef.current = posts.length;
 
   const loadMore = useCallback(() => {
     if (!loadingMore && hasMore && !loading && !isLoadingMoreRef.current) {
@@ -287,7 +331,8 @@ export const useFeedPosts = (filters: FeedFilters) => {
   }, [loadingMore, hasMore, loading, loadPosts]);
 
   const refresh = useCallback(() => {
-    loadPosts(true);
+    // Force refresh clears cache and bypasses throttle to get fresh data
+    loadPosts(true, true);
   }, [loadPosts]);
 
   // Only fetch when filter values actually change (not when cursor changes)

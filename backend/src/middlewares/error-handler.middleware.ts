@@ -1,12 +1,13 @@
 
 import { NextFunction, Request } from "express";
-import { customAlphabet } from "nanoid";
+import { v4 as uuidv4 } from "uuid";
 import config from "../config";
 import { CustomError, SerializedErrorOutput } from "../errors/custom.error";
 import { ResponseType } from "../types/response.type";
 import logger from "../utils/logger";
 
-const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789", 18);
+// Generate short error ID using uuid
+const generateErrorId = (): string => uuidv4().slice(0, 18);
 
 /**
  * Global error handler middleware
@@ -18,7 +19,7 @@ export const globalHandler = (err: any, req: Request, res: ResponseType, _next: 
   // Handle CustomError instances (all custom application errors)
   if (err instanceof CustomError) {
     const error = err.serializeErrors() as SerializedErrorOutput;
-    const errorId = nanoid();
+    const errorId = generateErrorId();
     const message = `route: ${req.path}, errorMsg: ${error?.message || err.message}, rayId: ${errorId}`;
     logger.error(message);
 
@@ -35,7 +36,7 @@ export const globalHandler = (err: any, req: Request, res: ResponseType, _next: 
   // Handle generic Error instances (unexpected errors)
   if (err instanceof Error) {
     const statusCode = 500;
-    const errorId = nanoid();
+    const errorId = generateErrorId();
     const errorMessage = err.message;
     const message = `route: ${req.path}, errorMsg: ${errorMessage}, rayId: ${errorId}`;
     logger.error(message);
@@ -73,7 +74,7 @@ export const globalHandler = (err: any, req: Request, res: ResponseType, _next: 
   }
 
   // Fallback for undefined/null errors
-  const errorId = nanoid();
+  const errorId = generateErrorId();
   return res.status(500).json({
     statusCode: 500,
     message: `route: ${req.path}, errorMsg: INTERNAL SERVER ERROR, rayId: ${errorId}`,

@@ -3,7 +3,7 @@
  * Modern form for creating talent posts with enhanced media uploader
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -15,27 +15,14 @@ import {
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ArrowLeft, X, Camera, Image as ImageIcon, MapPin, CheckCircle } from 'lucide-react-native';
+import { X, MapPin, CheckCircle } from 'lucide-react-native';
 import { AppText } from '../components/AppText';
 import { AppButton } from '../components/AppButton';
 import { MediaPicker, MediaFile } from '../components/MediaPicker';
 import { useTheme } from '../context/ThemeContext';
 import { theme } from '../theme/theme';
 import { useMediaUpload } from '../hooks/useMediaUpload';
-import { postsApi } from '../utils/api';
-
-const categories = [
-  'Carpentry & Woodwork',
-  'Electrical Services',
-  'Plumbing',
-  'Painting & Decoration',
-  'Interior Design',
-  'Gardening & Landscaping',
-  'Culinary Arts',
-  'Art & Craft',
-  'Photography',
-  'Other',
-];
+import { postsApi, categoriesApi, Category } from '../utils/api';
 
 const availabilityTypes = [
   { value: 'full-time', label: 'Full-time', description: 'Available for long-term projects' },
@@ -46,11 +33,15 @@ const availabilityTypes = [
 export const TalentShowcaseScreen = () => {
   const navigation = useNavigation<any>();
   const { isDark } = useTheme();
+  const [title, setTitle] = useState('');
   const [category, setCategory] = useState('');
-  const [availability, setAvailability] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [categories, setCategories] = useState<Category[]>([]);
   const [availabilityType, setAvailabilityType] = useState('part-time');
   const [isAvailable, setIsAvailable] = useState(true);
   const [description, setDescription] = useState('');
+  const [price, setPrice] = useState('');
+  const [location, setLocation] = useState('');
   const [mediaFiles, setMediaFiles] = useState<MediaFile[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -62,13 +53,49 @@ export const TalentShowcaseScreen = () => {
   const textSecondaryColor = isDark ? '#8E8E93' : theme.colors.text.secondary;
   const borderColor = isDark ? '#38383A' : '#D1D5DB';
 
+  // Fetch categories from backend
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const cats = await categoriesApi.getCategories();
+        setCategories(cats);
+      } catch (error) {
+        console.error('Failed to fetch categories:', error);
+        // Fallback categories
+        setCategories([
+          { id: '1', name: 'Carpentry & Woodwork', slug: 'carpentry-woodwork' },
+          { id: '2', name: 'Electrical Services', slug: 'electrical-services' },
+          { id: '3', name: 'Plumbing', slug: 'plumbing' },
+          { id: '4', name: 'Painting & Decoration', slug: 'painting-decoration' },
+          { id: '5', name: 'Interior Design', slug: 'interior-design' },
+          { id: '6', name: 'Gardening & Landscaping', slug: 'gardening-landscaping' },
+          { id: '7', name: 'Culinary Arts', slug: 'culinary-arts' },
+          { id: '8', name: 'Art & Craft', slug: 'art-craft' },
+          { id: '9', name: 'Photography', slug: 'photography' },
+          { id: '10', name: 'Other', slug: 'other' },
+        ]);
+      }
+    };
+    fetchCategories();
+  }, []);
+
   const handleMediaChange = (files: MediaFile[]) => {
     setMediaFiles(files);
   };
 
+  const handleCategorySelect = (cat: Category) => {
+    setCategory(cat.name);
+    setCategoryId(cat.id);
+  };
+
   const handlePost = async () => {
     // Validation
-    if (!category) {
+    if (!title.trim()) {
+      Alert.alert('Error', 'Please enter a title');
+      return;
+    }
+
+    if (!categoryId) {
       Alert.alert('Error', 'Please select a category');
       return;
     }
@@ -86,29 +113,36 @@ export const TalentShowcaseScreen = () => {
     setLoading(true);
 
     try {
-      // Upload media files
+      // Upload media files (for now, using local URIs)
       const uploadedFiles = await uploadMedia(mediaFiles);
 
-      // Prepare media metadata for API
-      const mediaMetadata = uploadedFiles.map((file) => ({
-        fileId: file.id,
-        url: file.uri,
-        thumbUrl: file.thumbnailUri || file.uri,
-        type: file.type,
-        isCover: file.isCover || false,
-      }));
+      // Prepare media data for API
+      // Use cdnUrl if available (from actual upload), otherwise use placeholder for development
+      const mediaData = uploadedFiles.map((file, index) => {
+        // For development: Use a placeholder image since we don't have real CDN
+        // In production: Use file.cdnUrl from actual upload
+        const placeholderUrl = `https://picsum.photos/seed/${file.id}/800/600`;
+        const mediaUrl = file.cdnUrl || placeholderUrl;
+        const thumbnailUrl = file.cdnUrl || placeholderUrl;
+        
+        return {
+          url: mediaUrl,
+          type: file.type === 'image' ? 'IMAGE' : 'VIDEO',
+          mimeType: file.mimeType || (file.type === 'image' ? 'image/jpeg' : 'video/mp4'),
+          size: file.fileSize || 0,
+          thumbnailUrl: thumbnailUrl,
+          sortOrder: index,
+        };
+      });
 
       // Create post via API
       await postsApi.createPost({
-        category,
-        availability: availabilityType,
-        description,
-        media: mediaMetadata.map((m) => ({
-          id: m.fileId,
-          url: m.url,
-          thumbnailUrl: m.thumbUrl,
-          type: m.type,
-        })),
+        title: title.trim(),
+        description: description.trim(),
+        categoryId: categoryId,
+        price: price.trim() || undefined,
+        location: location.trim() || undefined,
+        media: mediaData,
       });
 
       Alert.alert('Success', 'Your talent post has been created!', [
@@ -116,19 +150,23 @@ export const TalentShowcaseScreen = () => {
           text: 'OK',
           onPress: () => {
             // Reset form
+            setTitle('');
             setCategory('');
-            setAvailability('');
+            setCategoryId('');
             setDescription('');
+            setPrice('');
+            setLocation('');
             setMediaFiles([]);
             // Navigate to home to see the new post
-            navigation.navigate('Home');
+            navigation.navigate('MainTabs');
           },
         },
       ]);
     } catch (error) {
+      console.error('Post creation error:', error);
       Alert.alert(
-        'Upload Error',
-        error instanceof Error ? error.message : 'Failed to upload media. Please try again.',
+        'Error',
+        error instanceof Error ? error.message : 'Failed to create post. Please try again.',
         [{ text: 'OK' }]
       );
     } finally {
@@ -136,7 +174,7 @@ export const TalentShowcaseScreen = () => {
     }
   };
 
-  const canPost = category && description.trim() && mediaFiles.length > 0;
+  const canPost = title.trim() && categoryId && description.trim() && mediaFiles.length > 0;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -164,9 +202,6 @@ export const TalentShowcaseScreen = () => {
       {isUploading && (
         <View style={styles.uploadOverlay}>
           <View style={[styles.uploadModal, { backgroundColor: panelColor }]}>
-            <View style={styles.uploadIconContainer}>
-              <Camera size={48} color={theme.colors.primary} />
-            </View>
             <AppText style={[styles.uploadTitle, { color: textColor }]}>Uploading Post</AppText>
             <AppText style={[styles.uploadSubtitle, { color: textSecondaryColor }]}>
               Please wait while we upload your content...
@@ -186,58 +221,39 @@ export const TalentShowcaseScreen = () => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Media Upload Section */}
+        {/* Title Input */}
         <View style={[styles.section, { backgroundColor: panelColor }]}>
-          <AppText style={[styles.sectionTitle, { color: textColor }]}>Media</AppText>
-          
-          {mediaFiles.length === 0 ? (
-            <View style={[styles.uploadEmpty, { borderColor }]}>
-              <View style={styles.uploadIconCircle}>
-                <Camera size={32} color={theme.colors.primaryDark} />
+          <AppText style={[styles.sectionTitle, { color: textColor }]}>Title *</AppText>
+          <View style={[styles.inputContainer, { backgroundColor: bgColor, borderColor }]}>
+            <TextInput
+              placeholder="Give your post a catchy title..."
+              placeholderTextColor={textSecondaryColor}
+              value={title}
+              onChangeText={setTitle}
+              style={[styles.input, { color: textColor }]}
+              maxLength={100}
+            />
               </View>
-              <AppText style={[styles.uploadEmptyTitle, { color: textColor }]}>
-                Add Photos or Videos
-              </AppText>
-              <AppText style={[styles.uploadEmptySubtitle, { color: textSecondaryColor }]}>
-                Showcase your best work to attract clients
-              </AppText>
-              <View style={styles.uploadButtons}>
-                <AppButton
-                  title="Take Photo"
-                  variant="primary"
-                  onPress={() => {}}
-                  style={styles.uploadButton}
-                />
-                <TouchableOpacity style={[styles.galleryButton, { borderColor }]}>
-                  <ImageIcon size={18} color={textColor} />
-                  <AppText style={[styles.galleryButtonText, { color: textColor }]}>
-                    Choose from Gallery
-                  </AppText>
-                </TouchableOpacity>
               </View>
-              <AppText style={[styles.uploadHint, { color: textSecondaryColor }]}>
-                Images: Max 10MB | Videos: Max 500MB, 10 min
+
+        {/* Media Upload Section - Always visible */}
+        <View style={[styles.section, { backgroundColor: panelColor }]}>
+          <AppText style={[styles.sectionTitle, { color: textColor }]}>Media *</AppText>
+          <AppText style={[styles.sectionSubtitle, { color: textSecondaryColor }]}>
+            Add photos or videos to showcase your work
               </AppText>
-            </View>
-          ) : (
-            <View>
               <MediaPicker
                 maxImages={10}
                 maxVideos={5}
                 onMediaChange={handleMediaChange}
                 disabled={loading || isUploading}
               />
-              <TouchableOpacity style={[styles.addMoreButton, { borderColor }]}>
-                <AppText style={[styles.addMoreText, { color: textColor }]}>Add More Media</AppText>
-              </TouchableOpacity>
-            </View>
-          )}
         </View>
 
-        {/* Caption Input */}
+        {/* Description Input */}
         <View style={[styles.section, { backgroundColor: panelColor }]}>
           <View style={styles.sectionHeader}>
-            <AppText style={[styles.sectionTitle, { color: textColor }]}>Caption</AppText>
+            <AppText style={[styles.sectionTitle, { color: textColor }]}>Description *</AppText>
             <AppText style={[styles.charCount, { color: textSecondaryColor }]}>
               {description.length}/500
             </AppText>
@@ -258,35 +274,49 @@ export const TalentShowcaseScreen = () => {
 
         {/* Category Selector */}
         <View style={[styles.section, { backgroundColor: panelColor }]}>
-          <AppText style={[styles.sectionTitle, { color: textColor }]}>Category</AppText>
+          <AppText style={[styles.sectionTitle, { color: textColor }]}>Category *</AppText>
           <View style={styles.chipContainer}>
             {categories.map((cat) => (
               <TouchableOpacity
-                key={cat}
-                onPress={() => setCategory(cat)}
+                key={cat.id}
+                onPress={() => handleCategorySelect(cat)}
                 style={[
                   styles.chip,
                   { borderColor },
-                  category === cat && {
+                  categoryId === cat.id && {
                     backgroundColor: theme.colors.primary,
                     borderColor: theme.colors.primary,
                   },
                 ]}
                 activeOpacity={0.7}
               >
-                {category === cat && (
+                {categoryId === cat.id && (
                   <CheckCircle size={14} color="#FFFFFF" style={styles.chipCheck} />
                 )}
                 <AppText
                   style={[
                     styles.chipText,
-                    { color: category === cat ? '#FFFFFF' : textColor },
+                    { color: categoryId === cat.id ? '#FFFFFF' : textColor },
                   ]}
                 >
-                  {cat}
+                  {cat.name}
                 </AppText>
               </TouchableOpacity>
             ))}
+          </View>
+        </View>
+
+        {/* Price Input (Optional) */}
+        <View style={[styles.section, { backgroundColor: panelColor }]}>
+          <AppText style={[styles.sectionTitle, { color: textColor }]}>Price (Optional)</AppText>
+          <View style={[styles.inputContainer, { backgroundColor: bgColor, borderColor }]}>
+            <TextInput
+              placeholder="e.g. ₹5,000 - ₹10,000"
+              placeholderTextColor={textSecondaryColor}
+              value={price}
+              onChangeText={setPrice}
+              style={[styles.input, { color: textColor }]}
+            />
           </View>
         </View>
 
@@ -360,13 +390,20 @@ export const TalentShowcaseScreen = () => {
 
         {/* Location Section */}
         <View style={[styles.section, { backgroundColor: panelColor }]}>
-          <AppText style={[styles.sectionTitle, { color: textColor }]}>Location</AppText>
-          <TouchableOpacity style={[styles.locationButton, { backgroundColor: bgColor, borderColor }]}>
-            <MapPin size={18} color={textColor} />
-            <AppText style={[styles.locationText, { color: textColor }]}>
-              Add location tag (optional)
-            </AppText>
-          </TouchableOpacity>
+          <AppText style={[styles.sectionTitle, { color: textColor }]}>Location (Optional)</AppText>
+          <View style={[styles.locationInputContainer, { backgroundColor: bgColor, borderColor }]}>
+            <MapPin size={18} color={textColor} style={styles.locationIcon} />
+            <TextInput
+              style={[styles.locationInput, { color: textColor }]}
+              placeholder="e.g., Koramangala, Bangalore"
+              placeholderTextColor={textSecondaryColor}
+              value={location}
+              onChangeText={setLocation}
+            />
+          </View>
+          <AppText style={[styles.helperText, { color: textSecondaryColor }]}>
+            Adding location helps customers find you nearby
+          </AppText>
         </View>
 
         {/* Post Button */}
@@ -427,15 +464,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     ...theme.shadows.lg,
   },
-  uploadIconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: theme.colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-  },
   uploadTitle: {
     fontSize: 18,
     fontWeight: '700',
@@ -488,70 +516,16 @@ const styles = StyleSheet.create({
   },
   sectionSubtitle: {
     fontSize: 12,
+    marginBottom: 12,
   },
-  uploadEmpty: {
-    borderWidth: 2,
-    borderStyle: 'dashed',
-    borderRadius: 12,
-    padding: 32,
-    alignItems: 'center',
-  },
-  uploadIconCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: theme.colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-    ...theme.shadows.sm,
-  },
-  uploadEmptyTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    marginBottom: 8,
-  },
-  uploadEmptySubtitle: {
-    fontSize: 14,
-    textAlign: 'center',
-    marginBottom: 24,
-  },
-  uploadButtons: {
-    width: '100%',
-    gap: 12,
-    marginBottom: 16,
-  },
-  uploadButton: {
-    width: '100%',
-  },
-  galleryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    height: 48,
+  inputContainer: {
     borderRadius: 8,
     borderWidth: 1,
-    gap: 8,
+    paddingHorizontal: 12,
   },
-  galleryButtonText: {
+  input: {
     fontSize: 14,
-    fontWeight: '600',
-  },
-  uploadHint: {
-    fontSize: 12,
-    textAlign: 'center',
-  },
-  addMoreButton: {
-    marginTop: 12,
     paddingVertical: 12,
-    borderRadius: 8,
-    borderWidth: 1,
-    alignItems: 'center',
-  },
-  addMoreText: {
-    fontSize: 14,
-    fontWeight: '600',
   },
   captionInput: {
     minHeight: 120,
@@ -648,17 +622,25 @@ const styles = StyleSheet.create({
   availabilityDescription: {
     fontSize: 12,
   },
-  locationButton: {
+  locationInputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    gap: 8,
     marginTop: 8,
   },
-  locationText: {
+  locationIcon: {
+    marginRight: 8,
+  },
+  locationInput: {
+    flex: 1,
     fontSize: 14,
+    padding: 0,
+  },
+  helperText: {
+    fontSize: 12,
+    marginTop: 6,
   },
   postButton: {
     marginTop: 8,

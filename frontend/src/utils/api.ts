@@ -6,6 +6,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiClient } from './apiClient';
 import { authEvents } from './authEvents';
+import { mockApi } from './mockData';
 
 // Auth API
 export const authApi = {
@@ -131,11 +132,33 @@ export const authApi = {
   },
 };
 
-// Posts API
+// Posts API - Real backend integration
 export const postsApi = {
-  getPosts: (params?: any) => mockApi.getPosts(params),
+  getPosts: async (params?: { categoryId?: string; search?: string; cursor?: string; limit?: number }) => {
+    const queryParams = new URLSearchParams();
+    if (params?.categoryId) queryParams.append('categoryId', params.categoryId);
+    if (params?.search) queryParams.append('search', params.search);
+    if (params?.cursor) queryParams.append('cursor', params.cursor);
+    if (params?.limit) queryParams.append('limit', params.limit.toString());
+    
+    const query = queryParams.toString();
+    const response = await apiClient.get<{ posts: any[]; nextCursor: string | null; hasMore: boolean }>(
+      `/posts${query ? `?${query}` : ''}`
+    );
+    
+    return {
+      data: response.posts,
+      nextCursor: response.nextCursor,
+      hasMore: response.hasMore,
+    };
+  },
 
   getPost: async (id: string) => {
+    return apiClient.get<any>(`/posts/${id}`);
+  },
+
+  // Keep mock for now - will be removed when backend is connected
+  getPostMock: async (id: string) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
     return {
       id,
@@ -160,18 +183,15 @@ export const postsApi = {
   },
 
   createPost: async (data: any) => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    return { id: 'new-post', ...data };
+    return apiClient.post<any>('/posts', data);
   },
 
   updatePost: async (id: string, data: any) => {
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return { id, ...data };
+    return apiClient.put<any>(`/posts/${id}`, data);
   },
 
   deletePost: async (id: string) => {
-    await new Promise((resolve) => setTimeout(resolve, 300));
-    return { success: true };
+    return apiClient.delete<any>(`/posts/${id}`);
   },
 };
 
@@ -307,9 +327,11 @@ export const uploadApi = {
   requestPresignedUrls: async (files: Array<{ fileName: string; fileSize: number; mimeType: string }>) => {
     await new Promise((resolve) => setTimeout(resolve, 300));
     return {
-      presignedUrls: files.map((_, index) => ({
-        url: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png',
-        key: `file-${index + 1}`,
+      presignedUrls: files.map((file, index) => ({
+        fileId: `file-${index + 1}`,
+        uploadUrl: `https://storage.example.com/upload/${file.fileName}`,
+        method: 'PUT',
+        headers: { 'Content-Type': file.mimeType },
       })),
     };
   },
@@ -363,6 +385,31 @@ export const usersApi = {
     await new Promise((resolve) => setTimeout(resolve, 500));
     return { id: '1', ...data };
   },
+
+  // Follow methods - calling real backend
+  toggleFollow: async (userId: string) => {
+    return apiClient.post<{ isFollowing: boolean }>(`/users/${userId}/follow/toggle`);
+  },
+
+  followUser: async (userId: string) => {
+    return apiClient.post<{ isFollowing: boolean }>(`/users/${userId}/follow`);
+  },
+
+  unfollowUser: async (userId: string) => {
+    return apiClient.delete<{ isFollowing: boolean }>(`/users/${userId}/follow`);
+  },
+
+  checkFollowStatus: async (userId: string) => {
+    return apiClient.get<{ isFollowing: boolean }>(`/users/${userId}/follow/status`);
+  },
+
+  getFollowStats: async (userId: string) => {
+    return apiClient.get<{ followers: number; following: number }>(`/users/${userId}/follow/stats`);
+  },
+
+  getUserBadge: async (userId: string) => {
+    return apiClient.get<{ badge: string | null; ratingStats: { count: number; average: number } }>(`/users/${userId}/badge`);
+  },
 };
 
 // Notifications API
@@ -388,5 +435,163 @@ export const notificationsApi = {
   getUnreadCount: async () => {
     await new Promise((resolve) => setTimeout(resolve, 200));
     return { count: 2 };
+  },
+};
+
+// ============================================================
+// YOUR FEATURE APIs - Real backend integrations
+// ============================================================
+
+// Helper to build query string from params
+const buildQueryString = (params?: Record<string, any>): string => {
+  if (!params) return '';
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value !== undefined && value !== null) {
+      searchParams.append(key, String(value));
+    }
+  });
+  const queryString = searchParams.toString();
+  return queryString ? `?${queryString}` : '';
+};
+
+// Categories API (Real backend)
+export const categoriesApi = {
+  getCategories: async () => {
+    return apiClient.get<any[]>('/categories');
+  },
+
+  getCategoryById: async (id: string) => {
+    return apiClient.get<any>(`/categories/${id}`);
+  },
+
+  getCategoryBySlug: async (slug: string) => {
+    return apiClient.get<any>(`/categories/slug/${slug}`);
+  },
+};
+
+// Talent Posts API (Real backend)
+export const talentPostsApi = {
+  getPosts: async (params?: {
+    categoryId?: string;
+    userId?: string;
+    search?: string;
+    cursor?: string;
+    limit?: number;
+  }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/posts${queryString}`);
+  },
+
+  getPost: async (id: string) => {
+    return apiClient.get<any>(`/posts/${id}`);
+  },
+
+  createPost: async (data: {
+    title: string;
+    description: string;
+    categoryId: string;
+    price?: string;
+    media?: Array<{
+      url: string;
+      type: string;
+      mimeType: string;
+      size?: number;
+      thumbnailUrl?: string;
+      sortOrder?: number;
+    }>;
+  }) => {
+    return apiClient.post<any>('/posts', data);
+  },
+
+  updatePost: async (id: string, data: any) => {
+    return apiClient.put<any>(`/posts/${id}`, data);
+  },
+
+  deletePost: async (id: string) => {
+    return apiClient.delete<any>(`/posts/${id}`);
+  },
+
+  getUserPosts: async (userId: string, params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/posts/user/${userId}${queryString}`);
+  },
+
+  getFeed: async (params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/posts/feed${queryString}`);
+  },
+};
+
+// Ratings API (Real backend)
+export const ratingsApi = {
+  ratePost: async (postId: string, value: number, comment?: string) => {
+    return apiClient.post<any>(`/posts/${postId}/rate`, { value, comment });
+  },
+
+  getPostRatings: async (postId: string, params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/posts/${postId}/ratings${queryString}`);
+  },
+
+  updateRating: async (ratingId: string, value: number, comment?: string) => {
+    return apiClient.put<any>(`/ratings/${ratingId}`, { value, comment });
+  },
+
+  deleteRating: async (ratingId: string) => {
+    return apiClient.delete<any>(`/ratings/${ratingId}`);
+  },
+
+  rateUser: async (userId: string, value: number, comment?: string) => {
+    return apiClient.post<any>(`/users/${userId}/rate`, { value, comment });
+  },
+
+  getUserRatings: async (userId: string, params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/users/${userId}/ratings${queryString}`);
+  },
+
+  getUserRatingStats: async (userId: string) => {
+    return apiClient.get<any>(`/users/${userId}/ratings/stats`);
+  },
+};
+
+// Follow API (Real backend)
+export const followApi = {
+  followUser: async (userId: string) => {
+    return apiClient.post<{ isFollowing: boolean }>(`/users/${userId}/follow`);
+  },
+
+  unfollowUser: async (userId: string) => {
+    return apiClient.delete<{ isFollowing: boolean }>(`/users/${userId}/follow`);
+  },
+
+  toggleFollow: async (userId: string) => {
+    return apiClient.post<{ isFollowing: boolean }>(`/users/${userId}/follow/toggle`);
+  },
+
+  checkFollowStatus: async (userId: string) => {
+    return apiClient.get<{ isFollowing: boolean }>(`/users/${userId}/follow/status`);
+  },
+
+  getFollowStats: async (userId: string) => {
+    return apiClient.get<{ followersCount: number; followingCount: number }>(`/users/${userId}/follow/stats`);
+  },
+
+  getFollowers: async (userId: string, params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/users/${userId}/followers${queryString}`);
+  },
+
+  getFollowing: async (userId: string, params?: { cursor?: string; limit?: number }) => {
+    const queryString = buildQueryString(params);
+    return apiClient.get<any>(`/users/${userId}/following${queryString}`);
+  },
+};
+
+// Badges API (Real backend)
+export const badgesApi = {
+  getUserBadge: async (userId: string) => {
+    return apiClient.get<{ badge: string | null; stats: any; badgeInfo: any; nextBadge: any }>(`/users/${userId}/badge`);
   },
 };
