@@ -86,7 +86,8 @@ const startWorker = async () => {
     // Each worker establishes its own connection pool
     // This is necessary because workers are separate processes and cannot share memory
     logger.info(`Worker ${process.pid}: Connecting to Database...`);
-    // await waitForDBConnection();
+    const { waitForDBConnection } = await import("./db/connection");
+    await waitForDBConnection();
     logger.info(`Worker ${process.pid}: DB connected successfully`);
 
     const port = normalizePort(config.PORT || "4010");
@@ -96,12 +97,20 @@ const startWorker = async () => {
       process.exit(1);
     }
 
+    // Ensure port is a number for app.listen()
+    if (typeof port === "string") {
+      logger.error(`Worker ${process.pid}: Port must be a number, got string: ${port}`);
+      process.exit(1);
+    }
+
+    const portNumber = port as number;
+
     const onError = (error: any) => {
       if (error.syscall !== "listen") {
         throw error;
       }
 
-      const bind = typeof port === "string" ? `pipe ${port}` : `port ${port}`;
+      const bind = `port ${portNumber}`;
       switch (error.code) {
         case "EACCES":
           logger.error(`Worker ${process.pid}: ${bind} requires elevated privileges`);
@@ -117,7 +126,7 @@ const startWorker = async () => {
     };
 
     const onListening = () => {
-      const bind = typeof port === "string" ? `pipe ${port}` : `port ${port}`;
+      const bind = `port ${portNumber}`;
       logger.info(`Worker ${process.pid}: Listening on ${bind}`);
       logger.info(`Worker ${process.pid}: Server started successfully!`);
 
@@ -127,7 +136,9 @@ const startWorker = async () => {
       }
     };
 
-    const server = app.listen(port, onListening);
+    // Listen on all network interfaces (0.0.0.0) to accept connections from physical devices
+    // This allows the app to be accessible from other devices on the same network
+    const server = app.listen(portNumber, "0.0.0.0", onListening);
     server.on("error", onError);
 
     // Graceful shutdown handlers

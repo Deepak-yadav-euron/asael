@@ -1,4 +1,7 @@
-import { Kysely, PostgresDialect } from "kysely";
+import { Kysely, PostgresDialect, sql } from "kysely";
+
+// Re-export sql for use in repositories
+export { sql };
 import { Pool, PoolConfig } from "pg";
 import config from "../config";
 import { BadRequestError } from "../errors/bad-request.error";

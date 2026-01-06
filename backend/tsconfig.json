@@ -23,7 +23,8 @@
     "exactOptionalPropertyTypes": false,
     "noImplicitOverride": true,
     "allowUnusedLabels": false,
-    "allowUnreachableCode": true
+    "allowUnreachableCode": true,
+    "typeRoots": ["./src/@types", "./node_modules/@types"]
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.spec.ts"]

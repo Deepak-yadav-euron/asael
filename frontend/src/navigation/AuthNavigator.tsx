@@ -1,12 +1,6 @@
 /**
- * Main navigator (stack)
- * Handles the entire app flow without authentication (CURRENTLY)
- * Includes: Splash, Onboarding, and all main app screens
- *
- * TO RESTORE AUTH:
- * - Comment out the imports and screens marked "WITHOUT AUTH"
- * - Uncomment the code marked "WITH AUTH ONLY"
- * - Update the type definition to remove extra screens
+ * Auth navigator (stack)
+ * Handles authentication flow: Splash, Onboarding, Login, Signup, OTP
  */
 
 import React from 'react';
@@ -65,13 +59,17 @@ export type AuthStackParamList = {
 
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
-export const AuthNavigator = () => {
+interface AuthNavigatorProps {
+  showLogin?: boolean;
+}
+
+export const AuthNavigator = ({ showLogin = false }: AuthNavigatorProps) => {
   return (
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
       }}
-      initialRouteName="Splash"
+      initialRouteName={showLogin ? "Login" : "Splash"}
     >
       <Stack.Screen name="Splash" component={SplashScreen} />
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />

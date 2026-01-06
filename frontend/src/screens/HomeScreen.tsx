@@ -1,9 +1,10 @@
 /**
  * Home Feed Screen
  * Matches design exactly - Screen 7
+ * With Follow, Rating, and Post Detail navigation as per BRD
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -12,13 +13,19 @@ import {
   Image,
   ScrollView,
   Dimensions,
+  RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { AppText } from '../components/AppText';
 import { InitialsAvatar } from '../components/InitialsAvatar';
+import { CompactStarRating } from '../components/StarRating';
 import { theme } from '../theme/theme';
-import { mockPosts, mockCategories } from '../utils/mockData';
+import { mockCategories } from '../utils/mockData';
+import { useFeedPosts, FeedPost } from '../hooks/useFeedPosts';
+import { categoriesApi, usersApi } from '../utils/api';
+import { storage } from '../utils/storage';
 import { 
   Bell, 
   Calendar, 
@@ -31,26 +38,29 @@ import {
   Medal,
   Award,
   SlidersHorizontal,
+  UserPlus,
+  UserCheck,
 } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 
-const getBadgeIcon = (badge: string) => {
+const getBadgeIcon = (badge: string | null) => {
   switch (badge) {
     case 'diamond':
-      return <Gem size={12} color={theme.colors.primaryDark} />;
+      return <Gem size={12} color="#FFFFFF" />;
     case 'gold':
       return <Crown size={12} color="#FFFFFF" />;
     case 'silver':
-      return <Medal size={12} color="#6B7280" />;
+      return <Medal size={12} color="#FFFFFF" />;
     case 'bronze':
       return <Award size={12} color="#FFFFFF" />;
     default:
-      return <Gem size={12} color={theme.colors.primaryDark} />;
+      // "New" user - show star icon
+      return <Star size={12} color="#FFFFFF" fill="#FFFFFF" />;
   }
 };
 
-const getBadgeColor = (badge: string) => {
+const getBadgeColor = (badge: string | null) => {
   switch (badge) {
     case 'diamond':
       return theme.colors.badge.diamond;
@@ -61,11 +71,12 @@ const getBadgeColor = (badge: string) => {
     case 'bronze':
       return theme.colors.badge.bronze;
     default:
-      return theme.colors.badge.diamond;
+      // "New" user - green color
+      return '#10B981';
   }
 };
 
-const getBadgeName = (badge: string) => {
+const getBadgeName = (badge: string | null) => {
   switch (badge) {
     case 'diamond':
       return 'Diamond';
@@ -76,7 +87,7 @@ const getBadgeName = (badge: string) => {
     case 'bronze':
       return 'Bronze';
     default:
-      return 'Diamond';
+      return 'New';
   }
 };
 
@@ -84,6 +95,58 @@ export const HomeScreen = () => {
   const navigation = useNavigation<any>();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [likedPosts, setLikedPosts] = useState<Set<string>>(new Set());
+  const [followingUsers, setFollowingUsers] = useState<Map<string, boolean>>(new Map());
+  const [followLoadingUsers, setFollowLoadingUsers] = useState<Set<string>>(new Set());
+  const [categories, setCategories] = useState<string[]>(['All', ...mockCategories]);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+
+  // Fetch posts from backend
+  const { posts, loading, loadingMore, error, hasMore, loadMore, refresh } = useFeedPosts({
+    category: selectedCategory === 'All' ? undefined : selectedCategory,
+    limit: 10,
+  });
+
+  // Get current user ID on mount
+  useEffect(() => {
+    const loadCurrentUser = async () => {
+      const userId = await storage.getUserId();
+      setCurrentUserId(userId);
+    };
+    loadCurrentUser();
+  }, []);
+
+  // Refresh when screen comes into focus (e.g. after posting)
+  useFocusEffect(
+    useCallback(() => {
+      refresh();
+    }, [refresh])
+  );
+
+  // Initialize following state from posts
+  useEffect(() => {
+    const newFollowingMap = new Map<string, boolean>();
+    posts.forEach(post => {
+      if (post.userId && !followingUsers.has(post.userId)) {
+        newFollowingMap.set(post.userId, post.isFollowing);
+      }
+    });
+    if (newFollowingMap.size > 0) {
+      setFollowingUsers(prev => new Map([...prev, ...newFollowingMap]));
+    }
+  }, [posts]);
+
+  // Fetch categories from backend
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const cats = await categoriesApi.getCategories();
+        setCategories(['All', ...cats.map(c => c.name)]);
+      } catch (e) {
+        // Fallback to mock categories
+      }
+    };
+    fetchCategories();
+  }, []);
 
   const handleLike = useCallback((postId: string) => {
     setLikedPosts((prev) => {
@@ -97,13 +160,56 @@ export const HomeScreen = () => {
     });
   }, []);
 
-  const renderPost = ({ item }: { item: any }) => {
+  // Handle follow toggle
+  const handleFollowToggle = useCallback(async (userId: string) => {
+    if (followLoadingUsers.has(userId)) return;
+
+    setFollowLoadingUsers(prev => new Set([...prev, userId]));
+    try {
+      const result = await usersApi.toggleFollow(userId);
+      setFollowingUsers(prev => new Map(prev).set(userId, result.isFollowing));
+    } catch (err) {
+      console.error('Follow error:', err);
+    } finally {
+      setFollowLoadingUsers(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(userId);
+        return newSet;
+      });
+    }
+  }, [followLoadingUsers]);
+
+  // Navigate to post detail
+  const handlePostPress = useCallback((postId: string) => {
+    console.log('[HomeScreen] Navigating to TalentPostDetail with postId:', postId);
+    // Navigate to the parent stack navigator's TalentPostDetail screen
+    const parent = navigation.getParent();
+    if (parent) {
+      parent.navigate('TalentPostDetail', { postId });
+    } else {
+      // Fallback - try direct navigation
+      navigation.navigate('TalentPostDetail' as never, { postId } as never);
+    }
+  }, [navigation]);
+
+  const renderPost = ({ item }: { item: FeedPost }) => {
     const isLiked = likedPosts.has(item.id);
-    const badgeColor = getBadgeColor(item.badge);
-    const badgeName = getBadgeName(item.badge);
+    // const isOwnPost = currentUserId === item.userId; // TODO: Enable for production
+    const isFollowing = followingUsers.get(item.userId) ?? item.isFollowing;
+    const isFollowLoading = followLoadingUsers.has(item.userId);
+    const badgeColor = item.badge ? getBadgeColor(item.badge) : theme.colors.text.secondary;
+    const badgeName = item.badge ? getBadgeName(item.badge) : 'New';
+
+    // Get first media URL
+    const firstMedia = item.media && item.media.length > 0 ? item.media[0] : null;
+    const mediaUrl = firstMedia?.uri || firstMedia?.thumbnail;
 
     return (
-      <View style={styles.postCard}>
+      <TouchableOpacity 
+        style={styles.postCard} 
+        activeOpacity={0.95}
+        onPress={() => handlePostPress(item.id)}
+      >
         {/* Post Header */}
         <View style={styles.postHeader}>
           <View style={styles.userInfo}>
@@ -111,34 +217,63 @@ export const HomeScreen = () => {
               <InitialsAvatar
                 name={item.userName}
                 size={48}
+                imageUrl={item.userAvatarUrl}
               />
+              {/* Badge indicator - always show badge icon if present */}
               <View style={[styles.badgeIndicator, { backgroundColor: badgeColor }]}>
                 {getBadgeIcon(item.badge)}
               </View>
             </View>
-            <View>
+            <View style={styles.userDetails}>
               <AppText style={styles.userName}>{item.userName}</AppText>
               <AppText style={styles.userCategory}>{item.category}</AppText>
             </View>
           </View>
-          <TouchableOpacity>
-            <Calendar size={20} color={theme.colors.primaryDark} />
-          </TouchableOpacity>
+          {/* Follow Button - Hide on own posts */}
+          {currentUserId !== item.userId && (
+            <TouchableOpacity
+              style={[
+                styles.followButton,
+                isFollowing && styles.followingButton,
+              ]}
+              onPress={(e) => {
+                e.stopPropagation();
+                handleFollowToggle(item.userId);
+              }}
+              disabled={isFollowLoading}
+            >
+              {isFollowLoading ? (
+                <ActivityIndicator size="small" color={isFollowing ? theme.colors.primary : '#FFFFFF'} />
+              ) : isFollowing ? (
+                <UserCheck size={16} color={theme.colors.primary} />
+              ) : (
+                <UserPlus size={16} color="#FFFFFF" />
+              )}
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Media */}
         <View style={styles.mediaContainer}>
-          <Image
-            source={{ uri: item.media[0]?.url }}
-            style={styles.mediaImage}
-            resizeMode="cover"
-          />
+          {mediaUrl ? (
+            <Image
+              source={{ uri: mediaUrl }}
+              style={styles.mediaImage}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={[styles.mediaImage, styles.noMedia]}>
+              <AppText style={styles.noMediaText}>No media</AppText>
+            </View>
+          )}
           {/* Pagination dots */}
-          <View style={styles.paginationDots}>
-            <View style={[styles.dot, styles.dotActive]} />
-            <View style={styles.dot} />
-            <View style={styles.dot} />
-          </View>
+          {item.media && item.media.length > 1 && (
+            <View style={styles.paginationDots}>
+              {item.media.slice(0, 5).map((_, idx) => (
+                <View key={idx} style={[styles.dot, idx === 0 && styles.dotActive]} />
+              ))}
+            </View>
+          )}
         </View>
 
         {/* Post Footer */}
@@ -147,41 +282,49 @@ export const HomeScreen = () => {
             <View style={styles.actionGroup}>
               <View style={styles.locationRow}>
                 <MapPin size={14} color={theme.colors.text.secondary} />
-                <AppText style={styles.locationText}>{item.location}</AppText>
+                <AppText style={styles.locationText}>{item.location || item.city || 'Unknown'}</AppText>
               </View>
               <TouchableOpacity
                 style={styles.likeButton}
-                onPress={() => handleLike(item.id)}
+                onPress={(e) => {
+                  e.stopPropagation();
+                  handleLike(item.id);
+                }}
               >
                 <Heart
                   size={20}
                   color={isLiked ? '#EF4444' : theme.colors.primaryDark}
                   fill={isLiked ? '#EF4444' : 'transparent'}
                 />
-                <AppText style={styles.likeCount}>
-                  {item.likes > 1000 ? `${(item.likes / 1000).toFixed(1)}K` : item.likes}
-                </AppText>
               </TouchableOpacity>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={(e) => e.stopPropagation()}>
                 <Share2 size={18} color={theme.colors.primaryDark} />
               </TouchableOpacity>
             </View>
-            <View style={styles.ratingRow}>
-              <Star size={14} color={theme.colors.badge.gold} fill={theme.colors.badge.gold} />
-              <AppText style={styles.rating}>{item.rating}</AppText>
-            </View>
+            {/* Rating Display */}
+            <CompactStarRating 
+              rating={item.averageRating || item.stats?.averageRating || 0}
+              ratingsCount={item.stats?.ratingsCount}
+            />
           </View>
           <View style={styles.postMeta}>
-            <View style={[styles.badgeChip, { backgroundColor: `${badgeColor}33` }]}>
-              {getBadgeIcon(item.badge)}
-              <AppText style={styles.badgeText}>{badgeName}</AppText>
-            </View>
-            <AppText style={[styles.availability, item.isAvailable ? styles.available : styles.busy]}>
-              {item.isAvailable ? 'Available Now' : 'Busy'}
+            {item.badge ? (
+              <View style={[styles.badgeChip, { backgroundColor: `${badgeColor}33` }]}>
+                {getBadgeIcon(item.badge)}
+                <AppText style={[styles.badgeText, { color: badgeColor }]}>{badgeName}</AppText>
+              </View>
+            ) : (
+              <View style={[styles.badgeChip, { backgroundColor: '#10B98120' }]}>
+                <Star size={12} color="#10B981" fill="#10B981" />
+                <AppText style={[styles.badgeText, { color: '#10B981' }]}>New</AppText>
+              </View>
+            )}
+            <AppText style={styles.postedAt}>
+              {item.postedAt ? new Date(item.postedAt).toLocaleDateString() : 'Just now'}
             </AppText>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -244,13 +387,48 @@ export const HomeScreen = () => {
       </View>
 
       {/* Feed Content */}
-      <FlatList
-        data={mockPosts}
-        keyExtractor={(item) => item.id}
-        renderItem={renderPost}
-        contentContainerStyle={styles.feedContent}
-        showsVerticalScrollIndicator={false}
-      />
+      {loading && posts.length === 0 ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={theme.colors.primary} />
+          <AppText style={styles.loadingText}>Loading posts...</AppText>
+        </View>
+      ) : error && posts.length === 0 ? (
+        <View style={styles.errorContainer}>
+          <AppText style={styles.errorText}>{error.message}</AppText>
+          <TouchableOpacity style={styles.retryButton} onPress={refresh}>
+            <AppText style={styles.retryText}>Tap to retry</AppText>
+          </TouchableOpacity>
+        </View>
+      ) : posts.length === 0 ? (
+        <View style={styles.emptyContainer}>
+          <AppText style={styles.emptyText}>No posts yet</AppText>
+          <AppText style={styles.emptySubtext}>Be the first to share your talent!</AppText>
+        </View>
+      ) : (
+        <FlatList
+          data={posts}
+          keyExtractor={(item) => item.id}
+          renderItem={renderPost}
+          contentContainerStyle={styles.feedContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={loading}
+              onRefresh={refresh}
+              colors={[theme.colors.primary]}
+            />
+          }
+          onEndReached={loadMore}
+          onEndReachedThreshold={0.5}
+          ListFooterComponent={
+            loadingMore ? (
+              <View style={styles.footerLoader}>
+                <ActivityIndicator size="small" color={theme.colors.primary} />
+              </View>
+            ) : null
+          }
+        />
+      )}
     </SafeAreaView>
   );
 };
@@ -358,9 +536,27 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+    flex: 1,
+  },
+  userDetails: {
+    flex: 1,
   },
   avatarContainer: {
     position: 'relative',
+  },
+  followButton: {
+    backgroundColor: theme.colors.primary,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    minWidth: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  followingButton: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: theme.colors.primary,
   },
   avatar: {
     width: 40,
@@ -481,5 +677,72 @@ const styles = StyleSheet.create({
   },
   busy: {
     color: '#F97316',
+  },
+  postedAt: {
+    fontSize: 12,
+    color: theme.colors.text.secondary,
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 60,
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+  },
+  errorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 60,
+    paddingHorizontal: 24,
+  },
+  errorText: {
+    fontSize: 14,
+    color: '#EF4444',
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  retryButton: {
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    backgroundColor: theme.colors.primary,
+    borderRadius: 8,
+  },
+  retryText: {
+    color: '#FFFFFF',
+    fontWeight: '600',
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 60,
+  },
+  emptyText: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: theme.colors.primary,
+    marginBottom: 8,
+  },
+  emptySubtext: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
+  },
+  footerLoader: {
+    paddingVertical: 20,
+    alignItems: 'center',
+  },
+  noMedia: {
+    backgroundColor: theme.colors.surface,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  noMediaText: {
+    fontSize: 14,
+    color: theme.colors.text.secondary,
   },
 });

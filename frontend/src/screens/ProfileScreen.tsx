@@ -3,7 +3,7 @@
  * Matches design exactly - Screen 15
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
   StyleSheet,
@@ -14,13 +14,16 @@ import {
   Share,
   Alert,
   Modal,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppText } from '../components/AppText';
 import { AppButton } from '../components/AppButton';
 import { InitialsAvatar } from '../components/InitialsAvatar';
 import { theme } from '../theme/theme';
+import { apiClient } from '../utils/apiClient';
 import {
   ArrowLeft,
   MoreVertical,
@@ -43,79 +46,156 @@ import {
   Trophy,
   Award,
   X,
+  LogOut,
 } from 'lucide-react-native';
 
 const { width } = Dimensions.get('window');
 
-const mockPosts = [
-  {
-    id: '1',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/5164e1fdcf-4630c6575253b487c8da.png',
-    likes: 1200,
-    comments: 89,
-  },
-  {
-    id: '2',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/0f3f724cc7-d15dbd0b82bd64b79e02.png',
-    likes: 956,
-    comments: 67,
-  },
-  {
-    id: '3',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/bc57b495f0-87b898baa970907495d5.png',
-    likes: 2100,
-    comments: 145,
-  },
-  {
-    id: '4',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/54a4d2d6ad-5671d202f458e325f410.png',
-    likes: 1800,
-    comments: 112,
-  },
-  {
-    id: '5',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/561b4fbb41-5bc6e7f613ac1c442c6f.png',
-    likes: 1500,
-    comments: 98,
-  },
-  {
-    id: '6',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/dda0356478-d92aaeb7076613a91875.png',
-    likes: 890,
-    comments: 54,
-  },
-  {
-    id: '7',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa81c7759b-dbef63b75ab4ce574294.png',
-    likes: 743,
-    comments: 42,
-  },
-  {
-    id: '8',
-    image:
-      'https://storage.googleapis.com/uxpilot-auth.appspot.com/b1768823c7-03e3c17beb68b2462868.png',
-    likes: 1100,
-    comments: 76,
-  },
-];
+// Helper to fix local file paths - replace with placeholder for broken paths
+const fixMediaUrl = (url: string, mediaId: string): string => {
+  if (!url) return `https://picsum.photos/seed/${mediaId}/400/400`;
+  // Local file paths won't work - use placeholder
+  if (url.startsWith('file://') || url.startsWith('/data/')) {
+    return `https://picsum.photos/seed/${mediaId}/400/400`;
+  }
+  return url;
+};
+
+interface UserPost {
+  id: string;
+  image: string;
+  likes: number;
+  comments: number;
+  ratingsCount: number;
+}
 
 export const ProfileScreen = () => {
   const navigation = useNavigation<any>();
   const [activeTab, setActiveTab] = useState('Posts');
   const [showQRModal, setShowQRModal] = useState(false);
+  const [showMenuModal, setShowMenuModal] = useState(false);
+  const [userName, setUserName] = useState<string>('');
+  const [userEmail, setUserEmail] = useState<string>('');
+  const [userId, setUserId] = useState<string>('');
+  const [userPosts, setUserPosts] = useState<UserPost[]>([]);
+  const [loadingPosts, setLoadingPosts] = useState(false);
+
+  // Fetch user's posts from database
+  const fetchUserPosts = useCallback(async (uid: string) => {
+    if (!uid) return;
+    
+    setLoadingPosts(true);
+    try {
+      const response = await apiClient.get<{posts: any[]}>(`/posts/user/${uid}`);
+      const posts = response.posts || [];
+      
+      const transformedPosts: UserPost[] = posts.map((post: any) => ({
+        id: post.id,
+        image: post.media?.[0]?.url 
+          ? fixMediaUrl(post.media[0].url, post.media[0].id || post.id)
+          : `https://picsum.photos/seed/${post.id}/400/400`,
+        likes: post.stats?.ratingsCount || 0,
+        comments: 0, // No comments feature yet
+        ratingsCount: post.stats?.ratingsCount || 0,
+      }));
+      
+      setUserPosts(transformedPosts);
+    } catch (error) {
+      console.log('Failed to fetch user posts:', error);
+      setUserPosts([]);
+    } finally {
+      setLoadingPosts(false);
+    }
+  }, []);
+
+  // Load user data on mount
+  useEffect(() => {
+    let cancelled = false;
+    
+    const loadUserData = async () => {
+      // Check if we have a token first
+      const authToken = await AsyncStorage.getItem('authToken');
+      if (!authToken) {
+        console.log('[ProfileScreen] No token found, not loading user data');
+        return;
+      }
+
+      try {
+        const { authApi } = await import('../utils/api');
+        const user = await authApi.getMe();
+        if (!cancelled) {
+          setUserName(user.name || user.username || '');
+          setUserEmail(user.email || '');
+          if (user.id) {
+            setUserId(user.id);
+            fetchUserPosts(user.id);
+          }
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('[ProfileScreen] Failed to load user data (not authorized)');
+          // User is not authorized - trigger logout ONCE
+          const { authEvents } = await import('../utils/authEvents');
+          authEvents.emit();
+        }
+      }
+    };
+    
+    loadUserData();
+    
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchUserPosts]);
+
+  // Reload user data when screen is focused
+  useFocusEffect(
+    React.useCallback(() => {
+      let cancelled = false;
+      
+      const loadUserData = async () => {
+        // Check if we have a token first
+        const authToken = await AsyncStorage.getItem('authToken');
+        if (!authToken) {
+          console.log('[ProfileScreen] No token found on focus, not loading user data');
+          return;
+        }
+
+        try {
+          const { authApi } = await import('../utils/api');
+          const user = await authApi.getMe();
+          if (!cancelled) {
+            setUserName(user.name || user.username || '');
+            setUserEmail(user.email || '');
+            if (user.id) {
+              setUserId(user.id);
+              fetchUserPosts(user.id);
+            }
+          }
+        } catch (error) {
+          if (!cancelled) {
+            console.error('[ProfileScreen] Failed to reload user data (not authorized)');
+            // User is not authorized - trigger logout ONCE
+            const { authEvents } = await import('../utils/authEvents');
+            authEvents.emit();
+          }
+        }
+      };
+      
+      loadUserData();
+      
+      return () => {
+        cancelled = true;
+      };
+    }, [fetchUserPosts])
+  );
 
   const handleShare = async () => {
     try {
+      const displayName = userName || userEmail || 'User';
       const result = await Share.share({
         message:
-          'Check out my profile on Asael! 🌟\n\nRajesh Kumar - Master Carpenter & Furniture Designer\nRating: 4.9/5 ⭐\n150+ Jobs Completed\n\nDownload the Asael app to connect with skilled professionals.',
+          `Check out my profile on Asael! 🌟\n\n${displayName}\n\nDownload the Asael app to connect with skilled professionals.`,
         title: 'Share Profile',
       });
 
@@ -139,6 +219,39 @@ export const ProfileScreen = () => {
 
   const handleCloseQR = () => {
     setShowQRModal(false);
+  };
+
+  const handleShowMenu = () => {
+    setShowMenuModal(true);
+  };
+
+  const handleCloseMenu = () => {
+    setShowMenuModal(false);
+  };
+
+  const handleLogout = () => {
+    Alert.alert('Log Out', 'Are you sure you want to log out?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log Out',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            const { authApi } = await import('../utils/api');
+            await authApi.logout();
+          } catch (error) {
+            console.error('Logout error:', error);
+            // Continue with logout even if API call fails
+          } finally {
+            setShowMenuModal(false);
+            // Auth data is cleared by authApi.logout()
+            // AppNavigator will automatically detect the logout within 3 seconds
+            // and switch from MainNavigator to AuthNavigator
+            // No manual navigation needed
+          }
+        },
+      },
+    ]);
   };
 
   return (
@@ -166,7 +279,7 @@ export const ProfileScreen = () => {
             >
               <MessageCircle size={24} color="#FFFFFF" />
             </TouchableOpacity> */}
-            <TouchableOpacity>
+            <TouchableOpacity onPress={handleShowMenu}>
               <MoreVertical size={24} color="#FFFFFF" />
             </TouchableOpacity>
           </View>
@@ -182,7 +295,7 @@ export const ProfileScreen = () => {
           <View style={styles.profileContent}>
             {/* Avatar */}
             <View style={styles.avatarContainer}>
-              <InitialsAvatar name="Rajesh Kumar" size={120} />
+              <InitialsAvatar name={userName || userEmail || 'U'} size={120} />
               <View style={styles.badgeContainer}>
                 <Gem size={18} color={theme.colors.primaryDark} />
               </View>
@@ -192,10 +305,8 @@ export const ProfileScreen = () => {
             </View>
 
             {/* Name & Title */}
-            <AppText style={styles.name}>Rajesh Kumar</AppText>
-            <AppText style={styles.title}>
-              Master Carpenter & Furniture Designer
-            </AppText>
+            {userName && <AppText style={styles.name}>{userName}</AppText>}
+            {userEmail && <AppText style={styles.title}>{userEmail}</AppText>}
 
             {/* Rating & Availability */}
             <View style={styles.ratingRow}>
@@ -361,37 +472,36 @@ export const ProfileScreen = () => {
         {/* Tab Content */}
         {activeTab === 'Posts' && (
           <View style={styles.postsGrid}>
-            {mockPosts.map(post => (
-              <TouchableOpacity key={post.id} style={styles.postItem}>
-                <Image source={{ uri: post.image }} style={styles.postImage} />
-                <View style={styles.postOverlay}>
-                  <View style={styles.postStat}>
-                    <Heart size={12} color="#FFFFFF" fill="#FFFFFF" />
-                    <AppText style={styles.postStatText}>
-                      {post.likes > 1000
-                        ? `${(post.likes / 1000).toFixed(1)}K`
-                        : post.likes}
-                    </AppText>
+            {loadingPosts ? (
+              <View style={styles.loadingContainer}>
+                <ActivityIndicator size="large" color={theme.colors.primary} />
+                <AppText style={styles.loadingText}>Loading posts...</AppText>
+              </View>
+            ) : userPosts.length === 0 ? (
+              <View style={styles.emptyContainer}>
+                <Grid3x3 size={48} color={theme.colors.textTertiary} />
+                <AppText style={styles.emptyText}>No posts yet</AppText>
+                <AppText style={styles.emptySubtext}>Create your first talent post!</AppText>
+              </View>
+            ) : (
+              userPosts.map(post => (
+                <TouchableOpacity 
+                  key={post.id} 
+                  style={styles.postItem}
+                  onPress={() => navigation.navigate('TalentPostDetail', { postId: post.id })}
+                >
+                  <Image source={{ uri: post.image }} style={styles.postImage} />
+                  <View style={styles.postOverlay}>
+                    <View style={styles.postStat}>
+                      <Star size={12} color="#FFFFFF" fill="#FFFFFF" />
+                      <AppText style={styles.postStatText}>
+                        {post.ratingsCount}
+                      </AppText>
+                    </View>
                   </View>
-                  <View style={styles.postStat}>
-                    <MessageCircle size={12} color="#FFFFFF" />
-                    <AppText style={styles.postStatText}>
-                      {post.comments}
-                    </AppText>
-                  </View>
-                </View>
-              </TouchableOpacity>
-            ))}
-            <View
-              style={[
-                styles.postItem,
-                styles.morePostsCard,
-                styles.morePostsGradient,
-              ]}
-            >
-              <AppText style={styles.morePostsNumber}>+226</AppText>
-              <AppText style={styles.morePostsText}>More Posts</AppText>
-            </View>
+                </TouchableOpacity>
+              ))
+            )}
           </View>
         )}
 
@@ -664,10 +774,8 @@ export const ProfileScreen = () => {
               <View style={styles.qrPlaceholder}>
                 <QrCode size={200} color={theme.colors.primaryDark} />
               </View>
-              <AppText style={styles.qrName}>Rajesh Kumar</AppText>
-              <AppText style={styles.qrTitle}>
-                Master Carpenter & Furniture Designer
-              </AppText>
+              {userName && <AppText style={styles.qrName}>{userName}</AppText>}
+              {userEmail && <AppText style={styles.qrTitle}>{userEmail}</AppText>}
               <View style={styles.qrRating}>
                 <Star
                   size={16}
@@ -688,6 +796,43 @@ export const ProfileScreen = () => {
             </View>
           </View>
         </View>
+      </Modal>
+
+      {/* Menu Modal */}
+      <Modal
+        visible={showMenuModal}
+        transparent
+        animationType="fade"
+        onRequestClose={handleCloseMenu}
+      >
+        <TouchableOpacity
+          style={styles.menuModalOverlay}
+          activeOpacity={1}
+          onPress={handleCloseMenu}
+        >
+          <View style={styles.menuModal} onStartShouldSetResponder={() => true}>
+            <TouchableOpacity
+              style={styles.menuItem}
+              onPress={() => {
+                setShowMenuModal(false);
+                navigation.navigate('Settings');
+              }}
+            >
+              <Settings size={20} color={theme.colors.primaryDark} />
+              <AppText style={styles.menuItemText}>Settings</AppText>
+            </TouchableOpacity>
+            <View style={styles.menuDivider} />
+            <TouchableOpacity
+              style={[styles.menuItem, styles.menuItemDestructive]}
+              onPress={handleLogout}
+            >
+              <LogOut size={20} color="#DC2626" />
+              <AppText style={[styles.menuItemText, styles.menuItemTextDestructive]}>
+                Log Out
+              </AppText>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
       </Modal>
     </SafeAreaView>
   );
@@ -970,6 +1115,34 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#FFFFFF',
   },
+  loadingContainer: {
+    width: '100%',
+    paddingVertical: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadingText: {
+    marginTop: 12,
+    fontSize: 14,
+    color: theme.colors.textSecondary,
+  },
+  emptyContainer: {
+    width: '100%',
+    paddingVertical: 60,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyText: {
+    marginTop: 16,
+    fontSize: 16,
+    fontWeight: '600',
+    color: theme.colors.textPrimary,
+  },
+  emptySubtext: {
+    marginTop: 4,
+    fontSize: 14,
+    color: theme.colors.textTertiary,
+  },
   morePostsCard: {
     overflow: 'hidden',
   },
@@ -1227,6 +1400,44 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: theme.colors.text.secondary,
     textAlign: 'center',
+  },
+  // Menu Modal Styles
+  menuModalOverlay: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+  menuModal: {
+    backgroundColor: theme.colors.panel,
+    borderRadius: 12,
+    paddingVertical: 8,
+    minWidth: 200,
+    ...theme.shadows.lg,
+    position: 'absolute',
+    top: 60,
+    right: 16,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    gap: 12,
+  },
+  menuItemDestructive: {
+    // Additional styling if needed
+  },
+  menuItemText: {
+    fontSize: 16,
+    fontWeight: '500',
+    color: theme.colors.primaryDark,
+  },
+  menuItemTextDestructive: {
+    color: '#DC2626',
+  },
+  menuDivider: {
+    height: 1,
+    backgroundColor: '#E5E7EB',
+    marginVertical: 4,
   },
   // QR Modal Styles
   modalOverlay: {

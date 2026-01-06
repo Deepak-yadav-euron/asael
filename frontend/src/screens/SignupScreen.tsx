@@ -68,18 +68,6 @@ export const SignupScreen = () => {
   };
 
   const handleSignup = async () => {
-    // ==================== WITHOUT AUTH (CURRENT) ====================
-    // No validation - just go to home
-    setLoading(true);
-
-    // Small delay for better UX
-    setTimeout(() => {
-      setLoading(false);
-      navigation.replace('MainTabs');
-    }, 500);
-    // ==================== END WITHOUT AUTH ====================
-
-    /* ==================== WITH AUTH (COMMENTED OUT) ====================
     if (!email.trim()) {
       showAlert('Error', 'Please enter your email address', 'error');
       return;
@@ -109,23 +97,17 @@ export const SignupScreen = () => {
     setLoading(true);
 
     try {
-      const response = await authApi.register(email, password, email.split('@')[0]);
-      
-      await AsyncStorage.setItem('authToken', response.token);
-      await AsyncStorage.setItem('isLoggedIn', 'true');
-      await AsyncStorage.setItem('isNewUser', 'true');
-      await AsyncStorage.setItem('userEmail', email);
-      await AsyncStorage.setItem('userMobile', `${countryCode}${mobile}`);
-      await AsyncStorage.setItem('userId', response.user.id);
-
+      const { authApi } = await import('../utils/api');
+      // Use email for OTP (can be changed to phone if needed)
+      await authApi.sendOtp(email.trim());
       setLoading(false);
-      navigation.navigate('OTPVerification', { email });
+      showAlert('Success', 'OTP sent successfully! Check your console for the code.', 'success');
+      navigation.navigate('OTPVerification', { email: email.trim() });
     } catch (error: any) {
       setLoading(false);
       const errorMessage = error.message || 'Signup failed. Please try again.';
       showAlert('Signup Failed', errorMessage, 'error');
     }
-    ==================== END WITH AUTH ==================== */
   };
 
   const strength = getStrengthLevel();

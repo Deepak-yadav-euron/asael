@@ -79,6 +79,15 @@ export type Notification = {
     createdAt: Generated<Timestamp>;
     deletedAt: Timestamp | null;
 };
+export type Otp = {
+    id: string;
+    identifier: string;
+    hashedOtp: string;
+    expiresAt: Timestamp;
+    used: Generated<boolean>;
+    createdAt: Generated<Timestamp>;
+    updatedAt: Timestamp;
+};
 export type Profile = {
     id: string;
     userId: string;
@@ -104,6 +113,18 @@ export type Rating = {
     updatedAt: Timestamp;
     deletedAt: Timestamp | null;
 };
+export type Session = {
+    id: string;
+    userId: string;
+    token: string;
+    deviceId: string | null;
+    ipAddress: string | null;
+    userAgent: string | null;
+    expiresAt: Timestamp;
+    isActive: Generated<boolean>;
+    createdAt: Generated<Timestamp>;
+    updatedAt: Timestamp;
+};
 export type TalentPost = {
     id: string;
     userId: string;
@@ -111,6 +132,7 @@ export type TalentPost = {
     title: string;
     description: string;
     price: string | null;
+    location: string | null;
     isActive: Generated<boolean>;
     views: Generated<number>;
     createdAt: Generated<Timestamp>;
@@ -135,8 +157,10 @@ export type DB = {
     media: Media;
     messages: Message;
     notifications: Notification;
+    otps: Otp;
     profiles: Profile;
     ratings: Rating;
+    sessions: Session;
     talent_posts: TalentPost;
     users: User;
 };

@@ -16,6 +16,7 @@ import { JobDetailScreen } from '../screens/JobDetailScreen';
 import { ChatScreen } from '../screens/ChatScreen';
 import { NotificationsScreen } from '../screens/NotificationsScreen';
 import { TalentShowcaseScreen } from '../screens/TalentShowcaseScreen';
+import { TalentPostDetailScreen } from '../screens/TalentPostDetailScreen';
 
 export type MainStackParamList = {
   MainTabs: undefined;
@@ -26,6 +27,7 @@ export type MainStackParamList = {
   CreateJob: undefined;
   JobsList: undefined;
   JobDetail: { jobId: string };
+  TalentPostDetail: { postId: string };
   Chat: { enquiryId: string };
   Notifications: undefined;
   CreatePost: undefined;
@@ -107,6 +109,13 @@ export const MainNavigator = () => {
       <Stack.Screen
         name="CreatePost"
         component={TalentShowcaseScreen}
+        options={{
+          presentation: 'card',
+        }}
+      />
+      <Stack.Screen
+        name="TalentPostDetail"
+        component={TalentPostDetailScreen}
         options={{
           presentation: 'card',
         }}
